@@ -40,13 +40,14 @@
     showGate(`<img src="qurush.png" alt=""><h1>قروش</h1><p>مصروف البيت في مكان واحد. ادخل بحساب Google علشان تبدأ.</p><button id="qIn">${G_ICON} الدخول بحساب Google</button>`);
     document.getElementById('qIn').onclick = async () => {
       const p = new firebase.auth.GoogleAuthProvider(); p.setCustomParameters({ prompt: 'select_account' });
+      await persistP;
       try { await auth.signInWithPopup(p); } catch (e) { if (/popup|cancel/i.test(e.code || '')) { try { await auth.signInWithRedirect(p); } catch (_) {} } }
     };
   }
   function blockedScreen(email) {
     showGate(`<img src="qurush.png" alt=""><h1>مستني الإذن</h1><p>الحساب ده لسه مش مضاف في البيت. ابعت الإيميل ده لصاحب البيت علشان يضيفك من «أفراد المنزل»:</p><span class="em">${email}</span><button id="qRe" style="margin-top:16px">جرّب تاني</button><button id="qOut" class="alt">الدخول بحساب تاني</button>`);
     document.getElementById('qRe').onclick = () => location.reload();
-    document.getElementById('qOut').onclick = () => auth.signOut().then(() => location.reload());
+    document.getElementById('qOut').onclick = () => QFB.signOut() || auth.signOut().then(() => location.reload());
   }
 
   /* ---------- wait for an authorised member ---------- */
@@ -54,10 +55,20 @@
   let started = false, authFired = false, stage = 'auth init';
   setTimeout(() => { if (!started) diag(authFired ? 'stuck at: ' + stage : 'auth state never fired (' + (navigator.onLine ? 'online' : 'offline') + ')'); }, 9000);
   window.addEventListener('error', e => { if (!started) diag('error: ' + e.message); });
-  auth.getRedirectResult().catch(() => {});
+  const persistP = auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(e => diag('persistence: ' + (e.code || e.message)));
+  const MODE = (navigator.standalone || matchMedia('(display-mode: standalone)').matches) ? 'app' : 'browser';
+  auth.getRedirectResult().catch(e => { if (e && e.code) diag('redirect: ' + e.code); });
   auth.onAuthStateChanged(async (u) => {
     authFired = true;
-    if (!u) { if (!started) loginScreen(); else location.reload(); return; }
+    if (!u) {
+      if (!started) {
+        loginScreen();
+        let had = null; try { had = JSON.parse(localStorage.getItem('qurush-session') || 'null'); } catch (e) {}
+        if (had) diag('session lost: last login ' + new Date(had.t).toLocaleString('en-GB') + ' (' + had.m + '), now ' + MODE);
+      } else location.reload();
+      return;
+    }
+    try { localStorage.setItem('qurush-session', JSON.stringify({ t: Date.now(), m: MODE })); } catch (e) {}
     if (started) return;
     const email = (u.email || '').toLowerCase();
     let isOwner = false; stage = 'reading household';
@@ -121,7 +132,7 @@
     watch: (fn) => session.then(() => HH.onSnapshot(d => fn((d.exists && d.data().allow) || [], d.exists && d.data().owner), () => {})),
     add: async (email) => { email = String(email || '').trim().toLowerCase(); if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) throw new Error('bad'); await HH.update({ allow: firebase.firestore.FieldValue.arrayUnion(email) }); },
     remove: async (email) => { await HH.update({ allow: firebase.firestore.FieldValue.arrayRemove(email) }); },
-    signOut: () => auth.signOut().then(() => location.reload()),
+    signOut: () => { try { localStorage.removeItem('qurush-session'); } catch (e) {} return auth.signOut().then(() => location.reload()); },
   };
 
   window.claude = {
