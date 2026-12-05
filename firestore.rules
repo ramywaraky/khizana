@@ -1,0 +1,40 @@
+rules_version = '2';
+// قروش — قواعد الحماية. انسخها في Firebase Console ← Firestore Database ← Rules ← Publish.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function hh() { return get(/databases/$(database)/documents/cfg/household).data; }
+    function hasHH() { return exists(/databases/$(database)/documents/cfg/household); }
+    function signedIn() { return request.auth != null; }
+    function isOwner() { return signedIn() && hasHH() && hh().owner == request.auth.uid; }
+    function isMember() {
+      return signedIn() && hasHH() &&
+        (hh().owner == request.auth.uid || request.auth.token.email.lower() in hh().allow);
+    }
+
+    // إعدادات البيت: الكل يقرأ، المشرف بس يعدّل. أول حد يدخل بيبقى المشرف.
+    match /cfg/household {
+      allow read: if isMember() || (signedIn() && !hasHH());
+      allow create: if signedIn() && !hasHH() && request.resource.data.owner == request.auth.uid;
+      allow update: if isOwner() && request.resource.data.owner == resource.data.owner;
+      allow delete: if false;
+    }
+
+    // البيانات الخاصة (الراتب، المصاريف الخاصة، الإعدادات): صاحبها بس.
+    match /data/users/{uid}/{doc=**} {
+      allow read, write: if signedIn() && request.auth.uid == uid && isMember();
+    }
+
+    // أفراد المنزل: الكل يقرأ، كل واحد يعدّل نفسه، والمشرف يعدّل الكل.
+    match /members/{uid} {
+      allow read: if isMember();
+      allow write: if isMember() && (request.auth.uid == uid || isOwner());
+    }
+
+    // المصاريف المشتركة، السلة، الأسعار، التصنيفات والأماكن.
+    match /tx/{id}     { allow read, write: if isMember(); }
+    match /shop/{id}   { allow read, write: if isMember(); }
+    match /prices/{id} { allow read, write: if isMember(); }
+    match /meta/{id}   { allow read, write: if isMember(); }
+  }
+}
