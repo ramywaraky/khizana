@@ -15,9 +15,9 @@
 <script src="vendor/firebase-app-compat.js"></script>
 <script src="vendor/firebase-auth-compat.js"></script>
 <script src="vendor/firebase-firestore-compat.js"></script>
-<script src="firebase-config.js?v=202612052204"></script>
-<script src="vendor/firebase-ai.js?v=202612052204"></script>
-<script src="shim.js?v=202612052204"></script>
+<script src="firebase-config.js?v=202612052216"></script>
+<script src="vendor/firebase-ai.js?v=202612052216"></script>
+<script src="shim.js?v=202612052216"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700&display=swap" rel="stylesheet">
 <style>
@@ -1043,7 +1043,7 @@ const FORCE_DEMO=false;
 const DEF=[
  {k:'home',n:'بقالة',e:'basket',kw:['سوبر','خضار','فاكه','لحم','لحوم','فراخ','دجاج','سمك','عيش','خبز','بقال','منظف','lulu','لولو','carrefour','كارفور','nesto','نستو','al fair','الفير','safeer','سفير','sultan center','hypermarket','market','ماركت','رز','أرز','حليب','بيض']},
  {k:'food',n:'مطاعم',e:'dish',kw:['مطعم','كافيه','قهوة','كوفي','talabat','طلبات','restaurant','cafe','coffee','starbucks','ستاربكس','عشاء','غداء','فطور','شاورما','برجر','بيتزا']},
- {k:'car',n:'مواصلات',e:'car',kw:['بنزين','وقود','fuel','petrol','shell','oman oil','al maha','المها','تاكسي','otaxi','غسيل سيارة','صيانة','تأمين سيارة']},
+ {k:'car',n:'مواصلات',e:'car',kw:['بنزين','وقود','fuel','petrol','shell','oman oil','al maha','المها','تاكسي','otaxi','yango','ياندو','يانغو','careem','كريم','uber','اوبر','taxi','salik','سالك','غسيل سيارة','صيانة','تأمين سيارة']},
  {k:'travel',n:'سفر',e:'dhow',kw:['طيران','تذكرة','flight','oman air','الطيران العماني','salam air','فندق','hotel','سفر']},
  {k:'bills',n:'فواتير',e:'lantern',kw:['كهرب','مياه','ماء','انترنت','إنترنت','فاتور','omantel','عمانتل','ooredoo','أوريدو','اوريدو','vodafone','فودافون','nama','نماء','awasr','أوصر','electric','water','غاز','رصيد موبايل']},
  {k:'subs',n:'اشتراكات',e:'cycle',kw:['اشتراك','netflix','نتفلكس','shahid','شاهد','spotify','icloud','apple.com','youtube','osn']},
@@ -1741,17 +1741,27 @@ for(const pv of ['vPrev','nPrev']){
       toast('تم حفظ '+n+' عملية');prevRows[pv]=[];$(pv).innerHTML='';$(pv==='vPrev'?'vText':'nText').value='';$(pv==='vPrev'?'vInfo':'nInfo').textContent='';closeSheets()}catch(er){fail(er);b.disabled=false}
   });
 }
+// تحويل العملات للريال العماني (العملات المربوطة بالدولار أسعارها ثابتة؛ اليورو والجنيه تقريبي)
+const FX={OMR:1,AED:0.10471,SAR:0.10253,QAR:0.10563,BHD:1.0227,KWD:1.252,USD:0.3845,EUR:0.42,GBP:0.49,EGP:0.0078,INR:0.0044};
+const FXN={OMR:'ر.ع',AED:'درهم',SAR:'ريال سعودي',QAR:'ريال قطري',BHD:'دينار بحريني',KWD:'دينار كويتي',USD:'دولار',EUR:'يورو',GBP:'جنيه إسترليني',EGP:'جنيه مصري',INR:'روبية'};
+function curCode(c){c=String(c||'').toUpperCase().replace(/\s|\./g,'');
+  if(/^(OMR|RO|رع|ريال|ريالعماني)$/.test(c))return'OMR';if(/^(AED|DHS?|درهم|د\.?إ)$/.test(c)||c==='دإ')return'AED';
+  if(/^(SAR|SR|ريالسعودي)$/.test(c))return'SAR';if(/^(QAR|QR)$/.test(c))return'QAR';if(c==='BHD'||c==='BD')return'BHD';if(c==='KWD'||c==='KD')return'KWD';
+  if(c==='USD'||c==='$')return'USD';if(c==='EUR'||c==='€')return'EUR';if(c==='GBP'||c==='£')return'GBP';if(c==='EGP'||c==='LE'||c==='جنيه')return'EGP';if(c==='INR')return'INR';return null}
 function parseSMS(t){
   const s=norm(t).replace(/\s+/g,' ');
-  const re=/(?:OMR|\bRO|R\.O\.?|ر\.?\s?ع\.?|ريال(?:\s?عماني)?)\s*([\d,]*\d(?:\.\d+)?)|([\d,]*\d(?:\.\d+)?)\s*(?:OMR|RO\b|R\.O|ر\.?\s?ع|ريال)/gi;
-  const all=[...s.matchAll(re)].map(m=>({v:num(m[1]||m[2]),i:m.index}));
+  const C='OMR|\\bRO|R\\.O\\.?|ر\\.?\\s?ع\\.?|ريال(?:\\s?عماني)?|AED|\\bDHS?\\b|درهم|د\\.إ|SAR|\\bSR\\b|QAR|\\bQR\\b|BHD|\\bBD\\b|KWD|\\bKD\\b|USD|\\$|EUR|€|GBP|£|EGP|INR';
+  const re=new RegExp('('+C+')\\s*([\\d,]*\\d(?:\\.\\d+)?)|([\\d,]*\\d(?:\\.\\d+)?)\\s*('+C+')','gi');
+  const all=[...s.matchAll(re)].map(m=>({v:num(m[2]||m[3]),c:curCode(m[1]||m[4])||'OMR',i:m.index}));
   const bm=s.match(/(?:avl\.?\s*bal(?:ance)?|available\s+bal(?:ance)?|a\/c\s*bal(?:ance)?|\bbal(?:ance)?\b|الرصيد(?:\s*المتاح)?|رصيدك)/i);
-  let bal=null,amt=null;
-  for(const m of all){if(bm&&m.i>bm.index&&bal==null)bal=m.v;else if(amt==null)amt=m.v}
+  const rw=s.match(/(?:earned|rewards?|cash\s*back|نقاط|مكافأ)/i);
+  let bal=null,amt=null,cur='OMR';
+  for(const m of all){if(bm&&m.i>bm.index&&bal==null)bal=m;else if(amt==null&&!(rw&&m.i>rw.index-25&&m.i<rw.index+40&&all.indexOf(m)>0)){amt=m.v;cur=m.c}}
   const cr=/credited|deposit|received|salary|refund|reversal|إيداع|ايداع|إضافة|اضافة|وارد|راتب|استرداد/i.test(s),dr=/debited|purchase|spent|withdraw|paid|payment|used for|\bPOS\b|خصم|شراء|سحب|دفع|مدين/i.test(s);
-  const mm=s.match(/(?:\bat\b|\bto\b|\bfrom\b|لدى|عند)\s+([A-Za-z؀-ۿ][A-Za-z0-9؀-ۿ&'.\- ]{1,40}?)(?=\s+(?:on|at|using|via|for|ref|card)\b|\s+(?:بتاريخ|يوم|في)\s|[.,;]|\s\d|$)/i);
+  const mm=s.match(/(?:\bat\b|\bto\b|\bfrom\b|لدى|عند)\s+([A-Za-z؀-ۿ][A-Za-z0-9؀-ۿ&'.\- ]{1,40}?)(?=\s+(?:on|at|using|via|for|ref|card|with)\b|\s+(?:بتاريخ|يوم|في)\s|[.,;]|\s\d|$)/i);
   const cd=s.match(/(?:card|بطاق|a\/c|acc(?:ount)?|حساب)[^\d]{0,20}(\d{4})\b/i);
-  return{amt,bal,type:cr&&!dr?'inc':'exp',merchant:mm?mm[1].trim():'',card:cd?cd[1]:''};
+  const dt=s.match(/(20\d\d)-(\d\d)-(\d\d)/);
+  return{amt,cur,orig:amt,bal:bal?bal.v:null,balCur:bal?bal.c:null,type:cr&&!dr?'inc':'exp',merchant:mm?mm[1].trim():'',card:cd?cd[1]:'',date:dt?dt[0]:''};
 }
 const acctFor=l4=>l4?(accts().find(a=>a.last4===l4)||{}).id||null:null;
 $('sRead').onclick=async()=>{
@@ -1759,9 +1769,11 @@ $('sRead').onclick=async()=>{
   let p=parseSMS(t);
   if(!p.amt&&SM){$('sInfo').textContent='قروش يحلل...';try{const o=await SM.json('هذه رسالة بنك من سلطنة عمان. أعد JSON فقط: {"amount": المبلغ, "type": "exp" أو "inc", "merchant": اسم التاجر, "balance": الرصيد المتاح أو null, "card": آخر 4 أرقام أو null}\n\n'+t.slice(0,2000),{modelTier:'quick'});p={amt:+o.amount||0,bal:o.balance!=null?+o.balance:null,type:o.type==='inc'?'inc':'exp',merchant:String(o.merchant||''),card:String(o.card||'')}}catch(e){$('sInfo').textContent=aiErr(e);return}}
   if(!p.amt){$('sInfo').textContent='لم أجد المبلغ. تأكد أنك لصقت الرسالة كاملة.';return}
+  const home=CUR().c||'OMR',fx=p.cur&&p.cur!==home&&FX[p.cur]&&FX[home]?FX[p.cur]/FX[home]:0;
+  const fxTxt=fx?p.orig+' '+(FXN[p.cur]||p.cur):'';if(fx){p.amt=Math.round(p.amt*fx*1000)/1000;if(p.bal!=null&&p.balCur===p.cur)p.bal=null}
   const ac=acctFor(p.card),an=ac?accts().find(a=>a.id===ac).name:'';
   $('sText').value='';$('sInfo').textContent='';
-  prefill({amt:p.amt,type:p.type,cat:p.type==='inc'?'refund':catOf(p.merchant+' '+t),note:p.merchant,src:'sms',bal:p.bal,acct:ac,info:'قُرئت من رسالة البنك'+(an?' (حساب '+an+')':p.card?' (بطاقة '+p.card+')':'')+(p.bal!=null?'، الرصيد المتاح '+fmt(p.bal):'')+'. راجع واحفظ.'});
+  prefill({amt:p.amt,type:p.type,cat:p.type==='inc'?'refund':catOf(p.merchant+' '+t),note:p.merchant+(fxTxt?' ('+fxTxt+')':''),date:p.date||undefined,src:'sms',bal:p.bal,acct:ac,info:(fxTxt?'💱 '+fxTxt+' = '+fmt(p.amt)+' '+SYM()+' (سعر تقريبي). ':'')+'قُرئت من رسالة البنك'+(an?' (حساب '+an+')':p.card?' (بطاقة '+p.card+')':'')+(p.bal!=null?'، الرصيد المتاح '+fmt(p.bal):'')+'. راجع واحفظ.'});
 };
 let rFileObj=null;
 $('rFile').onchange=()=>{const f=$('rFile').files[0];if(!f)return;rFileObj=f;$('rImg').src=URL.createObjectURL(f);$('rImg').hidden=false;$('rRead').disabled=!SM||!imgOK;$('rInfo').textContent=SM&&imgOK?'':'قراءة الإيصالات غير متاحة هنا، سجّل المبلغ يدويًا.'};
