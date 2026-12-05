@@ -1,11 +1,9 @@
-/* انسخ هنا إعدادات مشروع Firebase بتاعك:
-   Firebase Console ← Project settings ← Your apps ← Web app ← SDK setup and configuration ← Config
-   (القيم دي مش سرية، وFirebase مصممها تتحط في الصفحة. الحماية الحقيقية في firestore.rules) */
+/* إعدادات مشروع Firebase (مش سرية — الحماية في firestore.rules) */
 window.QURUSH_FIREBASE = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_PROJECT.firebaseapp.com",
-  projectId: "YOUR_PROJECT",
-  storageBucket: "YOUR_PROJECT.appspot.com",
-  messagingSenderId: "YOUR_SENDER_ID",
-  appId: "YOUR_APP_ID"
+  apiKey: "AIzaSyCOOvje3-f8HVOPhQlqCoOVUqO4l0vl2W8",
+  authDomain: "qurush.firebaseapp.com",
+  projectId: "qurush",
+  storageBucket: "qurush.firebasestorage.app",
+  messagingSenderId: "565354313594",
+  appId: "1:565354313594:web:f1a8999bd3f76f503bc8c3"
 };
