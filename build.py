@@ -23,6 +23,7 @@ rep('<link rel="apple-touch-icon" href="qurush.png">', f'''<link rel="apple-touc
 <script src="vendor/firebase-auth-compat.js"></script>
 <script src="vendor/firebase-firestore-compat.js"></script>
 <script src="firebase-config.js?v={VER}"></script>
+<script src="vendor/firebase-ai.js?v={VER}"></script>
 <script src="shim.js?v={VER}"></script>''')
 
 # invite card: email based

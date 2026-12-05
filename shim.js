@@ -129,7 +129,8 @@
       if (name === 'db') { await session; return fs; }
       if (name === 'user') { await session; return userApi; }
       if (name === 'dictation') return makeDictation();
-      return null; // 'sample' (AI) is not available on GitHub Pages
+      if (name === 'sample') { await session; return window.QAI || null; } // Gemini via Firebase AI Logic
+      return null;
     },
   };
 })();
