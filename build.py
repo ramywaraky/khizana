@@ -11,6 +11,7 @@ def rep(a, b):
     s = s.replace(a, b)
 
 FB = '10.12.2'
+import time as _t; VER = _t.strftime('%Y%m%d%H%M')
 rep('<link rel="apple-touch-icon" href="qurush.png">', f'''<link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0f5c63">
@@ -21,8 +22,8 @@ rep('<link rel="apple-touch-icon" href="qurush.png">', f'''<link rel="apple-touc
 <script src="vendor/firebase-app-compat.js"></script>
 <script src="vendor/firebase-auth-compat.js"></script>
 <script src="vendor/firebase-firestore-compat.js"></script>
-<script src="firebase-config.js"></script>
-<script src="shim.js"></script>''')
+<script src="firebase-config.js?v={VER}"></script>
+<script src="shim.js?v={VER}"></script>''')
 
 # invite card: email based
 s, n = re.subn(r'<ol style="padding-inline-start:20px;font-size:15px;margin-top:0"><li>افتح قائمة <b>المشاركة \(Share\)</b>.*?</ol>',
