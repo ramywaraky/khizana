@@ -3,7 +3,17 @@
 (function () {
   const CFG = window.QURUSH_FIREBASE;
   const ready = !!(CFG && CFG.apiKey && !/YOUR_/.test(CFG.apiKey) && window.firebase);
-  if (!ready) { window.claude = { use: async () => null }; window.QFB = null; return; }
+  const VER = (document.currentScript && (document.currentScript.src.split('v=')[1] || '')) || '';
+  function diag(msg) {
+    let d = document.getElementById('qdiag');
+    if (!d) { d = document.createElement('div'); d.id = 'qdiag'; d.style.cssText = 'position:fixed;left:8px;right:8px;bottom:8px;z-index:99;background:#300;color:#fff;font:12px/1.5 monospace;direction:ltr;padding:8px 10px;border-radius:10px;white-space:pre-wrap'; (document.body || document.documentElement).appendChild(d); }
+    d.textContent = 'qurush ' + VER + ' — ' + msg;
+  }
+  if (!ready) {
+    const why = !window.firebase ? 'firebase SDK not loaded' : 'firebase-config missing';
+    window.claude = { use: async () => null }; window.QFB = null;
+    document.addEventListener('DOMContentLoaded', () => diag(why)); return;
+  }
 
   firebase.initializeApp(CFG);
   const auth = firebase.auth();
@@ -41,13 +51,16 @@
 
   /* ---------- wait for an authorised member ---------- */
   let resolveSession; const session = new Promise(r => (resolveSession = r));
-  let started = false;
+  let started = false, authFired = false, stage = 'auth init';
+  setTimeout(() => { if (!started) diag(authFired ? 'stuck at: ' + stage : 'auth state never fired (' + (navigator.onLine ? 'online' : 'offline') + ')'); }, 9000);
+  window.addEventListener('error', e => { if (!started) diag('error: ' + e.message); });
   auth.getRedirectResult().catch(() => {});
   auth.onAuthStateChanged(async (u) => {
+    authFired = true;
     if (!u) { if (!started) loginScreen(); else location.reload(); return; }
     if (started) return;
     const email = (u.email || '').toLowerCase();
-    let isOwner = false;
+    let isOwner = false; stage = 'reading household';
     try {
       const d = await HH.get({ source: 'server' }).catch(() => HH.get());
       if (!d.exists) {
@@ -55,14 +68,16 @@
         isOwner = true;
       } else isOwner = d.data().owner === u.uid;
     } catch (e) {
+      if (e && e.code && e.code !== 'permission-denied') diag('household: ' + e.code + ' ' + (e.message || '').slice(0, 120));
       blockedScreen(email); return; // permission denied = not invited
     }
+    stage = 'member doc';
     try {
       const m = fs.doc('members/' + u.uid), md = await m.get();
       if (!md.exists) await m.set({ name: (u.displayName || '').split(' ')[0] || 'فرد', email });
       else if (!md.data().email) await m.set({ email }, { merge: true });
     } catch (e) {}
-    started = true; hideGate(); resolveSession({ u, isOwner, email });
+    started = true; hideGate(); const dd = document.getElementById('qdiag'); if (dd) dd.remove(); resolveSession({ u, isOwner, email });
   });
 
   /* ---------- user API ---------- */
