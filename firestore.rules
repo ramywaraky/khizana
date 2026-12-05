@@ -16,7 +16,9 @@ service cloud.firestore {
     match /cfg/household {
       allow read: if isMember() || (signedIn() && !hasHH());
       allow create: if signedIn() && !hasHH() && request.resource.data.owner == request.auth.uid;
-      allow update: if isOwner() && request.resource.data.owner == resource.data.owner;
+      // المشرف يعدّل كل حاجة؛ باقي الأفراد يعدّلوا الميزانية بس (من غير ما يلمسوا المشرف أو قايمة الأفراد).
+      allow update: if request.resource.data.owner == resource.data.owner &&
+        (isOwner() || (isMember() && request.resource.data.get('allow', []) == resource.data.get('allow', [])));
       allow delete: if false;
     }
 

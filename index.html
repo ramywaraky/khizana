@@ -15,9 +15,9 @@
 <script src="vendor/firebase-app-compat.js"></script>
 <script src="vendor/firebase-auth-compat.js"></script>
 <script src="vendor/firebase-firestore-compat.js"></script>
-<script src="firebase-config.js?v=202612051053"></script>
-<script src="vendor/firebase-ai.js?v=202612051053"></script>
-<script src="shim.js?v=202612051053"></script>
+<script src="firebase-config.js?v=202612051054"></script>
+<script src="vendor/firebase-ai.js?v=202612051054"></script>
+<script src="shim.js?v=202612051054"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700&display=swap" rel="stylesheet">
 <style>
@@ -225,7 +225,7 @@ textarea{min-height:110px;resize:vertical}
 .hm2{height:10px;border-radius:5px;background:rgba(255,255,255,.16);overflow:hidden}
 .hm2 i{display:block;height:100%;background:var(--mus);border-radius:5px}.hm2 i.over{background:#ff5d5d}
 .hm3{font-size:12px;opacity:.85;margin-top:8px}
-.member .nav{grid-template-columns:repeat(3,minmax(0,1fr))}
+.member .nav{grid-template-columns:repeat(4,minmax(0,1fr))}
 .member #hHero .dots{display:none}
 [hidden]{display:none!important}
 /* compact, lighter */
@@ -722,7 +722,7 @@ b,strong,.tx .t1,.sc,.opt b,.row,.nrow b,.bbtn,.seg button,.nav button.on,.chipm
     <span class="pill">الميزانية الشهرية للبيت</span>
     <div id="bHas" style="width:100%"><span class="big" id="bLeft" style="color:var(--dk)">0</span><span id="bSub" style="font-size:14px"></span><div class="meter"><i id="bMeter" style="width:0"></i></div><span id="bDaily" style="font-size:14px;font-weight:500"></span></div>
     <p id="bNone" style="margin:10px 0 0">لا توجد ميزانية محددة حتى الآن</p>
-    <button class="gbtn own" id="bEditBtn" style="background:var(--dk);color:var(--on);border:0;margin-top:10px">+ تحديد ميزانية</button>
+    <button class="gbtn" id="bEditBtn" style="background:var(--dk);color:var(--on);border:0;margin-top:10px">+ تحديد ميزانية</button>
     <div id="bEdit" hidden style="display:flex;gap:8px;width:100%;margin-top:10px"><input id="bInput" inputmode="decimal" placeholder="المبلغ الشهري" style="background:#fff8e0;border:0;color:#1b1f18"><button class="gbtn" id="bSave" style="background:#1b1f18;color:#f4ede0;border:0">حفظ</button></div>
   </div>
   <div class="pbud own" id="pBud">
@@ -740,7 +740,7 @@ b,strong,.tx .t1,.sc,.opt b,.row,.nrow b,.bbtn,.seg button,.nav button.on,.chipm
   </div>
   <button class="gcb own sec" data-go="zakat" style="width:100%;min-height:0;flex-direction:row;align-items:center;gap:12px"><span class="em" data-n="dome" data-e="🕌">🕌</span><span style="flex:1"><span class="l" style="display:block">الزكاة</span><b id="gZak"></b></span><svg class="i ch" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
   <div class="card sec">
-    <div class="sh"><h3>ميزانيات التصنيفات</h3><span class="n"></span><button class="gbtn o own" id="cbAddBtn">+ إضافة</button></div>
+    <div class="sh"><h3>ميزانيات التصنيفات</h3><span class="n"></span><button class="gbtn o" id="cbAddBtn">+ إضافة</button></div>
     <div id="cbForm" hidden><div class="two"><select id="cbCat"></select><input id="cbAmt" inputmode="decimal" placeholder="الحد الشهري"></div><button class="bbtn" id="cbSave" style="margin-top:10px">حفظ</button></div>
     <div id="cbList"></div>
   </div>
@@ -754,7 +754,7 @@ b,strong,.tx .t1,.sc,.opt b,.row,.nrow b,.bbtn,.seg button,.nav button.on,.chipm
   <div class="grp">المنزل</div>
   <div class="card" style="padding:4px 16px">
     <button class="row own" data-go="house"><span class="em" data-n="house" data-e="🏠">🏠</span>المنزل<svg class="i ch" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
-    <button class="row" data-go="members"><span class="em" data-n="people" data-e="👥">👥</span>أفراد المنزل<svg class="i ch" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <button class="row own" data-go="members"><span class="em" data-n="people" data-e="👥">👥</span>أفراد المنزل<svg class="i ch" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
     <button class="row own" data-go="cats"><span class="em" data-n="tags" data-e="🗂️">🗂️</span>التصنيفات<svg class="i ch" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
     <button class="row" data-go="log"><span class="em" data-n="ledger" data-e="🧾">🧾</span>كل العمليات<svg class="i ch" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
   </div>
@@ -953,7 +953,7 @@ b,strong,.tx .t1,.sc,.opt b,.row,.nrow b,.bbtn,.seg button,.nav button.on,.chipm
   <button data-go="home" class="on"><svg class="i" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6h-6v6H4z"/></svg>الرئيسية</button>
   <button data-go="reports" class="own"><svg class="i" viewBox="0 0 24 24"><path d="M6 20V11M12 20V5M18 20v-7"/></svg>التقارير</button>
   <button class="fab" id="fab" aria-label="تسجيل جديد"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
-  <button data-go="budget" class="own"><svg class="i" viewBox="0 0 24 24"><path d="M3 9l9-5 9 5M5 9v9M10 9v9M14 9v9M19 9v9M3 20h18"/></svg>الميزانية</button>
+  <button data-go="budget"><svg class="i" viewBox="0 0 24 24"><path d="M3 9l9-5 9 5M5 9v9M10 9v9M14 9v9M19 9v9M3 20h18"/></svg>الميزانية</button>
   <button data-go="settings"><svg class="i" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>الإعدادات</button>
 </nav>
 
@@ -1863,6 +1863,7 @@ function pfRows(k){
     return `<button class="pfr ${on?'on':''}" ${sw?`data-as="${esc(m.id)}"`:`data-mf="${esc(m.id)}"`}>${avHtml(m.id,m.own,'s')}<span class="tx2"><b>${nm}</b><small>${role}${hideAmt?'':' · صرف '+amt+(k==='3'?'':' الشهر ده')}</small></span>${on?'<span class="ck">✓</span>':sw?mf:''}</button>`}).join('');
 }
 function openPf(){
+  if(!owner&&!demo){go('settings');return}
   closeSheets();const k=pfS()[1],el=$('pfk'),sw=owner;
   const head=sw?'مين بيستخدم قروش؟':'أفراد المنزل',sub=sw?'اختار بروفايل وشوف التطبيق بالظبط زي ما صاحبه شايفه':'اضغط على أي فرد لعرض مصاريفه';
   const add=sw?(k==='2'?`<button class="pft add" data-go="members"><span class="av s">+</span><b>ادعُ أحدًا</b></button>`:`<button class="pfr add" data-go="members"><span class="av s">+</span><span class="tx2"><b>ادعُ أحدًا</b><small>شارك البيت مع فرد جديد</small></span></button>`):'';
