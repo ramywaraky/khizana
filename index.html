@@ -15,9 +15,9 @@
 <script src="vendor/firebase-app-compat.js"></script>
 <script src="vendor/firebase-auth-compat.js"></script>
 <script src="vendor/firebase-firestore-compat.js"></script>
-<script src="firebase-config.js?v=202612060402"></script>
-<script src="vendor/firebase-ai.js?v=202612060402"></script>
-<script src="shim.js?v=202612060402"></script>
+<script src="firebase-config.js?v=202612060412"></script>
+<script src="vendor/firebase-ai.js?v=202612060412"></script>
+<script src="shim.js?v=202612060412"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700&display=swap" rel="stylesheet">
 <style>
@@ -958,10 +958,21 @@ body::after{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-
 .tx .ctl svg,.tx .ctl .mvb svg{width:15px;height:15px}
 #pvBtn,#pinBtn{display:none!important}
 #pfAv .sw{display:none!important}
+
+/* iOS standalone: fill the whole screen (iOS 26 leaves a strip under the layout viewport) */
+html{background:var(--bg)}
+@media(max-width:519px){.app{min-height:calc(100% + var(--vgap,0px))}}
+.nav{bottom:calc(max(12px,env(safe-area-inset-bottom,0px) - 12px) - var(--vgap,0px))}
+.sheet{bottom:calc(0px - var(--vgap,0px));padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))}
+.ov,.outs,.pfdim,#splash{bottom:calc(0px - var(--vgap,0px))}
+.icbar{bottom:calc(96px - var(--vgap,0px))}
+.pffab{bottom:calc(150px - var(--vgap,0px))}
+summary{list-style:none}summary::-webkit-details-marker{display:none}
 </style>
 <style id="thStyle"></style>
 </head>
 <body>
+<script>(function(){var R=document.documentElement;function vg(){var sa=navigator.standalone||matchMedia('(display-mode: standalone)').matches,g=0;if(sa&&innerHeight>innerWidth&&document.body){var p=document.createElement('div');p.style.cssText='position:fixed;top:0;bottom:0;width:1px;visibility:hidden;pointer-events:none';document.body.appendChild(p);var h=p.getBoundingClientRect().height;p.remove();g=Math.round(screen.height-h);if(g<0||g>90)g=0}R.style.setProperty('--vgap',g+'px')}window.QVG=vg;document.addEventListener('DOMContentLoaded',vg);addEventListener('load',vg);addEventListener('resize',function(){setTimeout(vg,150)});addEventListener('orientationchange',function(){setTimeout(vg,300)})})();</script>
 <script>try{var t=localStorage.getItem('qirsh-theme')||'light';document.documentElement.dataset.mode=(t==='dark'||(t==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches))?'dark':'light'}catch(e){}</script>
 <div id="splash" aria-hidden="true" data-notr><div class="spx">
 <svg class="spl" viewBox="0 0 256 256"><rect class="spc" x="8" y="8" width="240" height="240" rx="58"/>
@@ -2158,7 +2169,7 @@ $('layLive').onclick=()=>{pvMode='lay';renderSettings();$('icBar').hidden=false;
 $('thLive').onclick=()=>{pvMode='th';renderSettings();$('icBar').hidden=false;go('home');toast('اضغط الأسهم لتجربة التصاميم، وتنقّل بين الشاشات براحتك')};
 $('icLive').onclick=()=>{pvMode='ic';renderSettings();$('icBar').hidden=false;go('home');toast('اضغط الأسهم لتجربة الأشكال، وتنقّل بين الشاشات براحتك')};
 $('icBarX').onclick=()=>{$('icBar').hidden=true};
-function applyTheme(){applyFont();document.documentElement.dataset.lay=layS();applyIc();applyDesign();const t=LS.get('qirsh-theme')||'light',dark=t==='dark'||(t==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.mode=dark?'dark':'light'}
+function applyTheme(){applyFont();document.documentElement.dataset.lay=layS();applyIc();applyDesign();const t=LS.get('qirsh-theme')||'light',dark=t==='dark'||(t==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.mode=dark?'dark':'light';try{const m=document.querySelector('meta[name=theme-color]'),c=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();if(m&&c)m.content=c;window.QVG&&QVG()}catch(e){}}
 matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',applyTheme);
 
 /* ---------- manual form ---------- */

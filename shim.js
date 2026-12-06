@@ -27,7 +27,7 @@
 
   /* ---------- login / gate screens ---------- */
   const css = `
-  #qgate{position:fixed;inset:0;z-index:50;background:#111111;color:#f6f4f1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;gap:10px;font-family:"Almarai",Tahoma,sans-serif}
+  #qgate{position:fixed;inset:0;bottom:calc(0px - var(--vgap,0px));z-index:50;background:#111111;color:#f6f4f1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;gap:10px;font-family:"Almarai",Tahoma,sans-serif}
   #qgate img{width:96px;height:96px;border-radius:24px;box-shadow:0 10px 30px rgba(0,0,0,.3);margin-bottom:8px}
   #qgate h1{margin:0;font-size:28px}#qgate p{margin:0 0 18px;opacity:.85;max-width:320px;line-height:1.7;font-size:15px}
   #qgate button{display:flex;align-items:center;gap:10px;border:0;border-radius:99px;background:#fff;color:#1f1f1f;font:inherit;font-weight:700;font-size:16px;padding:13px 24px;cursor:pointer}
