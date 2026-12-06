@@ -20,6 +20,12 @@
 
   firebase.initializeApp(CFG);
   const auth = firebase.auth();
+  // Speed: on iOS the SDK loads a Google sign-in iframe on every launch before it reports the user.
+  // Only needed when signing in, so skip it when this device already has a session.
+  let KM = null; try { KM = JSON.parse(localStorage.getItem('khz-mem') || 'null'); } catch (e) {}
+  const RES = auth._delegate && auth._delegate._popupRedirectResolver;
+  let hadS = false; try { hadS = !!localStorage.getItem('qurush-session'); } catch (e) {}
+  if (RES && hadS) { try { Object.defineProperty(RES, '_shouldInitProactively', { value: false, configurable: true }); } catch (e) {} }
   const fs = firebase.firestore();
   if (window.QURUSH_EMU) { auth.useEmulator('http://localhost:9099'); fs.useEmulator('localhost', 8080); }
   try { fs.enablePersistence({ synchronizeTabs: true }).catch(() => {}); } catch (e) {}
@@ -40,6 +46,7 @@
   function showGate(html) { if (window.hideSplash) window.hideSplash(); gate.innerHTML = html; gate.hidden = false; if (!gate.isConnected) document.body.appendChild(gate); }
   function hideGate() { gate.hidden = true; }
   function loginScreen() {
+    try { if (RES) { delete RES._shouldInitProactively; RES._initialize(auth._delegate).catch(() => {}); } } catch (e) {}
     showGate(`<img src="qurush.png" alt=""><h1>خِزَانَة</h1><p>مصروف البيت في مكان واحد. ادخل بحساب Google علشان تبدأ.</p><button id="qIn">${G_ICON} الدخول بحساب Google</button>`);
     document.getElementById('qIn').onclick = async () => {
       const p = new firebase.auth.GoogleAuthProvider(); p.setCustomParameters({ prompt: 'select_account' });
@@ -61,10 +68,10 @@
   setTimeout(() => {
     if (started || (authFired && !gate.hidden)) return;
     let n = 0; try { n = +sessionStorage.getItem('khz-retry') || 0; sessionStorage.setItem('khz-retry', n + 1); } catch (e) {}
-    if (n < 1) { location.reload(); return; }
+    if (n < 1 && navigator.onLine) { location.reload(); return; }
     showGate(`<img src="qurush.png" alt=""><h1>خِزَانَة</h1><p>${navigator.onLine ? 'الاتصال بطيء شوية. جرّب تاني.' : 'مفيش إنترنت دلوقتي. اتأكد من الاتصال وجرّب تاني.'}</p><button id="qRe">جرّب تاني</button>`);
     document.getElementById('qRe').onclick = () => location.reload();
-  }, 12000);
+  }, 15000);
   window.addEventListener('error', e => { if (!started) diag('error: ' + e.message); });
   const persistP = auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(e => diag('persistence: ' + (e.code || e.message)));
   const MODE = (navigator.standalone || matchMedia('(display-mode: standalone)').matches) ? 'app' : 'browser';
@@ -84,24 +91,32 @@
     try { localStorage.setItem('qurush-session', JSON.stringify({ t: Date.now(), m: MODE })); } catch (e) {}
     if (started) return;
     const email = (u.email || '').toLowerCase();
+    const go = (isOwner) => { if (started) return; started = true; try { sessionStorage.removeItem('khz-retry'); } catch (e) {} hideGate(); const dd = document.getElementById('qdiag'); if (dd) dd.remove(); resolveSession({ u, isOwner, email }); };
+    // known member on this device: open right away, verify in the background
+    if (KM && KM.uid === u.uid) go(!!KM.owner);
     let isOwner = false; stage = 'reading household';
     try {
-      const d = await HH.get({ source: 'server' }).catch(() => HH.get());
+      const d = await HH.get();
       if (!d.exists) {
         await HH.set({ owner: u.uid, allow: [email], house: 'بيتنا', cur: 'OMR', startDay: 1 });
         isOwner = true;
       } else isOwner = d.data().owner === u.uid;
     } catch (e) {
+      if (e && e.code === 'unavailable' && KM && KM.uid === u.uid) return; // offline: keep cached access
       if (e && e.code && e.code !== 'permission-denied') diag('household: ' + e.code + ' ' + (e.message || '').slice(0, 120));
+      try { localStorage.removeItem('khz-mem'); } catch (_) {}
+      if (started) { location.reload(); return; }
       blockedScreen(email); return; // permission denied = not invited
     }
+    try { localStorage.setItem('khz-mem', JSON.stringify({ uid: u.uid, owner: isOwner })); } catch (e) {}
+    if (started && KM && !!KM.owner !== isOwner) { location.reload(); return; }
+    go(isOwner);
     stage = 'member doc';
-    try {
+    (async () => { try {
       const m = fs.doc('members/' + u.uid), md = await m.get();
       if (!md.exists) await m.set({ name: (u.displayName || '').split(' ')[0] || 'فرد', email });
       else if (!md.data().email) await m.set({ email }, { merge: true });
-    } catch (e) {}
-    started = true; try { sessionStorage.removeItem('khz-retry'); } catch (e) {} hideGate(); const dd = document.getElementById('qdiag'); if (dd) dd.remove(); resolveSession({ u, isOwner, email });
+    } catch (e) {} })();
   });
 
   /* ---------- user API ---------- */
@@ -145,7 +160,7 @@
     watch: (fn) => session.then(() => HH.onSnapshot(d => fn((d.exists && d.data().allow) || [], d.exists && d.data().owner), () => {})),
     add: async (email) => { email = String(email || '').trim().toLowerCase(); if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) throw new Error('bad'); await HH.update({ allow: firebase.firestore.FieldValue.arrayUnion(email) }); },
     remove: async (email) => { await HH.update({ allow: firebase.firestore.FieldValue.arrayRemove(email) }); },
-    signOut: () => { try { localStorage.removeItem('qurush-session'); } catch (e) {} return auth.signOut().then(() => location.reload()); },
+    signOut: () => { try { localStorage.removeItem('qurush-session'); localStorage.removeItem('khz-mem'); } catch (e) {} return auth.signOut().then(() => location.reload()); },
   };
 
   window.claude = {
