@@ -15,9 +15,9 @@
 <script src="vendor/firebase-app-compat.js"></script>
 <script src="vendor/firebase-auth-compat.js"></script>
 <script src="vendor/firebase-firestore-compat.js"></script>
-<script src="firebase-config.js?v=202612060416"></script>
-<script src="vendor/firebase-ai.js?v=202612060416"></script>
-<script src="shim.js?v=202612060416"></script>
+<script src="firebase-config.js?v=202612060419"></script>
+<script src="vendor/firebase-ai.js?v=202612060419"></script>
+<script src="shim.js?v=202612060419"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700&display=swap" rel="stylesheet">
 <style>
@@ -972,7 +972,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}
 <style id="thStyle"></style>
 </head>
 <body>
-<script>(function(){var R=document.documentElement;function vg(){var sa=navigator.standalone||matchMedia('(display-mode: standalone)').matches,g=0;if(sa&&innerHeight>innerWidth&&document.body){var p=document.createElement('div');p.style.cssText='position:fixed;top:0;bottom:0;width:1px;visibility:hidden;pointer-events:none';document.body.appendChild(p);var h=p.getBoundingClientRect().height;p.remove();g=Math.round(screen.height-h);if(g<0||g>90)g=0}R.style.setProperty('--vgap',g+'px')}window.QVG=vg;document.addEventListener('DOMContentLoaded',vg);addEventListener('load',vg);addEventListener('resize',function(){setTimeout(vg,150)});addEventListener('orientationchange',function(){setTimeout(vg,300)})})();</script>
+<script>(function(){var R=document.documentElement;function vg(){var sa=navigator.standalone||matchMedia('(display-mode: standalone)').matches,g=0;if(sa&&innerHeight>innerWidth&&document.body){var p=document.createElement('div');p.style.cssText='position:fixed;top:0;bottom:0;width:1px;visibility:hidden;pointer-events:none';document.body.appendChild(p);var h=p.getBoundingClientRect().height;p.remove();g=Math.round(screen.height-h);if(g<0||g>90)g=0}R.style.setProperty('--vgap',g+'px');try{var D=document.getElementById('dgx');if(D){var q=document.createElement('div');q.style.cssText='position:fixed;top:0;bottom:0;width:1px;visibility:hidden;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)';document.body.appendChild(q);var cs0=getComputedStyle(q),cs={paddingTop:cs0.paddingTop,paddingBottom:cs0.paddingBottom},fh=q.getBoundingClientRect().height;q.remove();var sc=[].slice.call(document.scripts).map(function(x){return x.src}).filter(function(x){return /shim\.js/.test(x)})[0]||'';var vv=window.visualViewport;D.textContent='build '+((sc.split('v=')[1])||'-')+' · sa '+(sa?1:0)+' · scr '+screen.height+' · ih '+innerHeight+' · fix '+Math.round(fh)+' · vv '+(vv?Math.round(vv.height)+'/'+Math.round(vv.offsetTop):'-')+' · top '+cs.paddingTop+' · bot '+cs.paddingBottom+' · gap '+g+' · doc '+document.documentElement.clientHeight}}catch(e){}}window.QVG=vg;document.addEventListener('DOMContentLoaded',vg);addEventListener('load',vg);addEventListener('resize',function(){setTimeout(vg,150)});addEventListener('orientationchange',function(){setTimeout(vg,300)})})();</script>
 <script>try{var t=localStorage.getItem('qirsh-theme')||'light';document.documentElement.dataset.mode=(t==='dark'||(t==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches))?'dark':'light'}catch(e){}</script>
 <div id="splash" aria-hidden="true" data-notr><div class="spx">
 <svg class="spl" viewBox="0 0 256 256"><rect class="spc" x="8" y="8" width="240" height="240" rx="58"/>
@@ -1311,6 +1311,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}
   <div class="tt c"><button class="ib" data-back aria-label="رجوع"><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button><h2>عن التطبيق</h2><span style="width:46px"></span></div>
   <div class="hero" style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px"><img src="qurush.png" alt="" style="width:96px;height:96px;border-radius:22px;box-shadow:0 0 0 1px rgba(201,161,74,.6)"><span class="big" style="font-size:36px;margin:4px 0 0">خزانة</span><span class="chipm">الإصدار 1.2</span></div>
   <div class="card sec"><p style="margin:0">خزانة تجمع مصروفات البيت في مكان واحد: أنت وزوجتك تسجلان، وكل واحد يرى ما يخصه فقط. الراتب ومصاريفك الخاصة لك وحدك، والمصاريف المشتركة للبيت كله.</p><p class="hint">مصمم لسلطنة عمان: الريال العماني، بنوك عمان، والزكاة.</p></div>
+  <p id="dgx" class="hint" dir="ltr" data-notr style="font-size:11px;text-align:center;opacity:.7;word-break:break-all"></p>
 </section>
 </div>
 
@@ -2064,7 +2065,7 @@ $('cartExp').onclick=()=>{const D=cart.filter(x=>x.done&&(!cStore||x.st===cStore
 
 /* ---------- navigation ---------- */
 const TOP=['home','reports','budget','settings'];
-function go(s,back){
+function go(s,back){if(s==='about'&&window.QVG)setTimeout(QVG,50);
   if(!back&&s!==cur){if(TOP.includes(s))stack=[];else stack.push(cur)}
   cur=s;for(const el of document.querySelectorAll('.scr'))el.hidden=el.id!=='s-'+s;
   const nv=TOP.includes(s)?s:(stack.find(x=>TOP.includes(x))||'home');
