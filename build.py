@@ -14,7 +14,7 @@ FB = '10.12.2'
 import time as _t; VER = _t.strftime('%Y%m%d%H%M')
 rep('<link rel="apple-touch-icon" href="qurush.png">', f'''<link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0f5c63">
+<meta name="theme-color" content="#f6f4f1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">

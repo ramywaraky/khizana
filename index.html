@@ -7,7 +7,7 @@
 <link rel="icon" href="qurush.png">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0f5c63">
+<meta name="theme-color" content="#f6f4f1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -15,9 +15,9 @@
 <script src="vendor/firebase-app-compat.js"></script>
 <script src="vendor/firebase-auth-compat.js"></script>
 <script src="vendor/firebase-firestore-compat.js"></script>
-<script src="firebase-config.js?v=202612052216"></script>
-<script src="vendor/firebase-ai.js?v=202612052216"></script>
-<script src="shim.js?v=202612052216"></script>
+<script src="firebase-config.js?v=202612060049"></script>
+<script src="vendor/firebase-ai.js?v=202612060049"></script>
+<script src="shim.js?v=202612060049"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700&display=swap" rel="stylesheet">
 <style>
@@ -1644,11 +1644,19 @@ const THS=[
  ['3','صحراء','طين ورمل',{bg:'#f4ebdf',card:'#fffaf3',tan:'#ecdcc6',ol:'#b5543a',old:'#8f3f2a',mus:'#f0c36d',ink:'#3a2418',mut:'#7b6455',line:'#ead9c4',back:'#8f3f2a',acc:'#b5543a',on:'#fff4e8',dk:'#3a2418'}],
  ['4','وردي ناعم','برقوقي وخوخي',{bg:'#f8eeeb',card:'#fffaf8',tan:'#f0dcd6',ol:'#6b2d4f',old:'#4f2039',mus:'#f4a582',ink:'#2e1a25',mut:'#7d6570',line:'#ecd9d2',back:'#6b2d4f',acc:'#6b2d4f',on:'#fbeff3',dk:'#2e1a25'}],
  ['5','أبيض بسيط','أسود وليموني',{bg:'#f4f4f1',card:'#ffffff',tan:'#e9e9e4',ol:'#1b1d1a',old:'#000000',mus:'#c8f169',ink:'#141513',mut:'#6e6f6a',line:'#e1e1dc',back:'#1b1d1a',acc:'#1b1d1a',on:'#f5f5f2',dk:'#141513'}],
+ ['7','أزرق ملكي','أزرق ملكي وكريمي',{bg:'#f8f3f0',card:'#ffffff',tan:'#e9eef8',ol:'#014baa',old:'#013a85',mus:'#ff8a5c',ink:'#0b1e3d',mut:'#5b6478',line:'#e8e1da',back:'#014baa',acc:'#014baa',on:'#f8f3f0',dk:'#0b1e3d'},0,{bg:'#0a1426',card:'#111d33',tan:'#18284a',ol:'#0b5ccc',old:'#083f8f',mus:'#ff8a5c',ink:'#f8f3f0',mut:'#9aa6bf',line:'#22314f',back:'#050b18',acc:'#8fb6ff',on:'#f8f3f0',dk:'#060d1c'}],
+ ['8','ورق وحجر','أسود ومرجاني',{bg:'#f6f4f1',card:'#ffffff',tan:'#e4ded2',ol:'#000000',old:'#000000',mus:'#f95c4b',ink:'#111111',mut:'#6f6a62',line:'#e4ded2',back:'#000000',acc:'#000000',on:'#f6f4f1',dk:'#000000'},0,{bg:'#262626',card:'#303030',tan:'#3a3a3a',ol:'#454545',old:'#383838',mus:'#f95c4b',ink:'#f5f5f5',mut:'#b5b5b5',line:'#404040',back:'#1a1a1a',acc:'#ff7b6c',on:'#f5f5f5',dk:'#1a1a1a'}],
+ ['9','مرجاني وحجر','مرجاني وأسود',{bg:'#f6f4f1',card:'#ffffff',tan:'#e4ded2',ol:'#f95c4b',old:'#d94434',mus:'#e4ded2',ink:'#111111',mut:'#6f6a62',line:'#e4ded2',back:'#000000',acc:'#f95c4b',on:'#ffffff',dk:'#000000'},0,{bg:'#0e0d0c',card:'#1a1917',tan:'#2a2723',ol:'#f95c4b',old:'#d94434',mus:'#f95c4b',ink:'#f6f4f1',mut:'#a8a29a',line:'#2f2c28',back:'#000000',acc:'#ff7b6c',on:'#ffffff',dk:'#000000'}],
  ['6','ليلي فاخر','زمردي وشامبين',{bg:'#141614',card:'#1e211e',tan:'#2a2e29',ol:'#1f6f54',old:'#165540',mus:'#e8d3a3',ink:'#f1ede4',mut:'#a3a69c',line:'#30352f',back:'#0d0f0d',acc:'#7fd3a8',on:'#f1ede4',dk:'#0d0f0d'},1]];
-const thS=()=>'2';
-function applyDesign(){const t=THS.find(x=>x[0]===thS()),V=o=>Object.entries(o).map(([k,v])=>'--'+k+':'+v).join(';');$('thStyle').textContent=(t[3]?(t[4]?':root[data-mode]':':root[data-mode=light]')+'{'+(t[4]?'color-scheme:dark;':'')+V(t[3])+'}':'')+(t[5]?':root[data-mode=dark]{color-scheme:dark;'+V(t[5])+'}':'');applyAcc()}
-const ACC=[['1','مرجاني','الحالي','#ff8a5c'],['2','ذهبي رملي','بحر وذهب، طابع عماني','#e9b949'],['3','كهرماني','لون اللبان، دافي','#f5a524'],['4','خوخي هادي','أنعم على العين','#f6b49a'],['5','نحاسي','أرضي وأتقل','#d27a4e'],['6','ليموني','منعش وحديث','#c5e063'],['7','لؤلؤي','هادي وفخم، بدون لون صارخ','#efe0c2'],['8','وردي صحراوي','ناعم ومختلف','#e8a3a0']];
-const accS=()=>'1';
+const QP=new URLSearchParams(location.search);
+const thS=()=>QP.get('th')||'8';
+const DKS={
+ '1':{bg:'#1c1b19',card:'#272523',tan:'#312e2b',ol:'#3a3632',old:'#2e2b28',mus:'#f95c4b',ink:'#f6f4f1',mut:'#b0a99f',line:'#3a3733',back:'#111110',acc:'#ff7b6c',on:'#f6f4f1',dk:'#111110'},
+ '2':{bg:'#2b2926',card:'#36332f',tan:'#403c38',ol:'#4c4742',old:'#3f3b37',mus:'#f95c4b',ink:'#f6f4f1',mut:'#c2bbb1',line:'#4a4540',back:'#1f1d1b',acc:'#ff8577',on:'#f6f4f1',dk:'#1f1d1b'},
+ '3':{bg:'#262626',card:'#303030',tan:'#3a3a3a',ol:'#454545',old:'#383838',mus:'#f95c4b',ink:'#f5f5f5',mut:'#b5b5b5',line:'#404040',back:'#1a1a1a',acc:'#ff7b6c',on:'#f5f5f5',dk:'#1a1a1a'}};
+function applyDesign(){const t0=THS.find(x=>x[0]===thS()),t=QP.get('dk')&&DKS[QP.get('dk')]?[...t0.slice(0,5),DKS[QP.get('dk')]]:t0,V=o=>Object.entries(o).map(([k,v])=>'--'+k+':'+v).join(';');$('thStyle').textContent=(t[3]?(t[4]?':root[data-mode]':':root[data-mode=light]')+'{'+(t[4]?'color-scheme:dark;':'')+V(t[3])+'}':'')+(t[5]?':root[data-mode=dark]{color-scheme:dark;'+V(t[5])+'}':'');applyAcc()}
+const ACC=[['1','مرجاني','الحالي','#ff8a5c'],['2','ذهبي رملي','بحر وذهب، طابع عماني','#e9b949'],['3','كهرماني','لون اللبان، دافي','#f5a524'],['4','خوخي هادي','أنعم على العين','#f6b49a'],['5','نحاسي','أرضي وأتقل','#d27a4e'],['6','ليموني','منعش وحديث','#c5e063'],['7','لؤلؤي','هادي وفخم، بدون لون صارخ','#efe0c2'],['8','وردي صحراوي','ناعم ومختلف','#e8a3a0'],['9','سماوي','هادي مع الأزرق','#7cc4ff'],['10','ذهبي','فخم مع الأزرق','#f2c14e'],['11','مرجاني أحمر','Coral','#f95c4b'],['12','حجري','Stone','#e4ded2'],['13','أسود','Black','#000000']];
+const accS=()=>QP.get('acc')||'11';
 function applyAcc(){const c=ACC.find(x=>x[0]===accS())[3];$('thStyle').textContent+=`:root[data-mode]{--mus:${c}}:root[data-mode=dark]{--acc:color-mix(in srgb,${c} 85%,#fff)}`}
 function setAcc(k){LS.set('qirsh-acc',k);applyDesign();render();requestAnimationFrame(()=>{drawDots($('dotsH'));drawDots($('dotsR'))})}
 const FONTS=[['1','IBM Plex Sans Arabic','آي بي إم بلكس','الحالي: هادي وواضح','300;400;500;600'],['2','Tajawal','تجوّل','خفيف ونظيف، منتشر في تطبيقات الخليج','300;400;500;700'],['3','Almarai','المراعي','مدوّر وودود، مريح جدًا للقراءة','300;400;700'],['4','Cairo','القاهرة','عصري وعريض شوية','300;400;500;600'],['5','Noto Kufi Arabic','نوتو كوفي','كوفي هندسي ورسمي','300;400;500;600'],['6','Rubik','روبيك','حواف ناعمة ومرح','300;400;500;600'],['7','Alexandria','الإسكندرية','حديث وأنيق','300;400;500;600'],['8','El Messiri','المسيري','فيه لمسة خط يدوي','400;500;600']];
