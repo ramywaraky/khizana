@@ -1,5 +1,7 @@
 # خِزَانَة | KHIZANA — مصروف البيت
 
+**اللينك:** https://ramywaraky.github.io/khizana/
+
 تطبيق ويب (PWA) لمصروف البيت. شغال على GitHub Pages + Firebase (دخول Google + قاعدة بيانات Firestore).
 
 ## الإعداد (مرة واحدة)
