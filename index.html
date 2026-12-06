@@ -15,9 +15,9 @@
 <script src="vendor/firebase-app-compat.js"></script>
 <script src="vendor/firebase-auth-compat.js"></script>
 <script src="vendor/firebase-firestore-compat.js"></script>
-<script src="firebase-config.js?v=202612060255"></script>
-<script src="vendor/firebase-ai.js?v=202612060255"></script>
-<script src="shim.js?v=202612060255"></script>
+<script src="firebase-config.js?v=202612060314"></script>
+<script src="vendor/firebase-ai.js?v=202612060314"></script>
+<script src="shim.js?v=202612060314"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700&display=swap" rel="stylesheet">
 <style>
@@ -112,7 +112,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .sheet{visibility:hidden}.sheet.on{transform:translate(-50%,0);visibility:visible}
 .hdl{width:48px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 12px}
 .opts{border:1px solid var(--line);border-radius:24px;overflow:hidden;background:var(--bg)}
-.opt{display:flex;align-items:center;gap:14px;width:100%;background:none;border:0;border-bottom:1px solid var(--line);padding:14px;text-align:right}
+.opt{display:flex;align-items:center;gap:14px;width:100%;background:none;border:0;border-bottom:1px solid var(--line);padding:14px;text-align:start}
 .opt:last-child{border-bottom:0}
 .oi{width:52px;height:52px;border-radius:50%;background:var(--tan);display:grid;place-items:center;flex:none;color:var(--acc)}
 .opt b{font-size:17px}
@@ -149,7 +149,7 @@ html,body{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adju
 .hint{font-size:13px;color:var(--mut);margin:6px 0}
 .card{background:var(--card);border-radius:24px;padding:16px}
 .meter{height:12px;border-radius:6px;background:rgba(27,31,24,.13);overflow:hidden;margin:10px 0 6px}
-.meter i{display:block;height:100%;background:var(--dk);border-radius:6px}
+.meter i{display:block;height:100%;background:var(--inv);border-radius:6px}
 .crow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0}
 .crow .em{width:38px;height:38px;font-size:17px}
 .bar{display:block;height:9px;background:var(--tan);border-radius:5px;overflow:hidden;margin-top:4px}
@@ -158,11 +158,11 @@ html,body{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adju
 .crow .nm{font-size:14px;font-weight:500}
 .crow .v{font-weight:600;font-size:14px;white-space:nowrap;text-align:left}
 .grp{color:var(--mut);font-size:14px;font-weight:500;margin:18px 4px 8px}
-.row{display:flex;align-items:center;gap:12px;padding:12px 0;border:0;border-bottom:1px solid var(--line);width:100%;background:none;text-align:right;font-size:16px;font-weight:500}
+.row{display:flex;align-items:center;gap:12px;padding:12px 0;border:0;border-bottom:1px solid var(--line);width:100%;background:none;text-align:start;font-size:16px;font-weight:500}
 .row:last-child{border-bottom:0}
 .row .em{width:44px;height:44px;font-size:19px}
 .gc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
-.gcb{background:var(--card);border:0;border-radius:24px;padding:14px;text-align:right;display:flex;flex-direction:column;gap:6px;min-height:122px}
+.gcb{background:var(--card);border:0;border-radius:24px;padding:14px;text-align:start;display:flex;flex-direction:column;gap:6px;min-height:122px}
 .gcb .top{display:flex;align-items:center;width:100%}
 .gcb .em{width:44px;height:44px;font-size:19px}
 .gcb .l{font-size:13px;color:var(--mut)}
@@ -212,7 +212,7 @@ html,body{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adju
 .epick button.on{background:var(--mus)}
 .res{font-size:38px;font-weight:600;margin:6px 0;white-space:nowrap}
 .thumb{max-width:100%;max-height:220px;border-radius:16px;display:block;margin:8px auto}
-.code{font-size:34px;font-weight:600;letter-spacing:.2em;direction:ltr;text-align:right}
+.code{font-size:34px;font-weight:600;letter-spacing:.2em;direction:ltr;text-align:start}
 .badge{font-size:12px;border-radius:99px;padding:2px 10px;background:var(--tan);white-space:nowrap}
 .badge.o{background:#fde9b0;color:#6b4e00}
 .fund{background:var(--card);border-radius:22px;padding:14px;margin-bottom:10px}
@@ -457,7 +457,7 @@ b,strong,.tx .t1,.sc,.opt b,.row,.nrow b,.bbtn,.seg button,.nav button.on,.chipm
 .stag{border:0;background:var(--tan);color:var(--ink);border-radius:8px;padding:1px 6px;font:inherit;font-size:11px;min-height:0;height:auto;width:auto;max-width:150px;display:inline-block;margin-top:2px}
 /* font picker */
 .fg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
-.fopt{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:right}
+.fopt{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:start}
 .fopt.on{border-color:var(--ol);box-shadow:0 0 0 2px var(--ol)}
 .fopt .fs{font-size:15px;font-weight:400}
 .fopt .fs b{font-weight:600;font-size:17px}
@@ -527,6 +527,15 @@ b,strong,.tx .t1,.sc,.opt b,.row,.nrow b,.bbtn,.seg button,.nav button.on,.chipm
 .stabs{display:flex;gap:6px;background:var(--tan);border-radius:16px;padding:4px;margin-bottom:10px}
 .stabs button{flex:1;border:0;border-radius:12px;background:none;font:inherit;font-size:13px;padding:9px 4px;color:var(--ink);white-space:nowrap}
 .stabs button.on{background:var(--card);font-weight:700;box-shadow:0 1px 4px rgba(0,0,0,.1)}
+.stabs .stc{display:none}
+.stabs .stt,.stabs .sta{display:none}
+.stabs .sti svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px}
+.stabs button{display:flex;align-items:center;justify-content:center;gap:5px}
+.stabs [data-sec=all] .sti,.stabs [data-rsec=all] .sti{display:none}
+:root[data-tb="2"] .stabs{background:none;padding:0;border-radius:0;gap:0;border-bottom:1.5px solid var(--tan)}
+:root[data-tb="2"] .stabs button{background:none;box-shadow:none;border-radius:0;color:var(--mut);font-size:13.5px;padding:10px 2px 12px;position:relative}
+:root[data-tb="2"] .stabs button.on{color:var(--ink);font-weight:700;background:none;box-shadow:none}
+:root[data-tb="2"] .stabs button.on::after{content:"";position:absolute;bottom:-1.5px;left:18%;right:18%;height:3px;border-radius:3px;background:var(--mus)}
 .secp{display:flex;gap:8px;margin:4px 0 12px}
 .secp button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;border:1.5px solid var(--line);background:var(--card);border-radius:16px;padding:10px 6px;font:inherit;color:var(--ink)}
 .secp button b{font-size:15px;font-weight:700}.secp button small{font-size:11px;color:var(--mut)}
@@ -628,7 +637,7 @@ b,strong,.tx .t1,.sc,.opt b,.row,.nrow b,.bbtn,.seg button,.nav button.on,.chipm
 #hHero[data-hv="7"] .split span:nth-of-type(2){background:var(--mus);color:var(--dk)}
 #hHero[data-hv="7"] .split span:nth-of-type(2) b{color:var(--dk)}
 #hHero[data-hv="7"] .split b{font-size:22px}
-#hHero[data-hv="7"] .split .pbar{background:rgba(0,0,0,.12)}#hHero[data-hv="7"] .split .pbar i{background:var(--dk)}
+#hHero[data-hv="7"] .split .pbar{background:rgba(0,0,0,.12)}#hHero[data-hv="7"] .split .pbar i{background:var(--inv)}
 #hHero[data-hv="7"] .dots{display:none}
 #hHero[data-hv="8"]{background:var(--card);color:var(--ink);border:1.5px solid var(--line);padding:14px 16px}
 #hHero[data-hv="8"] .lab{color:var(--mut)}
@@ -703,14 +712,22 @@ b,strong,.tx .t1,.sc,.opt b,.row,.nrow b,.bbtn,.seg button,.nav button.on,.chipm
 .ntl h4{display:flex;align-items:center;justify-content:space-between}
 .ntl h4 button{border:0;background:none;color:var(--mus);font-weight:600;font-size:13px;padding:0}
 .nt1 .nc{display:flex;gap:12px;align-items:flex-start;background:var(--card);border-radius:18px;padding:12px;margin-bottom:8px}
-.nt1 .ni.w{background:color-mix(in srgb,var(--mus) 18%,var(--card));color:var(--mus)}.nt1 .ni.d{background:var(--dk);color:var(--bg)}
+.nt1 .ni.w{background:color-mix(in srgb,var(--mus) 18%,var(--card));color:var(--mus)}.nt1 .ni.d{background:var(--inv);color:var(--onv)}
 .nt1 .nt{font-size:11.5px;color:var(--mut);white-space:nowrap}
 .nt1 .na{display:flex;gap:6px;margin-top:8px}
 .nt1 .na button{border:0;font-size:12.5px;padding:6px 12px;border-radius:99px;font-weight:600}
-.nt1 .na .p{background:var(--dk);color:var(--bg)}.nt1 .na .s{background:var(--bg);color:var(--mut);font-weight:400}
+.nt1 .na .p{background:var(--inv);color:var(--onv)}.nt1 .na .s{background:var(--bg);color:var(--mut);font-weight:400}
 .ntl h4{margin:14px 2px 8px;font-size:13px;color:var(--mut);font-weight:500}
 .isr{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.isr:last-child{border-bottom:0}
 .isr .tc{flex:1}
+:root[data-mode=dark] .sth,:root[data-mode=dark] .cpt b,:root[data-mode=dark] .cph.auto,:root[data-mode=dark] .cph b,:root[data-mode=dark] .prwc small{color:var(--acc)}
+:root[data-mode=dark] .icopt.on,:root[data-mode=dark] .acopt.on,:root[data-mode=dark] .fopt.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+:root[data-mode=dark] .av.add,:root[data-mode=dark] .pfr.add .av{border-color:var(--mut);color:var(--mut)}
+:root[data-mode=dark] .chips.m button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:root[data-mode=dark] .secp button.on[data-v=shared]{border-color:var(--ink)}
+:root{--inv:var(--dk);--onv:var(--bg)}:root[data-mode=dark]{--inv:var(--ink);--onv:var(--bg)}
+[dir=ltr] path[d="M15 6l-6 6 6 6"],[dir=ltr] path[d="M9 6l6 6-6 6"]{transform-box:fill-box;transform-origin:center;transform:scaleX(-1)}
+[dir=ltr] body{text-align:left}
 </style>
 <style id="thStyle"></style>
 </head>
@@ -757,7 +774,7 @@ b,strong,.tx .t1,.sc,.opt b,.row,.nrow b,.bbtn,.seg button,.nav button.on,.chipm
   </div>
   <div class="sec">
     <div class="flt own" id="hFlt"><span>عرض:</span><select id="hFilter"><option value="all">كل المصاريف</option><option value="shared" class="own">المشتركة</option><option value="private" class="own">الخاصة بي</option><option value="mine">ما سجّلته أنا</option><option value="others">ما سجّله الآخرون</option><option value="inc" class="own">الدخل</option></select><button class="ib" id="hFbtn" aria-label="تصفية" style="width:42px;height:42px"><svg class="i" viewBox="0 0 24 24" style="width:19px"><path d="M4 5h16l-6 8v6l-4-2v-4z"/></svg></button></div>
-    <div class="stabs own" id="secTabs"><button data-sec="all">الكل</button><button data-sec="shared">🏠 مصروف البيت</button><button data-sec="private">🔒 خاص بي</button></div>
+    <div class="stabs own" id="secTabs"><span class="stt"></span><button data-sec="all"><span class="sti"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg></span><span class="stn">الكل</span><span class="sta"></span></button><button data-sec="shared"><span class="sti"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6h-6v6H4z"/></svg></span><span class="stn">مصروف البيت</span><span class="sta"></span></button><button data-sec="private"><span class="sti"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.6 7-5.6s6.2 2 7 5.6"/></svg></span><span class="stn">خاص بي</span><span class="sta"></span></button></div>
     <div class="memchip" id="memChip" hidden></div>
     <div class="list" id="hList"></div>
   </div>
@@ -768,7 +785,7 @@ b,strong,.tx .t1,.sc,.opt b,.row,.nrow b,.bbtn,.seg button,.nav button.on,.chipm
   <div class="tt"><h2>التقارير</h2><button class="ib" id="shareBtn" aria-label="مشاركة التقرير"><svg class="i" viewBox="0 0 24 24"><path d="M12 15V3M8 7l4-4 4 4M5 12v8h14v-8"/></svg></button></div>
   <div class="chips" id="yChips"></div>
   <div class="chips m" id="mChips"></div>
-  <div class="stabs own" id="rSecT" style="margin-top:4px"><button data-rsec="all" class="on">الكل</button><button data-rsec="shared">🏠 مصروف البيت</button><button data-rsec="private">🔒 خاص بي</button></div>
+  <div class="stabs own" id="rSecT" style="margin-top:4px"><span class="stt"></span><button data-rsec="all" class="on"><span class="sti"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg></span><span class="stn">الكل</span><span class="sta"></span></button><button data-rsec="shared"><span class="sti"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6h-6v6H4z"/></svg></span><span class="stn">مصروف البيت</span><span class="sta"></span></button><button data-rsec="private"><span class="sti"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.6 7-5.6s6.2 2 7 5.6"/></svg></span><span class="stn">خاص بي</span><span class="sta"></span></button></div>
   <div class="hero" style="margin-top:6px"><span class="lab" id="rLab">مصروف الشهر يومًا بيوم</span><span class="big" id="rTotal">0</span><span class="chipm" id="rAvg"></span><div class="dots" style="height:130px"><svg id="dotsR"></svg></div></div>
   <div class="tiles own"><div class="tile"><span class="pill">الدخل</span><span class="s">هذا الشهر</span><b id="rInc">0</b></div><div class="tile m"><span class="pill">الادخار</span><span class="s" id="rSavS">الدخل ناقص المصروف</span><b id="rSav">0</b></div></div>
   <div class="card sec">
@@ -846,8 +863,8 @@ b,strong,.tx .t1,.sc,.opt b,.row,.nrow b,.bbtn,.seg button,.nav button.on,.chipm
   </div>
   <div class="grp">المظهر</div>
   <div class="seg" id="themeSeg"><button data-th="auto">حسب الجهاز</button><button data-th="light" class="on">فاتح</button><button data-th="dark">داكن</button></div>
-  <div class="grp own">اللغة</div>
-  <div class="seg own"><button class="on">العربية</button><button disabled>English (قريبًا)</button></div>
+  <div class="grp">اللغة</div>
+  <div class="seg" id="langSeg" data-notr><button data-lang="ar">العربية</button><button data-lang="en">English</button></div>
   <button class="row pinrow" id="pinBtn"><span class="em" data-n="shield" data-e="🔐">🔐</span><span id="pinLab">رقم سري للدخول (PIN)</span><svg class="i ch" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
   <button class="outb" id="outBtn"><svg class="i" viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 8l-4 4 4 4M6 12h10"/></svg>تسجيل الخروج</button>
 </section>
@@ -1033,7 +1050,7 @@ b,strong,.tx .t1,.sc,.opt b,.row,.nrow b,.bbtn,.seg button,.nav button.on,.chipm
 <nav class="nav" id="nav">
   <button data-go="home" class="on"><svg class="i" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6h-6v6H4z"/></svg>الرئيسية</button>
   <button data-go="reports"><svg class="i" viewBox="0 0 24 24"><path d="M6 20V11M12 20V5M18 20v-7"/></svg>التقارير</button>
-  <button class="fab" id="cartBtn" aria-label="قائمة المشتريات" style="position:relative"><svg class="i" viewBox="0 0 24 24"><path d="M4 10h16l-1.6 9.2a1 1 0 0 1-1 .8H6.6a1 1 0 0 1-1-.8z"/><path d="M8 10l3-6M16 10l-3-6"/></svg><span class="bdg" id="cartN" hidden style="top:0;inset-inline-end:0;background:var(--dk);color:var(--bg)"></span></button>
+  <button class="fab" id="cartBtn" aria-label="قائمة المشتريات" style="position:relative"><svg class="i" viewBox="0 0 24 24"><path d="M4 10h16l-1.6 9.2a1 1 0 0 1-1 .8H6.6a1 1 0 0 1-1-.8z"/><path d="M8 10l3-6M16 10l-3-6"/></svg><span class="bdg" id="cartN" hidden style="top:0;inset-inline-end:0;background:#000;color:#fff;box-shadow:0 0 0 2px var(--mus)"></span></button>
   <button data-go="budget"><svg class="i" viewBox="0 0 24 24"><path d="M3 9l9-5 9 5M5 9v9M10 9v9M14 9v9M19 9v9M3 20h18"/></svg>الميزانية</button>
   <button data-go="settings"><svg class="i" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>الإعدادات</button>
 </nav>
@@ -1360,6 +1377,11 @@ const amS=x=>x.a?fmt(x.a)+' '+SYM():'';
 const AT=a=>({'💸':'مصروف جديد','🚨':'تعدّينا الميزانية','coins':'الراتب','🏦':'مبروك!','moon':'تذكير','🆕':'جديد في خزانة'}[a.e]||(/ميزاني/.test(a.t)?'الميزانية ماشية بسرعة':'خلّي بالك'));
 const greetW=()=>{const h=new Date().getHours();return h<12?'صباح الخير ☀️':'مساء الخير 🌙'};
 const AB=a=>a.t.replace(/^جديد في (قروش|خزانة):\s*/,'');
+const tbV='2';document.documentElement.dataset.tb=tbV;
+function stFill(id,cur){const E=visTx().filter(r=>isExp(r)&&inP(r,selM)),T={all:sum(E),shared:sum(E.filter(r=>r.vis==='shared')),private:sum(E.filter(r=>r.vis==='private'))};
+  const el=$(id);for(const b of el.querySelectorAll('button')){const k=b.dataset.sec||b.dataset.rsec,v=T[k]||0,pc=T.all?Math.round(v/T.all*100):0;const c=E.filter(r=>k==='all'||r.vis===k).length;b.style.setProperty('--p',k==='all'?100:pc);b.dataset.pc=(k==='all'?100:pc)+'%';b.querySelector('.sta').innerHTML=`<b>${esc(fmtS(v))}<small> ${esc(SYM())}</small></b><i class="stb"><i style="width:${k==='all'?100:pc}%"></i></i><em class="stc">${c}</em>`}
+  const n={all:'الكل',shared:'مصروف البيت',private:'خاص بي'}[cur]||'الكل';el.querySelector('.stt').textContent=n;
+}
 function renderNotif(A){
   A=A.filter(a=>a.e!=='bell'&&a.e!=='cal');ntA=A;const Z=snz(),td=today();
   const U=upcoming(7).filter(x=>!(x.id&&Z[x.id]===td));
@@ -1379,7 +1401,7 @@ function renderHome(){
   const t=pExp(selM),p=pExp(addM(selM,-1));
   $('hLab').textContent=ov()?'إجمالي مصروفي':'مصروف البيت';
   if(ov()){const E=visTx().filter(r=>isExp(r)&&inP(r,selM)),hs=sum(E.filter(r=>r.vis==='shared')),ps=sum(E.filter(r=>r.vis==='private'));const hp=hs+ps?Math.round(hs/(hs+ps)*100):0,tb=(+cfg.budget||0)+(+S.pbudget||0),tt=hs+ps;$('hSplit').innerHTML=`<div class="ring" style="--p:${hp}"><b>${hp}%</b><small>البيت</small></div><div class="bline">${tb?`<div class="bl1"><span>من ميزانية ${esc(fmtS(tb))} ${esc(SYM())}</span><b>${tt>tb?'تعدّيت بـ '+esc(fmtS(tt-tb)):'متبقي '+esc(fmtS(tb-tt))}</b></div><div class="bl2"><i style="width:${Math.min(100,tt/tb*100)}%" class="${tt>tb?'over':''}"></i></div>`:''}</div><div class="sbar"><i style="width:${hs+ps?hs/(hs+ps)*100:50}%"></i></div><span>🏠 البيت<b>${esc(fmtS(hs))}<small>${esc(SYM())}</small></b></span><span>🔒 خاص بي<b>${esc(fmtS(ps))}<small>${+S.pbudget?'من '+esc(fmtS(S.pbudget)):esc(SYM())}</small></b>${+S.pbudget?`<i class="pbar"><i style="width:${Math.min(100,ps/S.pbudget*100)}%" class="${ps>S.pbudget?'over':''}"></i></i>`:''}</span>`}
-  $('hFlt').hidden=ov();{const fv=$('hFilter').value;for(const b of $('secTabs').children)b.classList.toggle('on',b.dataset.sec===fv)}
+  $('hFlt').hidden=ov();{const fv=$('hFilter').value;for(const b of $('secTabs').querySelectorAll('button'))b.classList.toggle('on',b.dataset.sec===fv);stFill('secTabs',fv)}
   $('hTotal').innerHTML=esc(fmt(t))+'<small>'+esc(SYM())+'</small>';
   $('hChg').textContent=t&&p?((t>=p?'↑ ':'↓ ')+Math.abs(Math.round((t-p)/p*100))+'% عن '+mShort(addM(selM,-1))):'';$('hChg').hidden=!(t&&p);
   const hl=houseLeft(selM);
@@ -1449,7 +1471,7 @@ function insights(){
 let rSec='all';
 const rTx=()=>{const V=visTx();if(!ov())return V.filter(r=>r.vis==='shared');return rSec==='all'?V:V.filter(r=>r.vis===rSec||r.type==='inc')};
 function renderReports(){
-  for(const b of $('rSecT').children)b.classList.toggle('on',b.dataset.rsec===rSec);
+  for(const b of $('rSecT').querySelectorAll('button'))b.classList.toggle('on',b.dataset.rsec===rSec);stFill('rSecT',rSec);
   const V=rTx(),E=V.filter(r=>isExp(r)&&inP(r,selM)),t=sum(E),cp=curP(),cy=+cp.slice(0,4),sy=+selM.slice(0,4);
   const ys=[...new Set(V.map(r=>+pKey(r.date).slice(0,4)).concat(cy,sy))].sort((a,b)=>b-a);
   $('yChips').innerHTML=ys.map(y=>`<button data-y="${y}" class="${y===sy?'on':''}">${y}</button>`).join('');
@@ -2205,6 +2227,160 @@ applyHv();
 if(LS.get('qirsh-out')==='1')setTimeout(showOut,500);
 }
 </script>
+<script>/* English mode: translates the Arabic UI in place (text, placeholders, labels, dialogs). User data stays as typed. */
+(function(){
+const E={
+// nav / screens
+'الرئيسية':'Home','التقارير':'Reports','الميزانية':'Budget','الإعدادات':'Settings','كل العمليات':'All transactions','المصروفات':'Expenses','التقويم':'Calendar','حساباتي':'My accounts','الأسعار':'Prices','فلوسي':'My money','رسائل البنك':'Bank SMS','خروجاتي':'My outings','الادخار':'Savings','الدخل':'Income','الالتزامات':'Commitments','الالتزامات الشهرية':'Monthly commitments','الزكاة':'Zakat','التصنيفات':'Categories','حسابي':'My account','المنزل':'Household','أفراد المنزل':'Household members','الإشعارات':'Notifications','عن التطبيق':'About','قائمة المشتريات':'Shopping list','الديون':'Debts','الأقساط':'Installments','الجمعيات':'Jamiyas','مصادر الدخل':'Income sources',
+// common
+'الكل':'All','مصروف البيت':'Household','خاص بي':'Private','البيت':'Household','خاص':'Private','حفظ':'Save','حذف':'Delete','تعديل':'Edit','إضافة':'Add','أضف':'Add','إلغاء':'Cancel','إغلاق':'Close','رجوع':'Back','بحث':'Search','تم':'Done','تجاهل':'Dismiss','تراجع':'Undo','التالي':'Next','السابق':'Previous','الشهر التالي':'Next month','الشهر السابق':'Previous month','جديد':'New','سجّل':'Log','سددت':'Paid','سدّدت':'Paid','استلمت':'Received','فكّرني بعدين':'Remind me later','بكرة':'Tomorrow','النهارده':'Today','الأسبوع ده':'This week','هذا الشهر':'This month','الشهر ده':'this month','تصفية':'Filter','عرض:':'Show:','ر.ع':'OMR','مطابق ✓':'Matched ✓','حلّل':'Analyze','حلّل وسجّل':'Analyze & log','لأعلى':'Up','لأسفل':'Down','أساسي':'Default','الاسم':'Name','المبلغ':'Amount','التاريخ':'Date','الوصف':'Description','النوع':'Type','المكان':'Place','المكان:':'Place:','التكرار':'Repeat','العملة':'Currency','اللغة':'Language','المظهر':'Appearance','التطبيق':'App','فاتح':'Light','داكن':'Dark','حسب الجهاز':'System','العربية':'العربية','English (قريبًا)':'English','عضو':'Member','زوجتي':'My wife','جديد في خزانة':'New in Khizana','خزانة':'Khizana',
+// home
+'صباح الخير':'Good morning','مساء الخير':'Good evening','إجمالي مصروفي':'My total spending','الرصيد':'Balance','رصيدي الحالي':'My current balance','مصروفي':'My spending','سجّلته أنا هذا الشهر':'Logged by me this month','ميزانية البيت':'Household budget','المتبقي من ميزانية البيت':'Left of household budget','تعدّينا ميزانية البيت':'Over household budget','جرّب: وصلت رسالة من البنك':'Try: a bank SMS arrived','نموذج تجريبي ببيانات مثال: جرّب كل حاجة براحتك، ولا شيء يُحفظ.':'Demo with sample data: try anything, nothing is saved.','لم تُحدد ميزانية':'No budget set','تبديل البروفايل':'Switch profile','اختيار البروفايل':'Choose profile','الإشعارات ':'Notifications',
+// notifications
+'مصروف جديد':'New expense','الميزانية ماشية بسرعة':'Budget running fast','تعدّينا الميزانية':'Over budget','الراتب':'Salary','مبروك!':'Congrats!','تذكير':'Reminder','خلّي بالك':'Heads up','تنبيه':'Alert','مفيش إشعارات جديدة 👌':'No new notifications 👌','حساباتي، الادخار، خروجاتي، وتقارير بالسنين.':'My accounts, savings, outings, and yearly reports.',
+// expense form
+'مصروف':'Expense','دخل':'Income','مصروف جديد ':'New expense','إنت والزوجة بتشوفوه':'You and your wife see it','محدش يشوفه غيرك':'Only you see it','محدش يشوفها غيرك':'Only you see it','من حساب':'From account','بدون حساب':'No account','مثال: خضار من لولو':'e.g. vegetables from Lulu','أضف مصروف':'Add expense','كيف تريد التسجيل؟':'How do you want to log?','سجّل بصوتك':'Log by voice','قل المصروف بدل ما تكتبه':'Say it instead of typing','صوّر إيصالًا':'Snap a receipt','وخزانة تطلّع المبلغ والمتجر':'Khizana extracts amount & store','انقل من النوت':'Import from notes','الصق نوت المصاريف كلها مرة واحدة':'Paste all expense notes at once','رسالة بنك':'Bank SMS','الصقها وخزانة يفهمها':'Paste it and Khizana reads it','سجّل مصروفًا':'Log an expense','اضغط وقل مثلًا: «خضار ريالين ونص وبنزين ستة ريال»':'Tap and say e.g. “vegetables 2.5 rials and petrol 6 rials”','الكلام يظهر هنا، وتقدر تكتب أو تعدّل':'Text appears here; you can type or edit','ابدأ التسجيل':'Start recording','اختر صورة الإيصال أو صوّره':'Choose or take a receipt photo','اقرأ الإيصال':'Read receipt','الصق النوت كما هي، حتى لو مكتوبة بأي شكل. خزانة تطلّع كل مصروف ومبلغه وتصنيفه.':'Paste the note as is. Khizana extracts each expense, amount and category.','تاريخ هذه المصاريف':'Date of these expenses','الصق رسالة الخصم أو الإيداع من أي بنك في عمان، بالعربي أو الإنجليزي.':'Paste any debit/credit SMS from any bank, Arabic or English.','اقرأ الرسالة':'Read SMS','سجّلها تلقائيًا':'Log it automatically','مصروف خاص بي':'Private expense','مصروف مشترك على البيت':'Shared household expense','الخاص':'Private','المشترك':'Shared','الخاصة بي':'Mine (private)','المشتركة':'Shared',
+// categories
+'بقالة':'Groceries','مطاعم':'Restaurants','مواصلات':'Transport','سفر':'Travel','فواتير':'Bills','اشتراكات':'Subscriptions','تسوق':'Shopping','ترفيه':'Entertainment','صحة':'Health','إيجار':'Rent','تعليم':'Education','أطفال':'Kids','أقساط':'Installments','جمعيات':'Jamiyas','سداد ديون':'Debt payments','زكاة وصدقات':'Zakat & charity','تحويلات للأهل':'Family transfers','أخرى':'Other','عناية شخصية':'Personal care','ادخار':'Savings','راتب':'Salary','دخل إضافي':'Extra income','فري لانس':'Freelance','تحصيل دين':'Debt collected','استثمار':'Investment','هدية':'Gift',
+// budget
+'الميزانية الشهرية للبيت':'Monthly household budget','تعديل الميزانية':'Edit budget','🔒 ميزانيتي الخاصة':'🔒 My private budget','تعديل الميزانية الخاصة':'Edit private budget','+ تحديد ميزانية':'+ Set budget','+ تحديد ميزانية خاصة':'+ Set private budget','حدّد سقف لمصاريفك الشخصية كل شهر، وخزانة تنبّهك قبل ما تتعداه.':'Set a monthly cap for personal spending; Khizana warns you before you pass it.','ميزانيات التصنيفات':'Category budgets','لا توجد ميزانية محددة حتى الآن':'No budget set yet','الحد الشهري':'Monthly limit','المحفظة':'Wallet','محفظة البطاقات':'Card wallet','احسب زكاة مالك':'Calculate your zakat',
+// reports
+'مصاريف آخر 6 أشهر':'Spending, last 6 months','آخر 6 أشهر':'Last 6 months','آخر 3 سنوات':'Last 3 years','التفاصيل':'Details','مشاركة التقرير':'Share report','مصروف البيت حسب الشخص':'Household spending by person','اضغط على أي عمود لعرض تفاصيله':'Tap any bar for details','💡 ملاحظات':'💡 Insights','الدخل ناقص المصروف':'Income minus spending','حلقة الصرف حسب التصنيف':'Spending ring by category','كل يوم ومصروفه':'Daily spending','المصروف اليومي':'Daily spending',
+// money hub / obligations
+'💼 فلوسي':'💼 My money','💼 مصادر الدخل':'💼 Income sources','سجّل ديونك':'Log your debts','مفيش أقساط':'No installments','ضيف جمعية':'Add a jamiya','ابدأ صندوق':'Start a fund','سجّل دخلك':'Log your income','إجمالي الالتزامات الشهرية':'Total monthly commitments','+ إضافة التزام':'+ Add commitment','قسط':'Installment','جمعية':'Jamiya','دين أسدده':'Debt I owe','دين ليّا عند حد':'Money owed to me','دين عليّا':'I owe','دين ليّا':'Owed to me','اشتراك ثابت':'Fixed subscription','فاتورة (كهرباء، نت...)':'Bill (electricity, internet...)','فاتورة':'Bill','اشتراك':'Subscription','يوم الاستحقاق':'Due day','الدفعات المتبقية':'Remaining payments','فارغ = مفتوح':'Empty = open-ended','شهر قبضي للجمعية':'My jamiya payout month','عند السداد يُسجل كـ':'When paid, log as','لا توجد التزامات':'No commitments','أضف أقساطك واشتراكاتك لتتابع مواعيدها.':'Add installments and subscriptions to track due dates.','مواعيد الشهر':'This month’s dates','تقويم الشهر':'Month calendar','المستحق':'Due','اتدفع':'Paid','فاضل':'Left','مفيش مواعيد الشهر ده. ضيف أقساطك وفواتيرك من «فلوسي».':'No dates this month. Add installments and bills from “My money”.','مفيش مواعيد في اليوم ده. ضيف أقساطك وفواتيرك من «فلوسي».':'Nothing on this day. Add installments and bills from “My money”.',
+// savings / funds
+'إجمالي المدخرات':'Total savings','+ صندوق ادخار جديد':'+ New savings fund','اسم الصندوق':'Fund name','الهدف (ر.ع)':'Target (OMR)','إنشاء الصندوق':'Create fund','إيداع':'Deposit','سحب':'Withdraw','لا توجد صناديق':'No funds','أنشئ صندوقًا لهدف زي السفر أو الطوارئ.':'Create a fund for a goal like travel or emergencies.','الطوارئ':'Emergencies','سفر الصيف':'Summer trip',
+// income
+'متوسط الأسبوع':'Weekly average','💵 راتب الأسبوع':'💵 This week’s pay','عدد الساعات':'Hours','سعر الساعة':'Hourly rate','أو المبلغ مباشرة':'Or the amount directly','سجّل راتب الأسبوع':'Log weekly pay','اكتب الساعات وسعر الساعة، أو المبلغ مباشرة':'Enter hours and rate, or the amount directly','آخر 8 أسابيع':'Last 8 weeks','سجّل أول راتب أسبوعي وهيظهر هنا':'Log your first weekly pay to see it here','+ مصدر دخل جديد':'+ New income source','+ تسجيل دخل آخر':'+ Log other income','لا يوجد دخل مسجّل.':'No income logged.','لا يوجد دخل مسجّل':'No income logged','ضيف رواتبك وشغلك الفري لانس علشان تعرف كل مصدر بيدخّل كام.':'Add salaries and freelance work to see what each source brings in.','الشغل الأساسي':'Main job','تصميم فري لانس':'Freelance design','أسبوعي':'Weekly','شهري':'Monthly','غير منتظم':'Irregular','المبلغ المتوقع (اختياري)':'Expected amount (optional)','مثال: الشغل الأساسي، تصميم فري لانس':'e.g. Main job, freelance design','شغل إضافي':'Side job',
+// accounts / bank
+'إجمالي أرصدة حساباتي':'Total account balances','+ إضافة حساب أو بطاقة':'+ Add account or card','حساب بنكي':'Bank account','بطاقة ائتمان':'Credit card','كاش':'Cash','محفظة إلكترونية':'E-wallet','البنك':'Bank','آخر 4 أرقام':'Last 4 digits','آخر 4 أرقام تربط رسائل البنك بالحساب تلقائيًا.':'Last 4 digits link bank SMS to the account automatically.','يوم سداد البطاقة':'Card due day','الرصيد الحالي':'Current balance','حفظ الحساب':'Save account','أضف حساباتك وبطاقاتك لتعرف رصيد كل واحد.':'Add accounts and cards to see each balance.','حساب الراتب':'Salary account','بطاقة الائتمان':'Credit card','بطاقتي':'My card','آخر رصيد من البنك':'Last bank balance','المطابقة':'Reconciliation','رصيد خزانة = رصيد البنك':'Khizana balance = bank balance','مع رصيد خزانة':'vs Khizana balance','الصق رسالة بنك جديدة':'Paste a new bank SMS','عمليات من رسائل البنك':'Transactions from bank SMS','الصق أول رسالة بنك لتظهر هنا.':'Paste your first bank SMS to see it here.','لا توجد رسائل بعد':'No messages yet','التسجيل التلقائي من الآيفون':'Auto-logging from iPhone','افتح الاختصارات، ثم الأتمتة، ثم «رسالة»، واختر المرسل اسم بنكك.':'Open Shortcuts → Automation → “Message”, and choose your bank as sender.','أضف «نسخ إلى الحافظة» لنص الرسالة، ثم «فتح عنوان URL» لرابط خزانة.':'Add “Copy to Clipboard” for the message, then “Open URL” with the Khizana link.','اضغط «الصق رسالة بنك جديدة» هنا.':'Tap “Paste a new bank SMS” here.','التسجيل بدون أي ضغطة يحتاج تطبيق أندرويد يقرأ الرسائل، وده المرحلة الثانية.':'Zero-tap logging needs an Android app that reads SMS; that’s phase two.','بنك':'Bank','كاش أو رصيد غير مربوط بحساب':'Cash or balance not linked to an account','الرصيد النقدي':'Cash balance',
+// prices / cart
+'أسعار سجلتوها':'Prices you logged','🛒 قائمتك دلوقتي':'🛒 Your list now','🗺️ اشتري إيه منين':'🗺️ What to buy where','كل مكان وتحته الأصناف اللي أرخص فيه.':'Each store with the items that are cheapest there.','كل الأصناف':'All items','ابحث عن صنف…':'Search an item…','الأكثر شراء':'Most bought','الأحدث':'Newest','أبجدي':'A–Z','أكبر فرق':'Biggest gap','سجل السعر':'Price history','رجوع للمشتريات':'Back to shopping','لو اشتريت كل صنف من أرخص مكان هتوفر حوالي':'Buying each item at its cheapest store saves about','في كل وحدة.':'per unit.','مشتركة لكل أهل البيت: أي حد يضيف طلب يظهر عند الكل فورًا.':'Shared with the household: anything added shows for everyone instantly.','كل الأماكن':'All stores','📍 أي مكان':'📍 Any store','مثال: حليب 2 لتر':'e.g. Milk 2L','+ مكان جديد':'+ New store','+ السعر':'+ Price','تم الشراء':'Bought','تم شراؤه':'Bought','إلغاء الشراء':'Undo bought','سجّل المشترى كمصروف':'Log purchase as expense','امسح المشترى':'Clear bought','صنف':'items','سجّل أسعار من قائمة المشتريات وهتظهر هنا.':'Log prices from the shopping list to see them here.','لسه مفيش أسعار مسجلة.':'No prices logged yet.','مفيش صنف بالاسم ده.':'No item with that name.','القائمة فاضية. اكتب أي طلب أو اختار من فوق.':'The list is empty. Type an item or pick one above.','لسه مفيش أسعار مسجلة للصنف ده. أول ما تكتب سعره وتعلّم عليه إنه اتشرى هيظهر هنا.':'No prices for this item yet. Add a price and mark it bought to see it here.',
+'حليب':'Milk','خبز':'Bread','بيض':'Eggs','رز':'Rice','خضار':'Vegetables','فواكه':'Fruit','دجاج':'Chicken','سكر':'Sugar','قهوة':'Coffee','ماء':'Water','مناديل':'Tissues','منظفات':'Detergents','طماطم':'Tomatoes','حليب 2 لتر':'Milk 2L','منظف أرضيات':'Floor cleaner','ألعاب للأولاد':'Toys for the kids','عشا من البيك':'Dinner from Al Baik','🛵 طلبات':'🛵 Talabat','طلبات':'Talabat',
+// outings
+'المطاعم والترفيه والسفر':'Restaurants, fun & travel','متوسط الخروجة':'Avg per outing','للمرة الواحدة':'per outing','عدد الخروجات':'Outings','لا خروجات في هذا الشهر.':'No outings this month.',
+// zakat
+'النقد والمدخرات':'Cash & savings','استخدم رصيدي ومدخراتي':'Use my balance & savings','ذهب مدخر (جرام)':'Saved gold (grams)','العيار':'Karat','سعر جرام عيار 24 اليوم':'24K gram price today','أدخل سعر جرام الذهب لحساب النصاب.':'Enter the gold gram price to compute nisab.','استثمارات وديون لك':'Investments & money owed to you','ديون حالّة عليك':'Debts due on you','الزكاة المستحقة 2.5%':'Zakat due 2.5%','سجّل دفع الزكاة كمصروف':'Log zakat payment as expense','من محل الذهب':'From the gold shop',
+// categories screen
+'+ أضف تصنيفًا':'+ Add category','رتّب التصنيفات بالأسهم، والترتيب يظهر في شاشة الإضافة.':'Reorder with the arrows; the order shows in the add screen.','اسم التصنيف':'Category name','حفظ التصنيف':'Save category','مثال: هدايا':'e.g. Gifts','إيموجي':'Emoji',
+// account / house / members
+'اسمك':'Your name','اسمك كما يظهر للعائلة':'Your name as the family sees it','صورتك الرمزية':'Your avatar','إعدادات الحساب':'Account settings','اسم المنزل':'Household name','مثال: بيتنا':'e.g. Our home','بداية الشهر المالي':'Financial month start','أول الشهر (الافتراضي)':'1st of month (default)','مثلًا إذا كان راتبك ينزل يوم 25، اختر 25 ليُحسب «الشهر» من راتب إلى راتب.':'If your salary lands on the 25th, pick 25 so a “month” runs salary to salary.','ريال عماني (ر.ع)':'Omani rial (OMR)','🇴🇲 ريال عماني':'🇴🇲 Omani rial','🇦🇪 درهم إماراتي':'🇦🇪 UAE dirham','🇸🇦 ريال سعودي':'🇸🇦 Saudi riyal','🇰🇼 دينار كويتي':'🇰🇼 Kuwaiti dinar','🇶🇦 ريال قطري':'🇶🇦 Qatari riyal','🇧🇭 دينار بحريني':'🇧🇭 Bahraini dinar','🇪🇬 جنيه مصري':'🇪🇬 Egyptian pound','👑 مشرف المنزل':'👑 Household admin','مشرف المنزل':'Household admin','ادعُ عائلتك':'Invite your family','ادعُ أحدًا':'Invite someone','انسخ رسالة الدعوة لواتساب':'Copy WhatsApp invite','الفرد الجديد يرى المصاريف المشتركة وميزانية البيت فقط، ولا يرى راتبك ولا مصاريفك الخاصة.':'New members see shared expenses and the household budget only, not your salary or private spending.','إدارة أفراد المنزل':'Manage household members','تعديل أفراد المنزل':'Edit household members','تبديل البروفايل (شوف التطبيق كأي فرد)':'Switch profile (see the app as any member)','اختر صلاحية':'Choose a role','مساهم (Contributor)':'Contributor','اكتب إيميل Google بتاع زوجتك أو أي فرد من البيت، وابعتله الرابط.':'Enter the Google email of your wife or any household member, then send them the link.','أضف':'Add','مسموح له يدخل':'Allowed to sign in','صاحب البيت':'Household owner',
+// notif settings
+'مصروف جديد وتجاوز الميزانية':'New expense & over budget','عندما يسجّل أحد أفراد المنزل مصروفًا، أو عند تجاوز الميزانية':'When a member logs an expense, or the budget is exceeded','ضميرك':'Your conscience','تنبيه خفيف عندما يسبق صرفك الشهر، أو عند مصروف كبير':'A gentle nudge when spending outpaces the month, or a big expense','إشعارات الادخار':'Savings alerts','عند تحقيق هدف صندوق ادخار':'When a savings fund hits its goal','تذكير الالتزامات':'Commitment reminders','مواعيد الاشتراكات والأقساط والجمعيات المستحقة':'Upcoming subscriptions, installments and jamiyas','تذكير سداد البطاقة':'Card payment reminder','قبل موعد سداد بطاقة الائتمان بيوم':'A day before the credit card is due','تذكير يومي':'Daily reminder','تذكير مسائي إذا لم تسجّل أي حركة اليوم':'Evening reminder if nothing was logged today','إشعار التحديثات':'Update notices','عند صدور تحديث جديد لخزانة':'When a new Khizana update ships','تظهر التنبيهات أعلى الرئيسية عند فتح خزانة. إشعارات الموبايل نفسها تحتاج التطبيق الأصلي (المرحلة التالية).':'Alerts appear when you open Khizana. Phone push notifications need the native app (next phase).',
+// settings
+'تخطيط الشاشة الرئيسية':'Home layout','ألوان التطبيق':'App colors','شكل الأيقونات':'Icon style','الخط':'Font','رقم سري للدخول (PIN)':'Sign-in PIN','تسجيل الخروج':'Sign out','خرجت من خزانة':'You signed out of Khizana','بياناتك محفوظة وآمنة، ومحدش يقدر يشوفها من الجهاز ده لحد ما تدخل تاني.':'Your data is safe; no one can see it on this device until you sign in again.','الخروج من حساب Google':'Sign out of Google','اكتب الرقم السري':'Enter your PIN','الإصدار 1.2':'Version 1.2','مصمم لسلطنة عمان: الريال العماني، بنوك عمان، والزكاة.':'Built for Oman: Omani rial, Omani banks, and zakat.','خزانة تجمع مصروفات البيت في مكان واحد: أنت وزوجتك تسجلان، وكل واحد يرى ما يخصه فقط. الراتب والمصاريف الخاصة لك وحدك، والمصاريف المشتركة للبيت كله.':'Khizana keeps household spending in one place: you and your wife both log, and each sees only what’s theirs. Salary and private spending are yours alone; shared expenses are for the whole household.',
+// misc
+'أبو أحمد':'Abu Ahmed','أم أحمد':'Umm Ahmed','بيتنا':'Our home','أنا (صاحب الحساب)':'Me (owner)','الحالي':'Current','بطاقات تسحبها بالعرض':'Swipeable cards',
+// weekdays / months
+'الأحد':'Sunday','الاتنين':'Monday','الإثنين':'Monday','التلات':'Tuesday','الثلاثاء':'Tuesday','الأربع':'Wednesday','الأربعاء':'Wednesday','الخميس':'Thursday','الجمعة':'Friday','السبت':'Saturday',
+'ح':'S','ن':'M','ث':'T','ر':'W','خ':'T','ج':'F','س':'S'
+};
+const MO={'يناير':'January','فبراير':'February','مارس':'March','أبريل':'April','مايو':'May','يونيو':'June','يوليو':'July','أغسطس':'August','سبتمبر':'September','أكتوبر':'October','نوفمبر':'November','ديسمبر':'December'};
+Object.assign(E,MO);
+const N='([\\d.,]+(?: OMR)?)',W='(.+?)';
+const tw=s=>T1(s.trim());
+const P=[
+ [/^(.+) \(أنت\)$/,(m,a)=>tw(a)+' (you)'],
+ [new RegExp('^'+N+' من '+N+'$'),'$1 of $2'],
+ [new RegExp('^'+N+' صناديق$'),'$1 funds'],[new RegExp('^'+N+' حسابات$'),'$1 accounts'],[new RegExp('^'+N+' صنف$'),'$1 items'],[new RegExp('^'+N+' مصادر$'),'$1 sources'],
+ [new RegExp('^'+N+' عملية$'),'$1 transactions'],[new RegExp('^مصروف '+N+'$'),'spent $1'],
+ [new RegExp('^'+N+' ساعة$'),'$1 hrs'],[new RegExp('^'+N+' شهريًا$'),'$1/month'],[new RegExp('^'+N+' الشهر ده$'),'$1 this month'],[new RegExp('^الشهر ده '+N+'$'),'this month $1'],
+ [new RegExp('^'+N+'% من الدخل$'),'$1% of income'],
+ [new RegExp('^'+N+' من '+N+' صنف ليهم أسعار$'),'$1 of $2 items have prices'],
+ [new RegExp('^'+N+' مواعيد خلال 3 أيام$'),'$1 due within 3 days'],
+ [new RegExp('^يوم '+N+'$'),'Day $1'],[new RegExp('^متبقي '+N+'$'),'$1 left'],[new RegExp('^من '+N+'$'),'of $1'],[new RegExp('^المتبقي من '+N+'$'),'Left of $1'],
+ [new RegExp('^من ميزانية '+N+'$'),'of $1 budget'],[new RegExp('^فرق '+N+'$'),'Diff $1'],[new RegExp('^مواعيد الشهر \\('+N+'\\)$'),'This month ($1)'],
+ [new RegExp('^متوسط اليوم '+N+'$'),'Daily avg $1'],[new RegExp('^المتاح يوميًا: '+N+' لمدة '+N+' يوم$'),'Available daily: $1 for $2 days'],[new RegExp('^المتاح يوميًا: '+N+'$'),'Available daily: $1'],
+ [new RegExp('^([↑↓]) '+N+'% عن (\\S+)$'),(m,a,b,c)=>a+' '+b+'% vs '+(MO[c]||c)],
+ [/^آخر راتب (.+)$/,'Last salary $1'],[/^بتاريخ (.+)$/,'On $1'],
+ [new RegExp('^هذا الشهر · '+N+' (أسابيع|أسبوع)$'),'This month · $1 weeks'],
+ [new RegExp('^متبقي من '+N+'، وصرفت '+N+'$'),'Left of $1, spent $2'],[new RegExp('^متبقي من '+N+'، وصُرف '+N+'$'),'Left of $1, spent $2'],[new RegExp('^متبقي إجمالًا '+N+'$'),'$1 left in total'],
+ [/^(\S+) (\d{4})$/,(m,a,b)=>MO[a]?MO[a]+' '+b:m],
+ [new RegExp('^راتب الأسبوع \\('+N+' ساعة\\)$'),'Weekly pay ($1 hrs)'],
+ [new RegExp('^صرف '+N+'$'),'spent $1'],
+ [new RegExp('^✍️ سجّلتي '+N+' (.+) الشهر ده$'),'✍️ You logged $1 $2 this month'],
+ [new RegExp('^'+N+' كيلو × '+N+'$'),'$1 kg × $2'],[new RegExp('^'+N+'/حبة$'),'$1/pc'],[/^\/حبة$/,'/pc'],[/^\/كيلو$/,'/kg'],[new RegExp('^'+N+'/كيلو$'),'$1/kg'],
+ [/^دورك (\S+)$/,(m,a)=>'Your turn '+(MO[a]||a)],[/^قبضي (\S+) (\d{4})$/,(m,a,b)=>'payout '+(MO[a]||a)+' '+b],[/^دوري (\S+)$/,(m,a)=>'my turn '+(MO[a]||a)],
+ [new RegExp('^بعد '+N+' (أيام|يوم)$'),'in $1 days'],
+ [new RegExp('^عليّا '+N+'$'),'I owe $1'],[new RegExp('^ليّا '+N+'$'),'Owed to me $1'],
+ [new RegExp('^صرفت '+N+'% من ميزانيتك الخاصة في '+N+'% من الشهر\\.$'),'You spent $1% of your private budget in $2% of the month.'],
+ [new RegExp('^صرفنا '+N+'% من الميزانية في '+N+'% من الشهر، خفّف شوية\\.$'),'We spent $1% of the budget in $2% of the month. Ease up a little.'],
+ [new RegExp('^'+N+' مصروفات جديدة من أفراد البيت بمجموع '+N+'$'),'$1 new expenses from the household totaling $2'],
+ [/^(.+) سجّل مصروفًا جديدًا: (.+)$/,(m,a,b)=>tw(a)+' logged a new expense: '+b],
+ [new RegExp('^أكبر بند: (.+) بنسبة '+N+'% من المصروف\\.$'),(m,a,b)=>'Biggest item: '+tw(a)+' at '+b+'% of spending.'],
+ [new RegExp('^الخروجات '+N+' (\\S+) \\('+N+'% من المصروف\\)\\.$'),'Outings $1 $2 ($3% of spending).'],
+ [new RegExp('^نسبة الادخار هذا الشهر '+N+'% من الدخل\\.$'),'Savings rate this month: $1% of income.'],
+ [new RegExp('^(.+) زادت '+N+'% عن (\\S+)\\.$'),(m,a,b,c)=>tw(a)+' up '+b+'% vs '+(MO[c]||c)+'.'],
+ [new RegExp('^أحسنت: (.+) قلّت '+N+'% عن (\\S+)\\.$'),(m,a,b,c)=>'Nice: '+tw(a)+' down '+b+'% vs '+(MO[c]||c)+'.'],
+ [new RegExp('^كان ممكن توفر '+N+' (\\S+) في آخر مرة اشتريت$'),'You could have saved $1 $2 last time'],
+ [new RegExp('^🏆 '+N+' في (.+)$'),'🏆 $1 at $2'],
+ [/^أضافه (.+)$/,(m,a)=>'Added by '+tw(a)],[/^اشتُري (.+)$/,(m,a)=>'Bought by '+tw(a)],
+ [/^أهلًا (.+?) في (.+)$/,(m,a,b)=>'Hi '+tw(a)+', welcome to '+tw(b)],[/^أهلًا (.+)$/,(m,a)=>'Hi '+tw(a)],
+ [/^عرض مصاريف (.+)$/,(m,a)=>'View '+tw(a)+'’s spending'],
+ [/^دي شاشة (.+): من غير راتبك ولا مصاريفك الخاصة$/,(m,a)=>'This is '+tw(a)+'’s view: without your salary or private spending'],
+ [/^إيداع في (.+)$/,(m,a)=>'Deposit to '+tw(a)],[/^سداد بطاقة (.+?)( بكرة| النهارده)?$/,(m,a,b)=>tw(a)+' payment'+(b?' '+tw(b).toLowerCase():'')],
+ [/^(.+) (بكرة|النهارده)$/,(m,a,b)=>tw(a)+' '+tw(b).toLowerCase()],
+ [/^قبض (.+)$/,(m,a)=>'Payout: '+tw(a)],[/^دورك في الجمعية 🎉$/,'Your jamiya turn 🎉'],
+ [/^تم الحفظ: (.+)$/,(m,a)=>'Saved: '+tw(a)],[/^تم التعديل: (.+)$/,(m,a)=>'Updated: '+tw(a)],[/^سُجل سداد (.+)$/,(m,a)=>'Payment logged: '+tw(a)],[/^اتسجل استلام (.+)$/,(m,a)=>'Receipt logged: '+tw(a)],
+ [/^سُجّل راتب الأسبوع: (.+)$/,'Weekly pay logged: $1'],[/^سُجلت تلقائيًا: (.+)$/,(m,a)=>'Auto-logged: '+tw(a)],[/^سُجلت الزكاة: (.+)$/,'Zakat logged: $1'],
+ [/^أُنشئ صندوق (.+)$/,'Fund created: $1'],[/^أُضيف تصنيف (.+)$/,'Category added: $1'],[/^أُضيف (.+)$/,(m,a)=>'Added '+tw(a)],[/^اتضاف (.+)$/,(m,a)=>'Added '+tw(a)],[/^تم حفظ (.+)$/,(m,a)=>'Saved '+tw(a)],
+ [/^(.+) موجود في القائمة$/,'$1 is already on the list'],
+ [/^مفيش طلبات من (.+)\. اكتب طلب أو اختار من تحت\.$/,'Nothing from $1 yet. Type an item or pick below.'],
+ [/^لا توجد مصاريف في (.+)$/,(m,a)=>'No expenses in '+tw(a)],
+ [/^في (.+)$/,(m,a)=>'in '+tw(a)],
+ [/^الأيقونات (.+)$/,'Icons $1'],
+];
+
+Object.assign(E,{'السداد':'due','ديون':'Debts','كل المصاريف':'All spending','ما سجّلته أنا':'Logged by me','ما سجّله الآخرون':'Logged by others','مصاريفه بس':'Only theirs','مصروف الشهر':'This month’s spending','المبلغ الشهري':'Monthly amount','أقساط وديون واشتراكات وجمعيات':'Installments, debts, subscriptions & jamiyas','إيجار / تجارة / أخرى':'Rent / business / other','ابحث باسم أو تصنيف أو شخص':'Search by name, category or person','أضف بريد زوجتك أو أي فرد من البيت.':'Add your wife’s or any member’s email.','انسخ رابط الصفحة وابعته مع الرسالة دي.':'Copy the page link and send it with this message.','افتح قائمة':'Open the','أعلى صفحة خزانة في Claude.':'menu at the top of the Khizana page in Claude.','المشاركة (Share)':'Share','علشان يقدر يسجّل.':'so they can log.','إغلاق المعاينة':'Close preview','مثال: 44':'e.g. 44','مثال: حساب الراتب':'e.g. Salary account','مثال: سفر الصيف':'e.g. Summer trip','مثال: قسط السيارة':'e.g. Car installment','النصاب قيمة 85 جرامًا من الذهب عيار 24 مع مرور حول هجري. حساب تقريبي، وراجع جهة الإفتاء عند الشك.':'Nisab is the value of 85g of 24K gold held for a lunar year. Approximate; consult a scholar if unsure.','دائرة الميزانية':'Budget ring','كارت كبير ومربعين':'Big card + two tiles','بسيط بدون كروت':'Simple, no cards','مربعات ملونة':'Colored tiles','الأرقام الكبيرة':'Big numbers',
+'قسط السيارة':'Car installment','فاتورة الكهرباء':'Electricity bill','اشتراك الإنترنت':'Internet subscription','جمعية الشغل':'Work jamiya','سلفة من أخويا':'Loan from my brother','محمد (سلفته)':'Mohammed (loaned)','عيش وحليب وبيض':'Bread, milk & eggs','عشاء طلبات':'Talabat dinner','حفاضات وألعاب':'Diapers & toys','حلاق وعطر':'Barber & perfume','خضار وفاكهة':'Fruit & veg','تحويل للأهل عبر الصرافة':'Family transfer via exchange','بنزين المها':'Al Maha petrol','سينما فوكس':'VOX Cinema','شاهد':'Shahid','فاتورة نماء':'Nama bill','لولو هايبرماركت':'Lulu Hypermarket','نستو':'Nesto','رامز':'Ramez','القبائل للتخفيضات':'Al Qabail Discounts','أسواق هدايا العين':'Hadaya Al Ain',
+'البنك الوطني العماني':'National Bank of Oman','بنك مسقط':'Bank Muscat','بنك ظفار':'Bank Dhofar','بنك عمان العربي':'Oman Arab Bank','بنك نزوى':'Bank Nizwa','بنك العز الإسلامي':'Alizz Islamic Bank','صحار الدولي':'Sohar International','HSBC عمان':'HSBC Oman','البنك الأهلي':'Ahli Bank',
+'أبيض بسيط':'Simple white','أرضي وأتقل':'Earthy & bold','أزرق ملكي':'Royal blue','أزرق ملكي وكريمي':'Royal blue & cream','أسود':'Black','أسود على خردلي':'Black on mustard','أسود وليموني':'Black & lime','أسود ومرجاني':'Black & coral','أنعم على العين':'Easier on the eyes','إطار ذهبي':'Gold frame','الأصلي':'Original','الحالي: هادي وواضح':'Current: calm & clear','بحر مسقط':'Muscat sea','بحر وذهب، طابع عماني':'Sea & gold, Omani feel','برقوقي وخوخي':'Plum & peach','بيج على زيتوني':'Beige on olive','زيتوني على بيج':'Olive on beige','حجري':'Stone','حديث وأنيق':'Modern & elegant','حواف ناعمة ومرح':'Soft & playful','خردلي على أسود':'Mustard on black','خفيف ونظيف، منتشر في تطبيقات الخليج':'Light & clean, popular in Gulf apps','خوخي هادي':'Soft peach','ذهبي':'Gold','ذهبي رملي':'Sandy gold','زمردي وشامبين':'Emerald & champagne','زيتون وخردل':'Olive & mustard','سماوي':'Sky','صحراء':'Desert','طين ورمل':'Clay & sand','عصري وعريض شوية':'Modern, a bit wide','فخم مع الأزرق':'Luxe with blue','فيروزي ومرجاني':'Turquoise & coral','فيه لمسة خط يدوي':'Handwritten touch','كهرماني':'Amber','كوفي هندسي ورسمي':'Geometric Kufi','لؤلؤي':'Pearl','لون اللبان، دافي':'Frankincense, warm','ليلي فاخر':'Luxe night','ليموني':'Lime','مدوّر وودود، مريح جدًا للقراءة':'Rounded & friendly, very readable','مرجاني':'Coral','مرجاني أحمر':'Red coral','مرجاني وأسود':'Coral & black','مرجاني وحجر':'Coral & stone','منعش وحديث':'Fresh & modern','ناعم ومختلف':'Soft & different','نحاسي':'Copper','هادي مع الأزرق':'Calm with blue','هادي وفخم، بدون لون صارخ':'Calm & luxe, no loud color','وردي صحراوي':'Desert rose','وردي ناعم':'Soft pink','ورق وحجر':'Paper & stone','آي بي إم بلكس':'IBM Plex','روبيك':'Rubik','نوتو كوفي':'Noto Kufi','تجوّل':'Tajawal','المراعي':'Almarai','المسيري':'Messiri','القاهرة':'Cairo','الإسكندرية':'Alexandria',
+'معاينة التخطيطات لايف':'Live layout preview','معاينة التصاميم لايف':'Live design preview','معاينة لايف في كل الشاشات':'Live preview on every screen'});
+P.unshift(
+ [new RegExp('^السداد يوم '+N+'$'),'due day $1'],[new RegExp('^متوقع '+N+'$'),'expected $1'],
+ [new RegExp('^المتوقع في الشهر ≈ '+N+'$'),'Expected per month ≈ $1'],
+ [/^(أضافه|اشتُري) (.+?) ·$/,(m,a,b)=>(a==='أضافه'?'Added by ':'Bought by ')+T1(b)+' ·'],
+ [/^الأيقونات (\S+): (.+)$/,(m,a,b)=>'Icons '+a+': '+T1(b)]);
+
+
+Object.assign(E,{'تدخل لخزانة بحساب Claude الخاص بك، فلا تحتاج كلمة مرور منفصلة. بياناتك الخاصة محفوظة في مساحتك ولا يراها أي حساب آخر.':'You sign in with your own account, no separate password. Your private data stays in your space and no other account can see it.','تظهر التنبيهات أعلى الرئيسية عند فتح خزانة. إشعارات الموبايل نفسها تحتاج التطبيق الأصلي (المرحلة الثانية).':'Alerts show when you open Khizana. Phone push notifications need the native app (phase two).','خزانة تجمع مصروفات البيت في مكان واحد: أنت وزوجتك تسجلان، وكل واحد يرى ما يخصه فقط. الراتب ومصاريفك الخاصة لك وحدك، والمصاريف المشتركة للبيت كله.':'Khizana keeps household spending in one place: you and your wife both log, and each sees only what’s theirs. Salary and private spending are yours alone; shared expenses belong to the whole household.','خضار 2.5\nلولو 14.750\nعيش 300 بيسة\nدروس أحمد 40':'Vegetables 2.5\nLulu 14.750\nBread 300 baisa\nAhmed tutoring 40'});
+P.unshift([/^مثال: (.+)$/,(m,a)=>'e.g. '+T1(a)]);
+
+
+Object.assign(E,{'خِزَانَة':'Khizana','مصروف البيت في مكان واحد. ادخل بحساب Google علشان تبدأ.':'Household spending in one place. Sign in with Google to start.','الدخول بحساب Google':'Sign in with Google','مستني الإذن':'Waiting for access','الحساب ده لسه مش مضاف في البيت. ابعت الإيميل ده لصاحب البيت علشان يضيفك من «أفراد المنزل»:':'This account isn’t in the household yet. Send this email to the owner so they add you from “Household members”:','جرّب تاني':'Try again','الدخول بحساب تاني':'Use another account','ادخلي بحساب Google بتاعك من الرابط ده، وسجّلي أي مصروف من زر +:':'Sign in with your Google account from this link and log any expense:','نُسخت الرسالة بالرابط، الصقها في واتساب':'Message copied with the link, paste it in WhatsApp','الخروج من حساب Google على الجهاز ده؟':'Sign out of Google on this device?','اتضاف. ابعتله الرابط من زرار «انسخ رسالة الدعوة».':'Added. Send them the link with “Copy WhatsApp invite”.','اكتب إيميل صحيح':'Enter a valid email'});
+
+const AR=/[؀-ۿ]/;
+function T1(s){if(!s||!AR.test(s))return s;if(E[s]!=null)return E[s];
+  for(const [re,r] of P){if(re.test(s)){const o=s.replace(re,r);if(o!==s)return o}}return s}
+function core(s){{const w=T1(s);if(w!==s)return w}if(s.includes(' · ')){const L=s.split(' · ');const o=L.map(x=>core(x)).join(' · ');if(o!==s)return o}const m=s.match(/^([^؀-ۿ]*?)([؀-ۿ][\s\S]*?)([^؀-ۿ]*)$/);if(!m)return s;
+  let c=m[2];let t=E[c]!=null?E[c]:T1(c);
+  if(t===c&&c.includes(' · '))t=c.split(' · ').map(x=>core(x)).join(' · ');
+  if(t===c&&/، /.test(c)){const o=c.split(/(، )/).map(x=>x==='، '?', ':core(x)).join('');if(o.replace(/, /g,'، ')!==c)t=o}
+  return m[1]+t+m[3]}
+function tr(s){if(!s||!AR.test(s))return s;const lead=s.match(/^\s*/)[0],trail=s.match(/\s*$/)[0];let t=s.trim();
+  if(E[t]!=null)return lead+E[t]+trail;t=t.replace(/ر\.ع/g,'OMR');let o=E[t]!=null?E[t]:T1(t);if(o===t)o=core(t);return lead+o+trail}
+window.QTR=tr;
+const LS=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const on=()=>LS('khz-lang')==='en';
+const ATT=['placeholder','aria-label','title'];
+function walk(root){if(!on())return;
+  if(root.nodeType===3){const v=root.nodeValue;if(AR.test(v)){const t=tr(v);if(t!==v)root.nodeValue=t}return}
+  if(root.nodeType!==1)return;if(root.closest&&root.closest('[data-notr],script,style,textarea'))return;
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT);let n=root;
+  do{if(n.nodeType===3){const p=n.parentElement;if(p&&(p.closest('[data-notr]')||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.tagName)))continue;const v=n.nodeValue;if(AR.test(v)){const t=tr(v);if(t!==v)n.nodeValue=t}}
+   else for(const a of ATT){const v=n.getAttribute&&n.getAttribute(a);if(v&&AR.test(v)){const t=tr(v);if(t!==v)n.setAttribute(a,t)}}}while(n=w.nextNode())}
+let mo;
+function apply(){const en=on(),h=document.documentElement;h.lang=en?'en':'ar';h.dir=en?'ltr':'rtl';
+  if(en){walk(document.body);document.title=tr(document.title);if(!mo){mo=new MutationObserver(L=>{for(const m of L){if(m.type==='characterData')walk(m.target);else if(m.type==='attributes')walk(m.target);else m.addedNodes.forEach(walk)}});mo.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:ATT})}}
+  else if(mo){mo.disconnect();mo=null}}
+const oc=window.confirm.bind(window),oa=window.alert.bind(window),op=window.prompt.bind(window);
+window.confirm=m=>oc(on()?tr(String(m)):m);window.alert=m=>oa(on()?tr(String(m)):m);window.prompt=(m,d)=>op(on()?tr(String(m)):m,d);
+window.setLang=l=>{try{localStorage.setItem('khz-lang',l)}catch(e){}location.reload()};
+window.QLANG=on;
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply);else apply();
+})();
+</script>
+<script>{const L=localStorage.getItem("khz-lang")||"ar";for(const b of document.querySelectorAll("#langSeg [data-lang]")){b.classList.toggle("on",b.dataset.lang===L);b.onclick=()=>{if(b.dataset.lang!==L)setLang(b.dataset.lang)}}}</script>
 <script>/* no zoom */["gesturestart","gesturechange","gestureend"].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));document.addEventListener("touchmove",e=>{if(e.touches.length>1||(e.scale&&e.scale!==1))e.preventDefault()},{passive:false});</script>
 
 <script>
