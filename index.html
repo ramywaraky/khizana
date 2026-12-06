@@ -15,9 +15,9 @@
 <script src="vendor/firebase-app-compat.js"></script>
 <script src="vendor/firebase-auth-compat.js"></script>
 <script src="vendor/firebase-firestore-compat.js"></script>
-<script src="firebase-config.js?v=202612060314"></script>
-<script src="vendor/firebase-ai.js?v=202612060314"></script>
-<script src="shim.js?v=202612060314"></script>
+<script src="firebase-config.js?v=202612060317"></script>
+<script src="vendor/firebase-ai.js?v=202612060317"></script>
+<script src="shim.js?v=202612060317"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700&display=swap" rel="stylesheet">
 <style>
@@ -1164,9 +1164,9 @@ const DEF=[
  {k:'kids',n:'أطفال',e:'cradle',kw:['حضانة','حفاض','بامبرز','حليب أطفال','أطفال','الأولاد']},
  {k:'inst',n:'أقساط',e:'scroll',kw:['قسط','أقساط','اقساط','تمويل','loan']},
  {k:'jamia',n:'جمعيات',e:'rings',kw:['جمعية','جمعيه']},
- {k:'debt',n:'سداد ديون',e:'scales',kw:['دين','سداد','سلفة']},
- {k:'zakat',n:'زكاة وصدقات',e:'dome',kw:['زكاة','زكاه','صدقة','صدقه','تبرع']},
- {k:'family',n:'تحويلات للأهل',e:'envelope',kw:['تحويل للأهل','exchange','صرافة','western union','للوالد','للوالدة','لماما','لبابا','حوالة']},
+ {k:'debt',n:'ديون',e:'scales',kw:['دين','سداد','سلفة']},
+ {k:'zakat',n:'صدقات',e:'dome',kw:['زكاة','زكاه','صدقة','صدقه','تبرع']},
+ {k:'family',n:'تحويل',e:'envelope',kw:['تحويل للأهل','exchange','صرافة','western union','للوالد','للوالدة','لماما','لبابا','حوالة']},
  {k:'other',n:'أخرى',e:'chest',kw:[]}];
 const INC=[{k:'salary',n:'راتب',e:'purse'},{k:'free',n:'فري لانس',e:'phone'},{k:'extra',n:'دخل إضافي',e:'coins'},{k:'collect',n:'تحصيل دين',e:'scales'},{k:'refund',n:'استرداد',e:'refund'}];
 const SAVC={k:'sav',n:'ادخار',e:'vault'};
@@ -1893,7 +1893,9 @@ $('mSt').onclick=e=>{const b=e.target.closest('[data-mst]');if(!b)return;const n
   if(old===n){v=v.replace(n,'').replace(/^\s*[-–·]\s*|\s*[-–·]\s*$/g,'').trim()}else if(old){v=v.replace(old,n)}else v=v?v+' - '+n:n;inp.value=v;
   if(!catTouched&&old!==n){mcat=/طلبات/.test(n)?'food':'home';if(mtype==='exp')mvis=mvis}drawMCats();const o=$('mSt').querySelector('.on');if(o)o.scrollIntoView({block:'nearest',inline:'center'})};
 $('mNote').addEventListener('input',()=>drawMSt());
+const MEX={"home": "خضار من لولو", "food": "عشا من البيك", "car": "بنزين المها", "travel": "تذاكر صلالة", "bills": "فاتورة الكهرباء", "subs": "اشتراك شاهد", "shop": "هدوم العيد", "fun": "سينما فوكس", "health": "صيدلية", "personal": "حلاق", "rent": "إيجار الشقة", "edu": "رسوم المدرسة", "kids": "حفاضات", "inst": "قسط السيارة", "jamia": "جمعية الشغل", "debt": "سلفة أخويا", "zakat": "صدقة الجمعة", "family": "تحويل للوالدة", "other": "هدية", "salary": "راتب الشهر", "free": "تصميم لوجو", "extra": "شغل إضافي", "collect": "رجّع السلفة", "refund": "استرجاع من أمازون"};
 function drawMCats(){
+  $('mNote').placeholder='مثال: '+(MEX[mcat]||'وصف قصير');
   const list=mtype==='inc'?INC:allCats();
   $('mCats').innerHTML=list.map(c=>`<button class="cc ${c.k===mcat?'on':''}" data-mc="${esc(c.k)}"><span class="em">${ico(c.e)}</span>${esc(c.n)}</button>`).join('');
   $('mVisW').hidden=mtype==='inc';drawMSt();
@@ -2349,6 +2351,8 @@ P.unshift([/^مثال: (.+)$/,(m,a)=>'e.g. '+T1(a)]);
 
 Object.assign(E,{'خِزَانَة':'Khizana','مصروف البيت في مكان واحد. ادخل بحساب Google علشان تبدأ.':'Household spending in one place. Sign in with Google to start.','الدخول بحساب Google':'Sign in with Google','مستني الإذن':'Waiting for access','الحساب ده لسه مش مضاف في البيت. ابعت الإيميل ده لصاحب البيت علشان يضيفك من «أفراد المنزل»:':'This account isn’t in the household yet. Send this email to the owner so they add you from “Household members”:','جرّب تاني':'Try again','الدخول بحساب تاني':'Use another account','ادخلي بحساب Google بتاعك من الرابط ده، وسجّلي أي مصروف من زر +:':'Sign in with your Google account from this link and log any expense:','نُسخت الرسالة بالرابط، الصقها في واتساب':'Message copied with the link, paste it in WhatsApp','الخروج من حساب Google على الجهاز ده؟':'Sign out of Google on this device?','اتضاف. ابعتله الرابط من زرار «انسخ رسالة الدعوة».':'Added. Send them the link with “Copy WhatsApp invite”.','اكتب إيميل صحيح':'Enter a valid email'});
 
+
+Object.assign(E,{'صدقات':'Charity','تحويل':'Transfer','وصف قصير':'short description','خضار من لولو':'vegetables from Lulu','عشا من البيك':'dinner from Al Baik','تذاكر صلالة':'Salalah tickets','اشتراك شاهد':'Shahid subscription','هدوم العيد':'Eid clothes','صيدلية':'pharmacy','حلاق':'barber','إيجار الشقة':'apartment rent','رسوم المدرسة':'school fees','حفاضات':'diapers','سلفة أخويا':'loan from my brother','صدقة الجمعة':'Friday charity','تحويل للوالدة':'transfer to mom','هدية':'gift','راتب الشهر':'monthly salary','تصميم لوجو':'logo design','شغل إضافي':'side job','رجّع السلفة':'loan paid back','استرجاع من أمازون':'Amazon refund'});
 const AR=/[؀-ۿ]/;
 function T1(s){if(!s||!AR.test(s))return s;if(E[s]!=null)return E[s];
   for(const [re,r] of P){if(re.test(s)){const o=s.replace(re,r);if(o!==s)return o}}return s}
