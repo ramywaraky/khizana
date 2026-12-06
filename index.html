@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>قروش - Qurush</title>
+<title>خِزَانَة | KHIZANA</title>
 <link rel="icon" href="qurush.png">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="manifest" href="manifest.json">
@@ -11,13 +11,13 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="قروش">
+<meta name="apple-mobile-web-app-title" content="خزانة">
 <script src="vendor/firebase-app-compat.js"></script>
 <script src="vendor/firebase-auth-compat.js"></script>
 <script src="vendor/firebase-firestore-compat.js"></script>
-<script src="firebase-config.js?v=202612060205"></script>
-<script src="vendor/firebase-ai.js?v=202612060205"></script>
-<script src="shim.js?v=202612060205"></script>
+<script src="firebase-config.js?v=202612060232"></script>
+<script src="vendor/firebase-ai.js?v=202612060232"></script>
+<script src="shim.js?v=202612060232"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700&display=swap" rel="stylesheet">
 <style>
@@ -693,6 +693,78 @@ b,strong,.tx .t1,.sc,.opt b,.row,.nrow b,.bbtn,.seg button,.nav button.on,.chipm
 .calsum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
 .calsum div{background:var(--bg);border-radius:16px;padding:10px;font-size:12px;color:var(--mut)}.calsum b{display:block;color:var(--ink);font-size:16px;margin-top:2px}
 .ntl .alert{border-inline-start-width:4px}
+.ntv{display:flex;gap:4px;background:var(--tan);border-radius:99px;padding:3px;margin:0 0 6px}
+.ntv button{flex:1;border:0;background:none;border-radius:99px;padding:7px;font-size:13px;color:var(--mut)}
+.ntv button.on{background:var(--dk);color:var(--bg);font-weight:600}
+.ntl .ni{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;flex:none;background:var(--tan);color:var(--ink)}
+.ntl .ni svg{width:20px;height:20px}
+.ntl .nb{flex:1;min-width:0}.ntl .n1{font-weight:700;font-size:14.5px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}.ntl .n2{font-size:13px;color:var(--mut);margin-top:3px;line-height:1.5}
+.ntl .dt{width:7px;height:7px;border-radius:50%;background:var(--mus);flex:none}
+.ntl .nx{border:0;background:none;color:var(--mut);font-size:13px;padding:6px}
+.ntl h4{display:flex;align-items:center;justify-content:space-between}
+.ntl h4 button{border:0;background:none;color:var(--mus);font-weight:600;font-size:13px;padding:0}
+.nt1 .nc{display:flex;gap:12px;align-items:flex-start;background:var(--card);border-radius:18px;padding:12px;margin-bottom:8px}
+.nt1 .ni.w{background:color-mix(in srgb,var(--mus) 18%,var(--card));color:var(--mus)}.nt1 .ni.d{background:var(--dk);color:var(--bg)}
+.nt1 .nt{font-size:11.5px;color:var(--mut);white-space:nowrap}
+.nt1 .na{display:flex;gap:6px;margin-top:8px}
+.nt1 .na button{border:0;font-size:12.5px;padding:6px 12px;border-radius:99px;font-weight:600}
+.nt1 .na .p{background:var(--dk);color:var(--bg)}.nt1 .na .s{background:var(--bg);color:var(--mut);font-weight:400}
+.nt2 .nsum{background:var(--dk);color:var(--bg);border-radius:20px;padding:14px;display:flex;align-items:center;gap:10px;margin-top:4px}
+.nt2 .nsum b{font-size:26px;font-weight:800}.nt2 .nsum small{display:block;opacity:.7;font-size:12px}
+.nt2 .nsum>span{margin-inline-start:auto;background:var(--mus);color:#000;border-radius:99px;padding:7px 12px;font-size:12.5px;font-weight:700}
+.nt2 .nr{display:flex;align-items:center;gap:12px;padding:10px 2px;border-bottom:1px solid var(--line)}
+.nt2 .nr:last-of-type{border:0}
+.nt2 .day{width:48px;text-align:center;flex:none;border-radius:14px;background:var(--card);padding:5px 0}
+.nt2 .day b{display:block;font-size:18px;line-height:1.15}.nt2 .day small{font-size:10.5px;color:var(--mut)}
+.nt2 .day.hot{background:var(--mus);color:#000}.nt2 .day.hot small{color:#000}
+.nt2 .am{font-weight:800;font-size:14.5px}.nt2 .am.in{color:var(--mus)}
+.nt2 .nr .p{border:0;background:var(--dk);color:var(--bg);border-radius:99px;padding:6px 10px;font-size:12px;font-weight:600}
+.nt2 .ntip{display:flex;gap:10px;align-items:center;background:var(--card);border-radius:16px;padding:9px 12px;font-size:13px;margin-bottom:7px}
+.nt2 .ntip .ni{width:30px;height:30px;background:none;color:var(--mus)}
+.nt3 .ntab{display:flex;gap:6px;margin:2px 0 4px}
+.nt3 .ntab button{border:0;padding:7px 14px;border-radius:99px;background:var(--card);font-size:13px;color:var(--mut)}
+.nt3 .ntab button.on{background:var(--dk);color:var(--bg)}
+.nt3 .ntab em{font-style:normal;background:var(--mus);color:#000;border-radius:99px;padding:0 6px;font-size:11px;margin-inline-start:5px}
+.nt3 .nbox{background:var(--card);border-radius:20px;overflow:hidden}
+.nt3 .nsw{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-bottom:1px solid var(--bg)}
+.nt3 .nsw::-webkit-scrollbar{display:none}.nt3 .nsw:last-child{border:0}
+.nt3 .nit{flex:0 0 100%;scroll-snap-align:start;display:flex;gap:12px;align-items:center;padding:12px 16px;position:relative}
+.nt3 .nit.un::before{content:"";position:absolute;inset-inline-start:6px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--mus)}
+.nt3 .ni{width:30px;height:30px;background:none}
+.nt3 .n1{font-weight:600;font-size:14px}.nt3 .n2{font-size:12px}
+.nt3 .done{flex:0 0 84px;scroll-snap-align:end;border:0;background:var(--mus);color:#000;font-weight:700;font-size:13px}
+.nt4 .nchips{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:4px -16px 0;padding:0 16px 4px;scrollbar-width:none}
+.nt4 .nchip{flex:0 0 78%;scroll-snap-align:start;display:flex;gap:10px;align-items:flex-start;background:var(--card);border-radius:18px;padding:12px;border-top:3px solid var(--mus)}
+.nt4 .nchip b{display:block;font-size:14px}.nt4 .nchip span{font-size:12.5px;color:var(--mut);line-height:1.5}
+.nt4 .nchip .ni{width:34px;height:34px;color:var(--mus);background:color-mix(in srgb,var(--mus) 15%,var(--card))}
+.nt4 .tl{position:relative;padding-inline-start:4px}
+.nt4 .tlg{display:flex;gap:12px;position:relative;padding-bottom:12px}
+.nt4 .tlg::before{content:"";position:absolute;inset-inline-start:36px;top:0;bottom:0;width:2px;background:var(--line)}
+.nt4 .tlg:last-child::before{display:none}
+.nt4 .tld{position:relative;z-index:1;box-shadow:0 0 0 4px var(--bg);width:66px;flex:none;text-align:center;background:var(--card);border-radius:14px;padding:7px 2px;height:max-content}
+.nt4 .tld b{display:block;font-size:13px}.nt4 .tld small{font-size:11px;color:var(--mut)}
+.nt4 .tld.hot{background:var(--mus);color:#000}.nt4 .tld.hot small{color:#000}
+.nt4 .tli{flex:1;display:flex;flex-direction:column;gap:6px}
+.nt4 .tlc{display:flex;gap:10px;align-items:center;background:var(--card);border-radius:16px;padding:10px 12px}
+.nt4 .tlc .ni{width:32px;height:32px}.nt4 .am{font-weight:800;font-size:14px}.nt4 .am.in{color:var(--mus)}
+.nt4 .p,.nt5 .p,.nt6 .p{border:0;background:var(--dk);color:var(--bg);border-radius:99px;padding:6px 11px;font-size:12px;font-weight:600;flex:none}
+.nt5 .nbrief{background:var(--dk);color:var(--bg);border-radius:22px;padding:16px;margin-top:4px}
+.nt5 .nbrief small{opacity:.7;font-size:12.5px}.nt5 .nbrief p{margin:6px 0 0;font-size:15.5px;line-height:1.8}
+.nt5 .nbrief b{color:var(--mus)}.nt5 .nbrief .p{background:var(--mus);color:#000;margin-top:10px;padding:8px 16px;font-size:13px}
+.nt5 .nhs{display:flex;gap:8px;overflow-x:auto;margin:12px -16px 0;padding:0 16px 4px;scrollbar-width:none}
+.nt5 .nhc{flex:0 0 118px;background:var(--card);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.nt5 .nhc .w{font-size:11.5px;color:var(--mut)}.nt5 .nhc b{font-size:13.5px;line-height:1.4}.nt5 .nhc .am{font-weight:800;font-size:15px}
+.nt5 .nhc.hot{box-shadow:inset 0 0 0 2px var(--mus)}.nt5 .nhc.hot .w{color:var(--mus);font-weight:700}
+.nt5 .nhc .ni{width:34px;height:34px}
+.nt5 .nln{display:flex;gap:12px;align-items:center;padding:10px 2px;border-bottom:1px solid var(--line)}
+.nt5 .nln:last-child{border:0}.nt5 .nln .ni{width:34px;height:34px}
+.nt6 .pdot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-inline-end:6px}
+.nt6 .pdot.r{background:var(--mus)}.nt6 .pdot.o{background:#e9a23b}.nt6 .pdot.g{background:var(--mut)}
+.nt6 .pc{font-style:normal;font-size:11px;background:var(--tan);color:var(--ink);border-radius:99px;padding:1px 7px;margin-inline-start:4px}
+.nt6 .npr{display:flex;gap:12px;align-items:center;background:var(--card);border-radius:16px;padding:11px 12px;margin-bottom:7px;border-inline-start:4px solid var(--mut)}
+.nt6 .npr.r{border-color:var(--mus)}.nt6 .npr.o{border-color:#e9a23b}.nt6 .npr.g{border-color:var(--line)}
+.nt6 .npr .ni{width:34px;height:34px}
+.nhint{font-size:11.5px;color:var(--mut);text-align:center;margin-top:10px}
 .ntl h4{margin:14px 2px 8px;font-size:13px;color:var(--mut);font-weight:500}
 .isr{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.isr:last-child{border-bottom:0}
 .isr .tc{flex:1}
@@ -707,8 +779,8 @@ b,strong,.tx .t1,.sc,.opt b,.row,.nrow b,.bbtn,.seg button,.nav button.on,.chipm
 <!-- ============ HOME ============ -->
 <section class="scr" id="s-home">
   <div class="hd">
-    <img class="logo" id="hLogo" src="qurush.png" alt="قروش"><button class="pfb" id="pfAv" aria-label="تبديل البروفايل" hidden></button>
-    <div class="sp"><h1 id="greet">أهلًا</h1><p id="greet2">في قروش</p></div>
+    <img class="logo" id="hLogo" src="qurush.png" alt="خزانة"><button class="pfb" id="pfAv" aria-label="تبديل البروفايل" hidden></button>
+    <div class="sp"><h1 id="greet">أهلًا</h1><p id="greet2">في خزانة</p></div>
     <button class="ib" id="pfIc" aria-label="أفراد المنزل" style="position:relative" hidden><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="16.5" cy="9" r="2.6"/><path d="M15.5 14.2c2.6-.3 4.6 1.3 5 4.3"/></svg><span class="bdg" id="pfN"></span></button>
     <button class="ib" id="bellBtn" aria-label="الإشعارات" style="position:relative"><svg class="i" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg><span class="bdg" id="bellN" hidden></span></button>
     <button class="ib" data-go="log" data-search="1" aria-label="بحث"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
@@ -780,7 +852,7 @@ b,strong,.tx .t1,.sc,.opt b,.row,.nrow b,.bbtn,.seg button,.nav button.on,.chipm
   <div class="pbud own" id="pBud">
     <div class="pbh"><span class="pill">🔒 ميزانيتي الخاصة</span><small>محدش يشوفها غيرك</small></div>
     <div id="pbHas"><span class="big" id="pbLeft">0</span><span id="pbSub" class="pbs"></span><div class="meter"><i id="pbMeter" style="width:0"></i></div><span id="pbDaily" class="pbs"></span></div>
-    <p id="pbNone" class="pbs" style="margin:6px 0 0">حدّد سقف لمصاريفك الشخصية كل شهر، وقروش ينبّهك قبل ما تتعداه.</p>
+    <p id="pbNone" class="pbs" style="margin:6px 0 0">حدّد سقف لمصاريفك الشخصية كل شهر، وخزانة تنبّهك قبل ما تتعداه.</p>
     <button class="gbtn" id="pbEditBtn">+ تحديد ميزانية خاصة</button>
     <div id="pbEdit" hidden style="gap:8px;width:100%;margin-top:10px"><input id="pbInput" inputmode="decimal" placeholder="المبلغ الشهري"><button class="gbtn" id="pbSave">حفظ</button></div>
   </div>
@@ -848,11 +920,11 @@ b,strong,.tx .t1,.sc,.opt b,.row,.nrow b,.bbtn,.seg button,.nav button.on,.chipm
 
 <section class="scr" id="s-bank" hidden>
   <div class="tt c"><button class="ib" data-back aria-label="رجوع"><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button><h2>رسائل البنك</h2><span style="width:46px"></span></div>
-  <div class="tiles" style="margin-top:0"><div class="tile"><span class="pill">آخر رصيد من البنك</span><span class="s" id="bkWhen"></span><b id="bkBal">—</b></div><div class="tile m"><span class="pill">المطابقة</span><span class="s" id="bkDiffS">مع رصيد قروش</span><b id="bkDiff">—</b></div></div>
+  <div class="tiles" style="margin-top:0"><div class="tile"><span class="pill">آخر رصيد من البنك</span><span class="s" id="bkWhen"></span><b id="bkBal">—</b></div><div class="tile m"><span class="pill">المطابقة</span><span class="s" id="bkDiffS">مع رصيد خزانة</span><b id="bkDiff">—</b></div></div>
   <button class="bbtn m" data-sheet="sms">الصق رسالة بنك جديدة</button>
   <div class="sec"><div class="sh"><h3>عمليات من رسائل البنك</h3><span class="n" id="bkN"></span></div><div class="list" id="bkList"></div></div>
   <details class="card sec own"><summary style="font-weight:500;cursor:pointer">التسجيل التلقائي من الآيفون</summary>
-    <ol style="padding-inline-start:20px;font-size:14px;margin-bottom:0"><li>افتح الاختصارات، ثم الأتمتة، ثم «رسالة»، واختر المرسل اسم بنكك.</li><li>أضف «نسخ إلى الحافظة» لنص الرسالة، ثم «فتح عنوان URL» لرابط قروش.</li><li>اضغط «الصق رسالة بنك جديدة» هنا.</li></ol>
+    <ol style="padding-inline-start:20px;font-size:14px;margin-bottom:0"><li>افتح الاختصارات، ثم الأتمتة، ثم «رسالة»، واختر المرسل اسم بنكك.</li><li>أضف «نسخ إلى الحافظة» لنص الرسالة، ثم «فتح عنوان URL» لرابط خزانة.</li><li>اضغط «الصق رسالة بنك جديدة» هنا.</li></ol>
     <p class="hint">التسجيل بدون أي ضغطة يحتاج تطبيق أندرويد يقرأ الرسائل، وده المرحلة الثانية.</p></details>
 </section>
 
@@ -974,7 +1046,7 @@ b,strong,.tx .t1,.sc,.opt b,.row,.nrow b,.bbtn,.seg button,.nav button.on,.chipm
   <div class="grp own">الرصيد النقدي</div>
   <div class="card own"><label class="f">كاش أو رصيد غير مربوط بحساب<input id="sOpen" inputmode="decimal"></label><button class="gbtn" id="sOpenSave">حفظ</button></div>
   <div class="grp">إعدادات الحساب</div>
-  <div class="card"><p style="margin:0;font-size:14px">تدخل لقروش بحساب Claude الخاص بك، فلا تحتاج كلمة مرور منفصلة. بياناتك الخاصة محفوظة في مساحتك ولا يراها أي حساب آخر.</p></div>
+  <div class="card"><p style="margin:0;font-size:14px">تدخل لخزانة بحساب Claude الخاص بك، فلا تحتاج كلمة مرور منفصلة. بياناتك الخاصة محفوظة في مساحتك ولا يراها أي حساب آخر.</p></div>
 </section>
 
 <section class="scr" id="s-house" hidden>
@@ -1003,14 +1075,14 @@ b,strong,.tx .t1,.sc,.opt b,.row,.nrow b,.bbtn,.seg button,.nav button.on,.chipm
 
 <section class="scr" id="s-notif" hidden>
   <div class="tt c"><button class="ib" data-back aria-label="رجوع"><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button><h2>الإشعارات</h2><span style="width:46px"></span></div>
-  <p class="hint" style="margin-top:-6px">تظهر التنبيهات أعلى الرئيسية عند فتح قروش. إشعارات الموبايل نفسها تحتاج التطبيق الأصلي (المرحلة الثانية).</p>
+  <p class="hint" style="margin-top:-6px">تظهر التنبيهات أعلى الرئيسية عند فتح خزانة. إشعارات الموبايل نفسها تحتاج التطبيق الأصلي (المرحلة الثانية).</p>
   <div id="nfList"></div>
 </section>
 
 <section class="scr" id="s-about" hidden>
   <div class="tt c"><button class="ib" data-back aria-label="رجوع"><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button><h2>عن التطبيق</h2><span style="width:46px"></span></div>
-  <div class="hero" style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px"><img src="qurush.png" alt="" style="width:96px;height:96px;border-radius:22px;box-shadow:0 0 0 1px rgba(201,161,74,.6)"><span class="big" style="font-size:36px;margin:4px 0 0">قروش</span><span class="chipm">الإصدار 1.2</span></div>
-  <div class="card sec"><p style="margin:0">قروش يجمع مصروفات البيت في مكان واحد: أنت وزوجتك تسجلان، وكل واحد يرى ما يخصه فقط. الراتب ومصاريفك الخاصة لك وحدك، والمصاريف المشتركة للبيت كله.</p><p class="hint">مصمم لسلطنة عمان: الريال العماني، بنوك عمان، والزكاة.</p></div>
+  <div class="hero" style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px"><img src="qurush.png" alt="" style="width:96px;height:96px;border-radius:22px;box-shadow:0 0 0 1px rgba(201,161,74,.6)"><span class="big" style="font-size:36px;margin:4px 0 0">خزانة</span><span class="chipm">الإصدار 1.2</span></div>
+  <div class="card sec"><p style="margin:0">خزانة تجمع مصروفات البيت في مكان واحد: أنت وزوجتك تسجلان، وكل واحد يرى ما يخصه فقط. الراتب ومصاريفك الخاصة لك وحدك، والمصاريف المشتركة للبيت كله.</p><p class="hint">مصمم لسلطنة عمان: الريال العماني، بنوك عمان، والزكاة.</p></div>
 </section>
 </div>
 
@@ -1025,7 +1097,7 @@ b,strong,.tx .t1,.sc,.opt b,.row,.nrow b,.bbtn,.seg button,.nav button.on,.chipm
 
 <div class="ov" id="ov"></div>
 <button class="pffab" id="pfFab" aria-label="تبديل البروفايل" hidden></button>
-<div class="outs" id="outScr" hidden><img src="qurush.png" alt="قروش"><h2 id="outH">خرجت من قروش</h2><p id="outP">بياناتك محفوظة وآمنة، ومحدش يقدر يشوفها من الجهاز ده لحد ما تدخل تاني.</p><button id="inBtn"></button><button id="gOut" class="pinx" style="margin-top:14px">الخروج من حساب Google</button><div class="pinw" id="pinW" hidden><div class="pdots" id="pDots"><i></i><i></i><i></i><i></i></div><p id="pinMsg">اكتب الرقم السري</p><div class="pkeys" id="pKeys"></div></div></div>
+<div class="outs" id="outScr" hidden><img src="qurush.png" alt="خزانة"><h2 id="outH">خرجت من خزانة</h2><p id="outP">بياناتك محفوظة وآمنة، ومحدش يقدر يشوفها من الجهاز ده لحد ما تدخل تاني.</p><button id="inBtn"></button><button id="gOut" class="pinx" style="margin-top:14px">الخروج من حساب Google</button><div class="pinw" id="pinW" hidden><div class="pdots" id="pDots"><i></i><i></i><i></i><i></i></div><p id="pinMsg">اكتب الرقم السري</p><div class="pkeys" id="pKeys"></div></div></div>
 <div class="pfk" id="pfk" hidden role="dialog" aria-label="اختيار البروفايل"></div>
 <div class="sheet" id="sh-pick">
   <div class="hdl"></div>
@@ -1033,9 +1105,9 @@ b,strong,.tx .t1,.sc,.opt b,.row,.nrow b,.bbtn,.seg button,.nav button.on,.chipm
   <p class="hint" style="margin-top:-8px">سجّل مصروفًا</p>
   <div class="opts">
     <button class="opt" data-sheet="voice"><span class="oi"><svg class="i" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><span><b>سجّل بصوتك</b><span class="ai">AI</span><span class="d">قل المصروف بدل ما تكتبه</span></span><svg class="i ch" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
-    <button class="opt" data-sheet="receipt"><span class="oi"><svg class="i" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span><span><b>صوّر إيصالًا</b><span class="ai">AI</span><span class="d">وقروش يطلّع المبلغ والمتجر</span></span><svg class="i ch" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <button class="opt" data-sheet="receipt"><span class="oi"><svg class="i" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span><span><b>صوّر إيصالًا</b><span class="ai">AI</span><span class="d">وخزانة تطلّع المبلغ والمتجر</span></span><svg class="i ch" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
     <button class="opt own" data-sheet="notes"><span class="oi"><svg class="i" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7M9 7h4"/></svg></span><span><b>انقل من النوت</b><span class="ai">AI</span><span class="d">الصق نوت المصاريف كلها مرة واحدة</span></span><svg class="i ch" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
-    <button class="opt own" data-sheet="sms"><span class="oi"><svg class="i" viewBox="0 0 24 24"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h4"/></svg></span><span><b>رسالة بنك</b><span class="ai">AI</span><span class="d">الصقها وقروش يفهمها</span></span><svg class="i ch" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <button class="opt own" data-sheet="sms"><span class="oi"><svg class="i" viewBox="0 0 24 24"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h4"/></svg></span><span><b>رسالة بنك</b><span class="ai">AI</span><span class="d">الصقها وخزانة يفهمها</span></span><svg class="i ch" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
   </div>
   <button class="bbtn m" data-sheet="man"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>مصروف جديد</button>
 </div>
@@ -1057,6 +1129,7 @@ b,strong,.tx .t1,.sc,.opt b,.row,.nrow b,.bbtn,.seg button,.nav button.on,.chipm
 <div class="sheet" id="sh-nt">
   <div class="hdl"></div>
   <div class="tt"><h2 style="flex:1">🔔 الإشعارات</h2><button class="ib" data-close aria-label="إغلاق"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="ntv" id="ntV"><button data-ntv="1">1</button><button data-ntv="2">2</button><button data-ntv="3">3</button><button data-ntv="4">4</button><button data-ntv="5">5</button><button data-ntv="6">6</button></div>
   <div class="ntl" id="ntList"></div>
 </div>
 <div class="sheet" id="sh-ph">
@@ -1089,7 +1162,7 @@ b,strong,.tx .t1,.sc,.opt b,.row,.nrow b,.bbtn,.seg button,.nav button.on,.chipm
 <div class="sheet" id="sh-notes">
   <div class="hdl"></div>
   <div class="tt"><h2>انقل من النوت</h2><button class="ib" data-close aria-label="إغلاق"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-  <p class="hint">الصق النوت كما هي، حتى لو مكتوبة بأي شكل. قروش يطلّع كل مصروف ومبلغه وتصنيفه.</p>
+  <p class="hint">الصق النوت كما هي، حتى لو مكتوبة بأي شكل. خزانة تطلّع كل مصروف ومبلغه وتصنيفه.</p>
   <textarea id="nText" placeholder="خضار 2.5&#10;لولو 14.750&#10;عيش 300 بيسة&#10;دروس أحمد 40"></textarea>
   <label class="f" style="margin-top:10px">تاريخ هذه المصاريف<input type="date" id="nDate"></label>
   <button class="bbtn" data-ana="nText">حلّل</button>
@@ -1146,7 +1219,7 @@ const AVS=['👨🏻','👩🏻','🧔🏻','🧕🏻','👨🏽','👩🏽','�
 const FEMO=['✈️','🛟','🚗','🏠','🎓','💍','🕋','🎁','📱','🏖️'];
 const BANKS=['بنك مسقط','البنك الوطني العماني','صحار الدولي','بنك ظفار','البنك الأهلي','بنك العز الإسلامي','بنك نزوى','بنك عمان العربي','HSBC عمان','أخرى'];
 const CURS=[{c:'OMR',s:'ر.ع',n:'ريال عماني',f:'🇴🇲',d:3},{c:'AED',s:'د.إ',n:'درهم إماراتي',f:'🇦🇪',d:2},{c:'SAR',s:'ر.س',n:'ريال سعودي',f:'🇸🇦',d:2},{c:'KWD',s:'د.ك',n:'دينار كويتي',f:'🇰🇼',d:3},{c:'QAR',s:'ر.ق',n:'ريال قطري',f:'🇶🇦',d:2},{c:'BHD',s:'د.ب',n:'دينار بحريني',f:'🇧🇭',d:3},{c:'EGP',s:'ج.م',n:'جنيه مصري',f:'🇪🇬',d:2}];
-const NOTIF=[['newExp','💸','مصروف جديد وتجاوز الميزانية','عندما يسجّل أحد أفراد المنزل مصروفًا، أو عند تجاوز الميزانية'],['conscience','😇','ضميرك','تنبيه خفيف عندما يسبق صرفك الشهر، أو عند مصروف كبير'],['savings','vault','إشعارات الادخار','عند تحقيق هدف صندوق ادخار'],['obl','bell','تذكير الالتزامات','مواعيد الاشتراكات والأقساط والجمعيات المستحقة'],['card','cal','تذكير سداد البطاقة','قبل موعد سداد بطاقة الائتمان بيوم'],['daily','moon','تذكير يومي','تذكير مسائي إذا لم تسجّل أي حركة اليوم'],['updates','🆕','إشعار التحديثات','عند صدور تحديث جديد لقروش']];
+const NOTIF=[['newExp','💸','مصروف جديد وتجاوز الميزانية','عندما يسجّل أحد أفراد المنزل مصروفًا، أو عند تجاوز الميزانية'],['conscience','😇','ضميرك','تنبيه خفيف عندما يسبق صرفك الشهر، أو عند مصروف كبير'],['savings','vault','إشعارات الادخار','عند تحقيق هدف صندوق ادخار'],['obl','bell','تذكير الالتزامات','مواعيد الاشتراكات والأقساط والجمعيات المستحقة'],['card','cal','تذكير سداد البطاقة','قبل موعد سداد بطاقة الائتمان بيوم'],['daily','moon','تذكير يومي','تذكير مسائي إذا لم تسجّل أي حركة اليوم'],['updates','🆕','إشعار التحديثات','عند صدور تحديث جديد لخزانة']];
 const ICE={"basket": "🛒", "dish": "🍽️", "car": "🚗", "dhow": "✈️", "lantern": "⚡", "cycle": "🔄", "bag": "🛍️", "ticket": "🎬", "mortar": "💊", "scissors": "💇", "house": "🏠", "book": "📚", "cradle": "👶", "scroll": "💳", "rings": "🤝", "scales": "🧾", "dome": "🕌", "envelope": "💸", "chest": "📦", "purse": "💼", "coins": "➕", "refund": "↩️", "vault": "🏦", "bank": "🏦", "card": "💳", "cash": "💵", "wallet": "📱", "dallah": "☕", "ledger": "📒", "bell": "🔔", "cal": "📅", "moon": "🌙", "star8": "⭐", "eye": "👁️", "info": "ℹ️", "people": "👥", "tags": "🗂️", "user": "👤", "palm": "🌴", "rose": "🌹", "shield": "🛟", "gift": "🎁", "phone": "📱", "fuel": "⛽"};
 const IC={"basket": "<path d=\"M4 10h16l-1.6 9.2a1 1 0 0 1-1 .8H6.6a1 1 0 0 1-1-.8z\"/><path d=\"M8 10l3-6M16 10l-3-6M9 13v4M12 13v4M15 13v4\"/>", "dish": "<path d=\"M5 16a7 7 0 0 1 14 0zM12 9V7.5M10.5 7.5h3M3 19h18\"/>", "car": "<path d=\"M4 16v-4l2.2-5h11.6l2.2 5v4z\"/><path d=\"M4 12h16\"/><circle cx=\"8\" cy=\"16.5\" r=\"1.8\"/><circle cx=\"16\" cy=\"16.5\" r=\"1.8\"/>", "dhow": "<path d=\"M10.5 3.6L12 3l1.5.6v6l7 4v2l-7-2v4l2 1.5v1.4L12 19.5l-3.5 1v-1.4l2-1.5v-4l-7 2v-2l7-4z\"/>", "lantern": "<path d=\"M12 2v2M9 4h6l1 3H8z\"/><path d=\"M8 7l-1 10h10L16 7\"/><path d=\"M7 17h10l-1 3H8z\"/><path d=\"M12 10c-1.2 1.3-1.2 2.7 0 4 1.2-1.3 1.2-2.7 0-4z\"/>", "cycle": "<path d=\"M20 12a8 8 0 0 1-14.3 4.9M4 12a8 8 0 0 1 14.3-4.9\"/><path d=\"M18.5 3v4.2h-4.2M5.5 21v-4.2h4.2\"/>", "bag": "<path d=\"M5 8h14l-1 13H6z\"/><path d=\"M9 8V6a3 3 0 0 1 6 0v2\"/>", "ticket": "<path d=\"M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z\"/><path d=\"M14 7.5v1.5M14 11.2v1.6M14 15v1.5\"/>", "mortar": "<path d=\"M4 11h16a8 8 0 0 1-16 0zM8 21h8\"/><path d=\"M13 11l6-8\"/>", "scissors": "<circle cx=\"6\" cy=\"18\" r=\"2.5\"/><circle cx=\"18\" cy=\"18\" r=\"2.5\"/><path d=\"M7.8 16.2L18 4M16.2 16.2L6 4\"/>", "house": "<path d=\"M3 11l9-7 9 7M5 10v11h14V10\"/><path d=\"M10 21v-5a2 2 0 0 1 4 0v5\"/>", "book": "<path d=\"M12 6c-2-1.5-5-2-8-1.5V19c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V4.5C17 4 14 4.5 12 6z\"/><path d=\"M12 6v14.5\"/>", "cradle": "<path d=\"M3 11h18a9 6.5 0 0 1-18 0z\"/><path d=\"M5 11a8 8 0 0 1 8-7v7M7 20l1.5-3M17 20l-1.5-3\"/>", "scroll": "<path d=\"M7 4h11a2 2 0 0 1 2 2v1h-3\"/><path d=\"M17 6v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1h11v1a2 2 0 0 0 2 2\"/><path d=\"M7 4a2 2 0 0 0-2 2v11M9 9h5M9 12h5\"/>", "rings": "<circle cx=\"8.5\" cy=\"14\" r=\"4.5\"/><circle cx=\"15.5\" cy=\"14\" r=\"4.5\"/><path d=\"M10 4h4l-2 3z\"/>", "scales": "<path d=\"M12 3v17M7 20h10M5 6h14\"/><path d=\"M5 6l-3 7a3 3 0 0 0 6 0zM19 6l-3 7a3 3 0 0 0 6 0z\"/>", "dome": "<path d=\"M4 21h16M6 21v-8h12v8\"/><path d=\"M6 13c0-4 3-5 6-7 3 2 6 3 6 7\"/><path d=\"M12 6V3M10 21v-4a2 2 0 0 1 4 0v4\"/>", "envelope": "<rect x=\"3\" y=\"6\" width=\"18\" height=\"13\" rx=\"1\"/><path d=\"M3 7l9 7 9-7\"/>", "chest": "<path d=\"M3 10a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v10H3z\"/><path d=\"M3 12h18M11 11h2v3h-2z\"/>", "purse": "<path d=\"M9 6h6l-1.5-3h-3zM9 6c-4 3-6 7-5 11a4 4 0 0 0 4 3h8a4 4 0 0 0 4-3c1-4-1-8-5-11\"/><path d=\"M14 11.5c-1-1-4-1-4 .7 0 1.8 4 1 4 2.8 0 1.6-3 1.6-4 .5M12 10v1M12 16v1\"/>", "coins": "<ellipse cx=\"9\" cy=\"7\" rx=\"5\" ry=\"2\"/><path d=\"M4 7v4c0 1.1 2.2 2 5 2s5-.9 5-2V7M4 11v4c0 1.1 2.2 2 5 2 1 0 1.9-.1 2.6-.3\"/><ellipse cx=\"16\" cy=\"15\" rx=\"5\" ry=\"2\"/><path d=\"M11 15v3c0 1.1 2.2 2 5 2s5-.9 5-2v-3\"/>", "refund": "<path d=\"M9 14L4 9l5-5\"/><path d=\"M4 9h10a6 6 0 0 1 0 12h-3\"/>", "vault": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"15\" rx=\"1.5\"/><circle cx=\"12\" cy=\"11.5\" r=\"4\"/><path d=\"M12 7.5V9M12 14v1.5M8 11.5h1.5M14.5 11.5H16M6 19v2M18 19v2\"/>", "bank": "<path d=\"M3 9l9-5 9 5M5 9v9M10 9v9M14 9v9M19 9v9M3 20h18\"/>", "card": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"M3 10h18M7 15h4\"/>", "cash": "<rect x=\"2\" y=\"6\" width=\"20\" height=\"12\" rx=\"1\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M5 9v6M19 9v6\"/>", "wallet": "<path d=\"M4 7h15a1 1 0 0 1 1 1v11H5a1 1 0 0 1-1-1V6a2 2 0 0 1 2-2h11v3\"/><path d=\"M15 12h5v4h-5a2 2 0 0 1 0-4z\"/>", "dallah": "<path d=\"M9 8h6l1.2 11H7.8z\"/><path d=\"M7 19h10M12 8V5.5M10.5 5.5h3L12 3z\"/><path d=\"M9 10C6 10 4 8 3 5.5M15.5 10.5c2 0 3.5 2 3.5 4.5\"/>", "ledger": "<rect x=\"5\" y=\"3\" width=\"14\" height=\"18\" rx=\"1.5\"/><path d=\"M9 3v18M12 8h4M12 12h4\"/>", "bell": "<path d=\"M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z\"/><path d=\"M10 20a2 2 0 0 0 4 0\"/>", "cal": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"1.5\"/><path d=\"M3 10h18M8 3v4M16 3v4\"/>", "moon": "<path d=\"M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z\"/>", "star8": "<path d=\"M5.6 5.6h12.8v12.8H5.6zM12 2.9L21.1 12 12 21.1 2.9 12z\"/><circle cx=\"12\" cy=\"12\" r=\"2.4\"/>", "eye": "<path d=\"M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>", "info": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 11v6M12 7.5v.5\"/>", "people": "<circle cx=\"9\" cy=\"8\" r=\"3.5\"/><path d=\"M3 20a6 6 0 0 1 12 0\"/><circle cx=\"17\" cy=\"9\" r=\"2.5\"/><path d=\"M15.5 14.5A5 5 0 0 1 21 19\"/>", "tags": "<path d=\"M3 12V4h8l10 10-8 8z\"/><circle cx=\"7.5\" cy=\"8\" r=\"1.5\"/>", "user": "<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21a8 8 0 0 1 16 0\"/>", "palm": "<path d=\"M12 21c.3-4 .3-8 0-12M8 21h8\"/><path d=\"M12 9C10 6 7 6 4 7c3 0 5 1 8 2zM12 9c2-3 5-3 8-2-3 0-5 1-8 2zM12 9c-3-.5-5 1.5-6 4.5 2-2 4-3.5 6-4.5zM12 9c3-.5 5 1.5 6 4.5-2-2-4-3.5-6-4.5zM12 9c0-3-1-5-3-6 2 .5 3.5 2.5 3 6z\"/>", "rose": "<circle cx=\"12\" cy=\"8\" r=\"3.2\"/><path d=\"M12 11.2V21M12 16c-2 0-4-1-5-3 2 0 4 1 5 3zM12 18c2 0 4-1 5-3-2 0-4 1-5 3z\"/>", "shield": "<path d=\"M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z\"/><path d=\"M9 12l2 2 4-4\"/>", "gift": "<rect x=\"3\" y=\"9\" width=\"18\" height=\"12\" rx=\"1\"/><path d=\"M3 13h18M12 9v12M12 9c-1-3-5-5-6-2 0 2 3 2 6 2zM12 9c1-3 5-5 6-2 0 2-3 2-6 2z\"/>", "phone": "<rect x=\"7\" y=\"2\" width=\"10\" height=\"20\" rx=\"2\"/><path d=\"M11 18h2\"/>", "fuel": "<path d=\"M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h12M4 10h10\"/><path d=\"M14 8l3 3v7a1.5 1.5 0 0 0 3 0V9l-3-3\"/>"};
 const EN={"😇": "scales", "💸": "coins", "🚨": "shield", "🆕": "star8", "🔔": "bell", "📅": "cal", "🏦": "vault", "🌙": "moon", "🛒": "basket", "💳": "card"};
@@ -1246,7 +1319,7 @@ function render(){
   for(const el of document.querySelectorAll('.monLab'))el.textContent=pName(selM);
   const h=new Date().getHours(),nm=who(me);
   $('greet').innerHTML=(h<12?'صباح الخير':'مساء الخير')+'<svg class="gico" viewBox="0 0 24 24">'+(h<12?'<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>':'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>')+'</svg>';
-  $('greet2').textContent='أهلًا '+(nm&&nm!=='أنا'?nm+' ':'')+'في '+(cfg.house||'قروش');
+  $('greet2').textContent='أهلًا '+(nm&&nm!=='أنا'?nm+' ':'')+'في '+(cfg.house||'خزانة');
   renderHome();renderReports();renderBudget();renderSettings();renderSubs();paintStatic();renderCart();renderProf();
 }
 const VIS_I={
@@ -1284,7 +1357,7 @@ function alerts(){
   if(nf('card'))for(const a of accts()){if(a.type!=='credit'||!a.due)continue;const dd=a.due-new Date().getDate();if(dd===0||dd===1)A.push({e:'cal',t:'سداد بطاقة '+a.name+' '+(dd===0?'اليوم':'بكرة')})}
   if(ov()&&nf('savings'))for(const f of funds()){if(f.goal&&fundSaved(f)>=f.goal&&LS.get('qirsh-goal-'+f.id)!=='1')A.push({e:'🏦',t:'مبروك! وصلت لهدف صندوق '+f.name,x:'goal-'+f.id})}
   if(nf('daily')&&new Date().getHours()>=20&&!visTx().some(r=>r.by===me&&r.date===t))A.push({e:'moon',t:'ما سجّلتش أي مصروف النهارده، فيه حاجة نسيتها؟'});
-  if(nf('updates')&&LS.get('qirsh-v')!=='1.2')A.push({e:'🆕',t:'جديد في قروش: حساباتي، الادخار، خروجاتي، وتقارير بالسنين.',x:'ver'});
+  if(nf('updates')&&LS.get('qirsh-v')!=='1.2')A.push({e:'🆕',t:'جديد في خزانة: حساباتي، الادخار، خروجاتي، وتقارير بالسنين.',x:'ver'});
   return A;
 }
 let oblF='all',calM=today().slice(0,7),calD='';
@@ -1317,7 +1390,7 @@ function renderCal(){
   $('calDT').textContent=calD?calD+' '+MN[+ym.slice(5,7)-1]:'مواعيد الشهر ('+I.length+')';
   $('calL').innerHTML=L.length?L.map(x=>`<div class="tx"><span class="em">${ico(x.e)}</span><span class="tc"><span class="t1">${esc(x.n)}</span><span class="t2">${esc(x.t||'')} · يوم ${x.d}${x.paid?' · ✓ تم':''}</span></span><span class="a ${x.inc?'in':''}">${x.a?(x.inc?'+':'−')+fmt(x.a):''}</span>${x.id&&!x.paid&&ym===curP()?`<span class="ctl"><button data-pay="${esc(x.id)}" style="width:auto;padding:0 10px;font-size:13px;background:var(--mus);color:#1b1f18;border:0">${x.inc?'استلمت':'سددت'}</button></span>`:''}</div>`).join(''):'<p class="empty">مفيش مواعيد'+(calD?' في اليوم ده':' الشهر ده')+'. ضيف أقساطك وفواتيرك من «فلوسي».</p>';
 }
-function upcoming(n){const t=new Date(),out=[];for(let i=0;i<=n;i++){const d=new Date(t.getFullYear(),t.getMonth(),t.getDate()+i),ym=dstr(d).slice(0,7);for(const x of calItems(ym))if(x.d===d.getDate()&&!x.paid)out.push({...x,in:i})}return out}
+function upcoming(n){const t=new Date(),out=[];for(let i=0;i<=n;i++){const d=new Date(t.getFullYear(),t.getMonth(),t.getDate()+i),ym=dstr(d).slice(0,7);for(const x of calItems(ym))if(x.d===d.getDate()&&!x.paid)out.push({...x,in:i,ym,wd:d.getDay()})}return out}
 function renderHub(){
   const OB=S.obl||[],act=o=>o.left==null||o.left>0,cm=curP();
   const owe=OB.filter(o=>o.kind==='debt'&&act(o)),lent=OB.filter(o=>o.kind==='lent'&&act(o)),inst=OB.filter(o=>o.kind==='inst'&&act(o)),jm=OB.filter(o=>o.kind==='jamia'&&act(o));
@@ -1335,12 +1408,62 @@ function renderHub(){
   $('hubG').innerHTML=T.map(([g,k,e,n,s])=>`<button data-go="${g}"${k?` data-obk="${k}"`:''}><span class="em">${ico(e)}</span><b>${n}</b><small>${esc(s)}</small></button>`).join('');
   const due=upcoming(3).filter(x=>!x.inc).length;$('hubN').textContent=due?due+' مواعيد خلال 3 أيام':'';
 }
+const NWD=['الأحد','الاتنين','التلات','الأربع','الخميس','الجمعة','السبت'];
+let ntV=localStorage.getItem('qurush-ntv')||'2',ntTab='all',ntA=[];
+const snz=()=>{try{return JSON.parse(localStorage.getItem('qurush-snz')||'{}')}catch(e){return{}}};
+const whenS=x=>x.in===0?'النهارده':x.in===1?'بكرة':x.in<7?NWD[x.wd]:'بعد '+x.in+' يوم';
+const whenL=x=>x.in===0?'النهارده':x.in===1?'بكرة':'بعد '+x.in+(x.in<11?' أيام':' يوم');
+const payB=(x,cls)=>x.id&&x.ym===curP()?`<button class="${cls}" data-pay="${esc(x.id)}">${x.inc?'استلمت':'سدّدت'}</button>`:'';
+const amS=x=>x.a?fmt(x.a)+' '+SYM():'';
+const AT=a=>({'💸':'مصروف جديد','🚨':'تعدّينا الميزانية','coins':'الراتب','🏦':'مبروك!','moon':'تذكير','🆕':'جديد في خزانة'}[a.e]||(/ميزاني/.test(a.t)?'الميزانية ماشية بسرعة':'خلّي بالك'));
+const greetW=()=>{const h=new Date().getHours();return h<12?'صباح الخير ☀️':'مساء الخير 🌙'};
+const AB=a=>a.t.replace(/^جديد في (قروش|خزانة):\s*/,'');
 function renderNotif(A){
-  const U=upcoming(7);A=A.filter(a=>a.e!=='bell'&&a.e!=='cal');
-  let h=A.length?'<h4>تنبيهات</h4>'+A.map(a=>`<div class="alert"><span class="em">${ico(a.e)}</span><span style="flex:1">${esc(a.t)}</span>${a.x?`<button class="x" data-ax="${esc(a.x)}">تم</button>`:''}</div>`).join(''):'';
-  if(U.length)h+='<h4>مواعيد الأسبوع</h4>'+U.map(x=>`<div class="alert"><span class="em">${ico(x.e)}</span><span style="flex:1">${esc(x.n)} ${x.in===0?'النهارده':x.in===1?'بكرة':'بعد '+x.in+' أيام'}${x.a?' · '+fmt(x.a)+' '+SYM():''}</span></div>`).join('');
-  $('ntList').innerHTML=h||'<p class="empty">مفيش إشعارات جديدة 👌</p>';
+  A=A.filter(a=>a.e!=='bell'&&a.e!=='cal');ntA=A;const Z=snz(),td=today();
+  const U=upcoming(7).filter(x=>!(x.id&&Z[x.id]===td));
   const n=A.length+U.filter(x=>x.in<=3).length;$('bellN').textContent=n>9?'9+':n;$('bellN').hidden=!n;
+  if($('ntV'))for(const b of $('ntV').children)b.classList.toggle('on',b.dataset.ntv===ntV);
+  const L=$('ntList');L.className='ntl nt'+ntV;
+  if(!A.length&&!U.length){L.innerHTML='<p class="empty">مفيش إشعارات جديدة 👌</p>';return}
+  const ic=e=>`<span class="ni">${ico(e)}</span>`;let h='';
+  if(ntV==='1'){
+    const now=U.filter(x=>x.in<=1),later=U.filter(x=>x.in>1);
+    const card=(x)=>`<div class="nc"><span class="ni ${x.in<=1?'d':'n'}">${ico(x.e)}</span><div class="nb"><div class="n1">${x.in<=1?'<i class="dt"></i>':''}${esc(x.n)}${x.in<=1?' '+whenS(x):''}</div><div class="n2">${esc([x.t,amS(x)].filter(Boolean).join(' · '))}</div>${x.in<=1&&x.id?`<div class="na">${payB(x,'p')}<button class="s" data-snz="${esc(x.id)}">فكّرني بعدين</button></div>`:''}</div><span class="nt">${whenS(x)}</span></div>`;
+    if(A.length||now.length)h+='<h4>جديد</h4>'+A.map(a=>`<div class="nc"><span class="ni w">${ico(a.e)}</span><div class="nb"><div class="n1"><i class="dt"></i>${esc(AT(a))}</div><div class="n2">${esc(AB(a))}</div></div>${a.x?`<button class="nx" data-ax="${esc(a.x)}">تم</button>`:''}</div>`).join('')+now.map(card).join('');
+    if(later.length)h+='<h4>الأسبوع ده</h4>'+later.map(card).join('');
+  }else if(ntV==='2'){
+    const out=U.filter(x=>!x.inc),tot=out.reduce((t,x)=>t+(+x.a||0),0);
+    if(U.length)h+=`<div class="nsum"><div><small>مستحق الأسبوع ده</small><b>${esc(fmtS(tot))}</b> <small style="display:inline">${esc(SYM())}</small></div><span>${U.length} ${U.length>2&&U.length<11?'مواعيد':'موعد'}</span></div>`+
+      `<h4>مواعيد قريبة <button data-go="cal">التقويم ←</button></h4>`+U.map(x=>`<div class="nr"><span class="day ${x.in<=1?'hot':''}"><b>${x.d}</b><small>${whenS(x)}</small></span><div class="nb"><div class="n1">${esc(x.n)}</div><div class="n2">${esc(x.t||'')}</div></div><span class="am ${x.inc?'in':''}">${x.a?(x.inc?'+':'')+fmt(x.a):''}</span>${x.in<=1?payB(x,'p'):''}</div>`).join('');
+    if(A.length)h+='<h4>تنبيهات</h4>'+A.map(a=>`<div class="ntip">${ic(a.e)}<span style="flex:1">${esc(a.t)}</span>${a.x?`<button class="nx" data-ax="${esc(a.x)}">تم</button>`:''}</div>`).join('');
+  }else if(ntV==='4'){
+    const byD={};U.forEach(x=>(byD[x.in]=byD[x.in]||[]).push(x));
+    if(A.length)h+='<div class="nchips">'+A.map(a=>`<div class="nchip">${ic(a.e)}<div><b>${esc(AT(a))}</b><span>${esc(AB(a))}</span></div>${a.x?`<button class="nx" data-ax="${esc(a.x)}">✕</button>`:''}</div>`).join('')+'</div>';
+    if(U.length)h+='<h4>الأيام الجاية <button data-go="cal">التقويم ←</button></h4><div class="tl">'+Object.keys(byD).map(k=>{const L=byD[k],x0=L[0];return `<div class="tlg"><div class="tld ${+k<=1?'hot':''}"><b>${whenS(x0)}</b><small>${x0.d} ${MN[+x0.ym.slice(5,7)-1]}</small></div><div class="tli">${L.map(x=>`<div class="tlc">${ic(x.e)}<div class="nb"><div class="n1">${esc(x.n)}</div><div class="n2">${esc(x.t||'')}</div></div><span class="am ${x.inc?'in':''}">${x.a?(x.inc?'+':'')+fmt(x.a):''}</span>${+k<=1?payB(x,'p'):''}</div>`).join('')}</div></div>`}).join('')+'</div>';
+  }else if(ntV==='5'){
+    const out=U.filter(x=>!x.inc),tot=out.reduce((t,x)=>t+(+x.a||0),0),nx=U[0];
+    h+=`<div class="nbrief"><small>${esc(greetW())}</small><p>${U.length?`عندك <b>${U.length} ${U.length>2&&U.length<11?'مواعيد':'موعد'}</b> الأسبوع ده${tot?` بإجمالي <b>${esc(fmtS(tot))} ${esc(SYM())}</b>`:''}. أقربهم <b>${esc(nx.n)}</b> ${whenL(nx)}.`:'مفيش مواعيد الأسبوع ده 👌'}${A.length?` وعندك <b>${A.length}</b> ${A.length>2&&A.length<11?'تنبيهات':'تنبيه'} تحت.`:''}</p>${nx&&nx.in<=1?payB(nx,'p'):''}</div>`;
+    if(U.length)h+='<div class="nhs">'+U.map(x=>`<div class="nhc ${x.in<=1?'hot':''}"><span class="w">${whenS(x)}</span>${ic(x.e)}<b>${esc(x.n)}</b><span class="am">${x.a?fmt(x.a):'—'}</span></div>`).join('')+'</div>';
+    if(A.length)h+='<h4>تنبيهات</h4>'+A.map(a=>`<div class="nln">${ic(a.e)}<div class="nb"><div class="n1">${esc(AT(a))}</div><div class="n2">${esc(AB(a))}</div></div>${a.x?`<button class="nx" data-ax="${esc(a.x)}">تم</button>`:''}</div>`).join('');
+  }else if(ntV==='6'){
+    const P=[[],[],[]];
+    U.forEach(x=>P[x.in<=1?0:1].push({u:x}));
+    A.forEach(a=>P[a.e==='🚨'?0:/ميزاني|كبير|راتب/.test(a.t)||a.e==='coins'||a.e==='moon'?1:2].push({a}));
+    const H=[['محتاج منك حاجة','r'],['خلّي بالك','o'],['للعلم','g']];
+    P.forEach((L,i)=>{if(!L.length)return;h+=`<h4><span><i class="pdot ${H[i][1]}"></i>${H[i][0]} <em class="pc">${L.length}</em></span></h4>`+L.map(({u:x,a})=>x?`<div class="npr ${H[i][1]}">${ic(x.e)}<div class="nb"><div class="n1">${esc(x.n)}</div><div class="n2">${esc([whenL(x),amS(x)].filter(Boolean).join(' · '))}</div></div>${payB(x,'p')}</div>`:`<div class="npr ${H[i][1]}">${ic(a.e)}<div class="nb"><div class="n1">${esc(AT(a))}</div><div class="n2">${esc(AB(a))}</div></div>${a.x?`<button class="nx" data-ax="${esc(a.x)}">تم</button>`:''}</div>`).join('')});
+  }else{
+    const cnt={all:A.length+U.length,due:U.length,al:A.length};
+    h+=`<div class="ntab">${[['all','الكل'],['due','مواعيد'],['al','تنبيهات']].map(([k,l])=>`<button data-ntab="${k}" class="${ntTab===k?'on':''}">${l}${cnt[k]?'<em>'+cnt[k]+'</em>':''}</button>`).join('')}</div>`;
+    const row=x=>`<div class="nsw"><div class="nit ${x.in<=1?'un':''}">${ic(x.e)}<div class="nb"><div class="n1">${esc(x.n)}${x.in<=1?' — '+whenS(x):''}</div><div class="n2">${esc([x.in>1?whenS(x):'',amS(x)].filter(Boolean).join(' · '))}</div></div></div>${payB(x,'done')}</div>`;
+    const al=a=>`<div class="nsw"><div class="nit un">${ic(a.e)}<div class="nb"><div class="n1">${esc(a.t)}</div></div></div>${a.x?`<button class="done" data-ax="${esc(a.x)}">✓ تم</button>`:''}</div>`;
+    const T=U.filter(x=>x.in<=1),N=U.filter(x=>x.in>1);
+    const g1=(ntTab!=='due'?A.map(al):[]).concat(ntTab!=='al'?T.map(row):[]),g2=ntTab!=='al'?N.map(row):[];
+    if(g1.length)h+='<h4>النهارده</h4><div class="nbox">'+g1.join('')+'</div>';
+    if(g2.length)h+='<h4>الأيام الجاية</h4><div class="nbox">'+g2.join('')+'</div>';
+    if(!g1.length&&!g2.length)h+='<p class="empty">مفيش حاجة هنا 👌</p>';
+    else if(U.some(x=>x.id&&x.ym===curP()))h+='<p class="nhint">اسحب الموعد بصباعك عشان تعلّمه «سدّدت»</p>';
+  }
+  L.innerHTML=h;
 }
 function renderHome(){
   const t=pExp(selM),p=pExp(addM(selM,-1));
@@ -1487,7 +1610,7 @@ function renderSubs(){
   const B=visTx().filter(r=>r.src==='sms').sort((a,b)=>b.ts-a.ts),bk=shared.concat(priv).filter(r=>r.bal!=null).sort((a,b)=>b.ts-a.ts)[0];
   $('bkBal').innerHTML=bk?money(bk.bal):'—';$('bkWhen').textContent=bk?'بتاريخ '+bk.date.slice(8,10)+'/'+bk.date.slice(5,7):'لا توجد رسائل بعد';
   const ref0=bk&&bk.acct?accts().find(a=>a.id===bk.acct):null,mine=ref0?acctBal(ref0):balance();
-  $('bkDiff').innerHTML=bk?(Math.abs(bk.bal-mine)<.01?'مطابق ✓':money(bk.bal-mine)):'—';$('bkDiffS').textContent=bk?(Math.abs(bk.bal-mine)<.01?'رصيد قروش = رصيد البنك':'فرق، ربما عملية لم تُسجل'):'مع رصيد قروش';
+  $('bkDiff').innerHTML=bk?(Math.abs(bk.bal-mine)<.01?'مطابق ✓':money(bk.bal-mine)):'—';$('bkDiffS').textContent=bk?(Math.abs(bk.bal-mine)<.01?'رصيد خزانة = رصيد البنك':'فرق، ربما عملية لم تُسجل'):'مع رصيد خزانة';
   $('bkN').textContent='('+B.length+')';$('bkList').innerHTML=B.length?B.slice(0,40).map(r=>txRow(r,true)).join(''):'<p class="empty">الصق أول رسالة بنك لتظهر هنا.</p>';
   /* outings */
   const Oc=visTx().filter(r=>isExp(r)&&OUT.includes(r.cat)&&inP(r,selM)),op=sum(visTx().filter(r=>isExp(r)&&OUT.includes(r.cat)&&inP(r,addM(selM,-1)))),ot=sum(Oc);
@@ -1749,6 +1872,9 @@ document.addEventListener('click',e=>{
   if(d.calm){calM=addM(calM,+d.calm);calD='';renderCal()}
   if(d.cald){calD=calD===d.cald?'':d.cald;renderCal()}
   if(b.id==='bellBtn')openSheet('nt');
+  if(d.ntv){ntV=d.ntv;localStorage.setItem('qurush-ntv',ntV);renderNotif(ntA)}
+  if(d.ntab){ntTab=d.ntab;renderNotif(ntA)}
+  if(d.snz){const Z=snz();Z[d.snz]=today();localStorage.setItem('qurush-snz',JSON.stringify(Z));renderNotif(ntA);toast('هفكّرك بكرة')}
   if(d.go&&b.closest('.sheet'))closeSheets();
   if(d.go){go(d.go);if(d.search)setTimeout(()=>$('lSearch').focus(),50)}
   if(b.hasAttribute('data-back'))go(stack.pop()||'home',true);
@@ -1883,7 +2009,7 @@ async function analyze(srcId){
   if(!text){$(info).textContent='اكتب أو الصق شيئًا أولًا.';return}
   let rows=[],note='';
   if(SM){
-    $(info).textContent='قروش يحلل...';
+    $(info).textContent='خزانة بتحلل...';
     try{
       const a=await SM.json('حلّل النص التالي إلى مصروفات منزلية في سلطنة عمان. العملة '+CUR().n+'، والريال 1000 بيسة، و«ريالين ونص» تعني 2.5. أعد JSON فقط: مصفوفة كائنات {"amount": رقم, "note": وصف قصير بالعربية, "cat": مفتاح واحد من: '+keysTxt()+'}. تجاهل ما ليس فيه مبلغ.\n\nالنص:\n'+text.slice(0,6000),{modelTier:'quick'});
       const ok=new Set(allCats().map(c=>c.k));
@@ -1933,7 +2059,7 @@ const acctFor=l4=>l4?(accts().find(a=>a.last4===l4)||{}).id||null:null;
 $('sRead').onclick=async()=>{
   const t=$('sText').value.trim();if(!t){$('sInfo').textContent='الصق الرسالة أولًا.';return}
   let p=parseSMS(t);
-  if(!p.amt&&SM){$('sInfo').textContent='قروش يحلل...';try{const o=await SM.json('هذه رسالة بنك من سلطنة عمان. أعد JSON فقط: {"amount": المبلغ, "type": "exp" أو "inc", "merchant": اسم التاجر, "balance": الرصيد المتاح أو null, "card": آخر 4 أرقام أو null}\n\n'+t.slice(0,2000),{modelTier:'quick'});p={amt:+o.amount||0,bal:o.balance!=null?+o.balance:null,type:o.type==='inc'?'inc':'exp',merchant:String(o.merchant||''),card:String(o.card||'')}}catch(e){$('sInfo').textContent=aiErr(e);return}}
+  if(!p.amt&&SM){$('sInfo').textContent='خزانة بتحلل...';try{const o=await SM.json('هذه رسالة بنك من سلطنة عمان. أعد JSON فقط: {"amount": المبلغ, "type": "exp" أو "inc", "merchant": اسم التاجر, "balance": الرصيد المتاح أو null, "card": آخر 4 أرقام أو null}\n\n'+t.slice(0,2000),{modelTier:'quick'});p={amt:+o.amount||0,bal:o.balance!=null?+o.balance:null,type:o.type==='inc'?'inc':'exp',merchant:String(o.merchant||''),card:String(o.card||'')}}catch(e){$('sInfo').textContent=aiErr(e);return}}
   if(!p.amt){$('sInfo').textContent='لم أجد المبلغ. تأكد أنك لصقت الرسالة كاملة.';return}
   const home=CUR().c||'OMR',fx=p.cur&&p.cur!==home&&FX[p.cur]&&FX[home]?FX[p.cur]/FX[home]:0;
   const fxTxt=fx?p.orig+' '+(FXN[p.cur]||p.cur):'';if(fx){p.amt=Math.round(p.amt*fx*1000)/1000;if(p.bal!=null&&p.balCur===p.cur)p.bal=null}
@@ -1944,7 +2070,7 @@ $('sRead').onclick=async()=>{
 let rFileObj=null;
 $('rFile').onchange=()=>{const f=$('rFile').files[0];if(!f)return;rFileObj=f;$('rImg').src=URL.createObjectURL(f);$('rImg').hidden=false;$('rRead').disabled=!SM||!imgOK;$('rInfo').textContent=SM&&imgOK?'':'قراءة الإيصالات غير متاحة هنا، سجّل المبلغ يدويًا.'};
 $('rRead').onclick=async()=>{
-  if(!rFileObj||!SM)return;$('rRead').disabled=true;$('rInfo').textContent='قروش يقرأ الإيصال...';
+  if(!rFileObj||!SM)return;$('rRead').disabled=true;$('rInfo').textContent='خزانة بتقرأ الإيصال...';
   try{const o=await SM.json('هذه صورة إيصال شراء، غالبًا من سلطنة عمان. أعد JSON فقط: {"amount": الإجمالي المدفوع كرقم, "merchant": اسم المتجر, "date": "YYYY-MM-DD" أو null, "cat": مفتاح واحد من: '+keysTxt()+'}',{images:[rFileObj]});
     const ok=new Set(allCats().map(c=>c.k));if(!(+o.amount>0))throw{code:'x'};
     $('rInfo').textContent='';$('rImg').hidden=true;rFileObj=null;
@@ -1991,9 +2117,9 @@ $('fdSave').onclick=()=>{const n=$('fdName').value.trim();if(!n)return;S={...S,f
 $('catAddBtn').onclick=()=>{$('catAdd').hidden=!$('catAdd').hidden;if(!$('catAdd').hidden)$('cName').focus()};
 $('cSave').onclick=()=>{const n=$('cName').value.trim();if(!n)return;catMeta={...catMeta,custom:(catMeta.custom||[]).concat({k:'c'+Date.now(),n:n.slice(0,30),e:cEmo,kw:[n]})};$('cName').value='';$('catAdd').hidden=true;saveCats();toast('أُضيف تصنيف '+n)};
 $('pvBtn').onclick=()=>{openPf();return;if(demo){$('roleSw').children[preview?0:1].click();return}preview=!preview;render();go('home');toast(preview?'هذه شاشة زوجتك: لا راتب ولا مصاريف خاصة':'عدت لشاشتك')};
-$('invCopy').onclick=async()=>{const txt='السلام عليكم 🌙\nأضفتك على «قروش» لتسجيل مصاريف '+(cfg.house||'البيت')+' معًا.\nادخلي بحساب Google بتاعك من الرابط ده، وسجّلي أي مصروف من زر +:\n'+(window.QFB?QFB.url:'');try{await navigator.clipboard.writeText(txt);toast('نُسخت الرسالة بالرابط، الصقها في واتساب')}catch(e){toast('تعذّر النسخ')}};
+$('invCopy').onclick=async()=>{const txt='السلام عليكم 🌙\nأضفتك على «خزانة» لتسجيل مصاريف '+(cfg.house||'البيت')+' معًا.\nادخلي بحساب Google بتاعك من الرابط ده، وسجّلي أي مصروف من زر +:\n'+(window.QFB?QFB.url:'');try{await navigator.clipboard.writeText(txt);toast('نُسخت الرسالة بالرابط، الصقها في واتساب')}catch(e){toast('تعذّر النسخ')}};
 $('shareBtn').onclick=async()=>{const E=visTx().filter(r=>isExp(r)&&inP(r,selM)),t=sum(E),by={};for(const r of E)by[r.cat]=(by[r.cat]||0)+ +r.amt;
-  const txt='📊 تقرير قروش · '+pName(selM)+'\nالمصروف: '+fmt(t)+' '+SYM()+'\n'+Object.keys(by).sort((a,b)=>by[b]-by[a]).map(k=>'• '+cat(k).n+': '+fmt(by[k])).join('\n')+'\n\n'+insights().map(s=>'💡 '+s).join('\n');
+  const txt='📊 تقرير خزانة · '+pName(selM)+'\nالمصروف: '+fmt(t)+' '+SYM()+'\n'+Object.keys(by).sort((a,b)=>by[b]-by[a]).map(k=>'• '+cat(k).n+': '+fmt(by[k])).join('\n')+'\n\n'+insights().map(s=>'💡 '+s).join('\n');
   try{await navigator.clipboard.writeText(txt);toast('نُسخ التقرير، الصقه في واتساب أو أي مكان')}catch(e){toast('تعذّر النسخ')}};
 $('pbEditBtn').onclick=()=>{const e=$('pbEdit');e.hidden=!e.hidden;e.style.display=e.hidden?'':'flex';$('pbInput').value=S.pbudget||'';if(!e.hidden)$('pbInput').focus()};
 $('pbSave').onclick=()=>{S={...S,pbudget:num($('pbInput').value)};$('pbEdit').hidden=true;$('pbEdit').style.display='';saveS();toast('حُفظت ميزانيتك الخاصة')};
@@ -2045,7 +2171,7 @@ function pfRows(k){
 function openPf(){
   if(!owner&&!demo){go('settings');return}
   closeSheets();const k=pfS()[1],el=$('pfk'),sw=owner;
-  const head=sw?'مين بيستخدم قروش؟':'أفراد المنزل',sub=sw?'اختار بروفايل وشوف التطبيق بالظبط زي ما صاحبه شايفه':'اضغط على أي فرد لعرض مصاريفه';
+  const head=sw?'مين بيستخدم خزانة؟':'أفراد المنزل',sub=sw?'اختار بروفايل وشوف التطبيق بالظبط زي ما صاحبه شايفه':'اضغط على أي فرد لعرض مصاريفه';
   const add=sw?(k==='2'?`<button class="pft add" data-go="members"><span class="av s">+</span><b>ادعُ أحدًا</b></button>`:`<button class="pfr add" data-go="members"><span class="av s">+</span><span class="tx2"><b>ادعُ أحدًا</b><small>شارك البيت مع فرد جديد</small></span></button>`):'';
   el.className='pfk p'+k;
   el.innerHTML=k==='2'?`<h3>${head}</h3><p class="hint">${sub}</p><div class="pfg">${pfRows(k)}${add}</div><button class="pfx" data-pfx="1">إغلاق</button>`
@@ -2061,8 +2187,8 @@ $('pfk').addEventListener('click',e=>{if(e.target.closest('[data-mf],[data-go],[
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closePf()});
 document.addEventListener('click',e=>{const t=e.target.closest('[data-as]');if(!t||e.target.closest('[data-mf]'))return;viewAs(t.dataset.as)});
 
-function showOut(){$('outScr').classList.remove('setp');$('inBtn').hidden=false;$('outH').textContent='خرجت من قروش';$('outP').textContent='بياناتك محفوظة وآمنة، ومحدش يقدر يشوفها من الجهاز ده لحد ما تدخل تاني.';if($('pinX'))$('pinX').hidden=true;$('pinW').hidden=true;if(realMe&&me!==realMe)viewAs(realMe);closePf();closeSheets();const oid=ownIdOf();$('inBtn').innerHTML=avHtml(realMe||me,(realMe||me)===oid,'s')+'ادخل كـ '+esc(who(realMe||me));$('outScr').hidden=false}
-$('outBtn').onclick=()=>{if(!confirm('تسجيل الخروج من قروش؟'))return;LS.set('qirsh-out','1');showOut();go('home');window.scrollTo(0,0)};
+function showOut(){$('outScr').classList.remove('setp');$('inBtn').hidden=false;$('outH').textContent='خرجت من خزانة';$('outP').textContent='بياناتك محفوظة وآمنة، ومحدش يقدر يشوفها من الجهاز ده لحد ما تدخل تاني.';if($('pinX'))$('pinX').hidden=true;$('pinW').hidden=true;if(realMe&&me!==realMe)viewAs(realMe);closePf();closeSheets();const oid=ownIdOf();$('inBtn').innerHTML=avHtml(realMe||me,(realMe||me)===oid,'s')+'ادخل كـ '+esc(who(realMe||me));$('outScr').hidden=false}
+$('outBtn').onclick=()=>{if(!confirm('تسجيل الخروج من خزانة؟'))return;LS.set('qirsh-out','1');showOut();go('home');window.scrollTo(0,0)};
 $('inBtn').onclick=()=>{if(S.pinH){$('inBtn').hidden=true;pinOpen('in');return}LS.set('qirsh-out','');$('outScr').hidden=true;toast('أهلًا بيك تاني')};
 /* ---------- PIN ---------- */
 async function pinHash(p){const d=new TextEncoder().encode('qurush:'+(realMe||me)+':'+p);try{const h=await crypto.subtle.digest('SHA-256',d);return [...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join('')}catch(e){let x=0;for(const c of d)x=(x*31+c)>>>0;return 'f'+x}}
@@ -2101,7 +2227,7 @@ $('roleSw').onclick=e=>{const b=e.target.closest('button');if(!b)return;for(cons
   if(!w&&me==='w'&&demoS){S=demoS;priv=demoPriv}
   me=w?'w':'me';preview=w;$('smsCard').hidden=true;$('simBtn').hidden=false;render();go('home');toast(w?'هذه شاشة زوجتك: لا راتب ولا مصاريف خاصة':'هذه شاشتك: ترى كل شيء')};
 let demoPriv=[];
-function loadDemo(){
+function loadDemo(){$('ntV').hidden=false;
   demo=true;owner=true;me=realMe='me';
   memb={me:{name:'أبو أحمد',av:'🧔🏻'},w:{name:'أم أحمد',av:'🧕🏻'}};
   const cp=curP(),p=addM(cp,-1),td=new Date().getDate(),d=n=>cp+'-'+pad(Math.max(1,Math.min(n,td))),pm=(k,n)=>addM(cp,-k)+'-'+pad(n);

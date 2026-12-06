@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the GitHub Pages version of قروش from the claude.ai source (v3.html).
+"""Build the GitHub Pages version of خزانة (Khizana) from the claude.ai source (v3.html).
 Usage: python3 build.py /path/to/v3.html   -> writes index.html next to this script."""
 import sys, os, re
 src = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), 'v3.html')
@@ -18,7 +18,7 @@ rep('<link rel="apple-touch-icon" href="qurush.png">', f'''<link rel="apple-touc
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="قروش">
+<meta name="apple-mobile-web-app-title" content="خزانة">
 <script src="vendor/firebase-app-compat.js"></script>
 <script src="vendor/firebase-auth-compat.js"></script>
 <script src="vendor/firebase-firestore-compat.js"></script>
@@ -32,7 +32,7 @@ s, n = re.subn(r'<ol style="padding-inline-start:20px;font-size:15px;margin-top:
     <form id="invForm" style="display:flex;gap:8px"><input id="invEmail" type="email" dir="ltr" placeholder="name@gmail.com" autocomplete="off"><button class="gbtn o" style="min-width:72px">أضف</button></form>
     <div id="invList" style="margin:10px 0"></div>''', s, flags=re.S)
 assert n == 1, 'invite ol'
-rep("افتحي الرابط ده بحساب Claude بتاعك وسجّلي أي مصروف من زر +:\\n[الصق رابط قروش هنا]';",
+rep("افتحي الرابط ده بحساب Claude بتاعك وسجّلي أي مصروف من زر +:\\n[الصق رابط خزانة هنا]';",
     "ادخلي بحساب Google بتاعك من الرابط ده، وسجّلي أي مصروف من زر +:\\n'+(window.QFB?QFB.url:'');")
 rep("toast('نُسخت الرسالة، الصقها في واتساب مع الرابط')", "toast('نُسخت الرسالة بالرابط، الصقها في واتساب')")
 

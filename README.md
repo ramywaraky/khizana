@@ -1,4 +1,4 @@
-# قروش — مصروف البيت
+# خِزَانَة | KHIZANA — مصروف البيت
 
 تطبيق ويب (PWA) لمصروف البيت. شغال على GitHub Pages + Firebase (دخول Google + قاعدة بيانات Firestore).
 

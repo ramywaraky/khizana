@@ -1,4 +1,4 @@
-/* قروش — GitHub Pages runtime: Firebase (Auth + Firestore) + Web Speech.
+/* خزانة (Khizana) — GitHub Pages runtime: Firebase (Auth + Firestore) + Web Speech.
    Provides window.claude.use(name) with the same interface the app uses on claude.ai. */
 (function () {
   const CFG = window.QURUSH_FIREBASE;
@@ -37,7 +37,7 @@
   function showGate(html) { gate.innerHTML = html; gate.hidden = false; if (!gate.isConnected) document.body.appendChild(gate); }
   function hideGate() { gate.hidden = true; }
   function loginScreen() {
-    showGate(`<img src="qurush.png" alt=""><h1>قروش</h1><p>مصروف البيت في مكان واحد. ادخل بحساب Google علشان تبدأ.</p><button id="qIn">${G_ICON} الدخول بحساب Google</button>`);
+    showGate(`<img src="qurush.png" alt=""><h1>خِزَانَة</h1><p>مصروف البيت في مكان واحد. ادخل بحساب Google علشان تبدأ.</p><button id="qIn">${G_ICON} الدخول بحساب Google</button>`);
     document.getElementById('qIn').onclick = async () => {
       const p = new firebase.auth.GoogleAuthProvider(); p.setCustomParameters({ prompt: 'select_account' });
       await persistP;
