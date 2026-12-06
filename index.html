@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" data-mode="light">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>خِزَانَة | KHIZANA</title>
 <link rel="icon" href="qurush.png">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -15,9 +15,9 @@
 <script src="vendor/firebase-app-compat.js"></script>
 <script src="vendor/firebase-auth-compat.js"></script>
 <script src="vendor/firebase-firestore-compat.js"></script>
-<script src="firebase-config.js?v=202612060235"></script>
-<script src="vendor/firebase-ai.js?v=202612060235"></script>
-<script src="shim.js?v=202612060235"></script>
+<script src="firebase-config.js?v=202612060255"></script>
+<script src="vendor/firebase-ai.js?v=202612060255"></script>
+<script src="shim.js?v=202612060255"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700&display=swap" rel="stylesheet">
 <style>
@@ -130,6 +130,8 @@ label.f{display:grid;gap:4px;font-size:14px;font-weight:500;margin-bottom:12px}
 input,select,textarea{font:16px var(--ff);padding:11px 14px;border:1px solid var(--line);border-radius:16px;background:var(--bg);color:var(--ink);min-height:48px;width:100%}
 textarea{min-height:110px;resize:vertical}
 .amtin{font-size:34px;font-weight:600;text-align:center;direction:ltr;border:0;background:var(--tan);border-radius:22px;min-height:72px}
+html,body{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@supports (-webkit-touch-callout:none){input,select,textarea{font-size:16px!important}}
 .seg{display:flex;background:var(--tan);border-radius:18px;padding:4px;gap:4px;margin-bottom:12px}
 .seg button{flex:1;border:0;background:none;border-radius:14px;padding:9px 6px;font-weight:500;font-size:15px;min-height:44px}
 .seg button.on{background:var(--card);box-shadow:0 1px 4px rgba(0,0,0,.08)}
@@ -2203,6 +2205,7 @@ applyHv();
 if(LS.get('qirsh-out')==='1')setTimeout(showOut,500);
 }
 </script>
+<script>/* no zoom */["gesturestart","gesturechange","gestureend"].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));document.addEventListener("touchmove",e=>{if(e.touches.length>1||(e.scale&&e.scale!==1))e.preventDefault()},{passive:false});</script>
 
 <script>
 (function(){
