@@ -15,9 +15,9 @@
 <script src="vendor/firebase-app-compat.js"></script>
 <script src="vendor/firebase-auth-compat.js"></script>
 <script src="vendor/firebase-firestore-compat.js"></script>
-<script src="firebase-config.js?v=202612060419"></script>
-<script src="vendor/firebase-ai.js?v=202612060419"></script>
-<script src="shim.js?v=202612060419"></script>
+<script src="firebase-config.js?v=202612060426"></script>
+<script src="vendor/firebase-ai.js?v=202612060426"></script>
+<script src="shim.js?v=202612060426"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700&display=swap" rel="stylesheet">
 <style>
@@ -968,11 +968,16 @@ html{background:var(--bg)}
 .icbar{bottom:calc(96px - var(--vgap,0px))}
 .pffab{bottom:calc(150px - var(--vgap,0px))}
 summary{list-style:none}summary::-webkit-details-marker{display:none}
+
+/* iOS 26 standalone: the page itself never scrolls (that is what made fixed bars jump);
+   the app scrolls inside a full-screen box instead */
+html.igap,html.igap body{height:100%;overflow:hidden;overscroll-behavior:none}
+html.igap .app{position:fixed;top:0;left:0;right:0;bottom:calc(0px - var(--vgap,0px));min-height:0!important;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;margin:0 auto}
 </style>
 <style id="thStyle"></style>
 </head>
 <body>
-<script>(function(){var R=document.documentElement;function vg(){var sa=navigator.standalone||matchMedia('(display-mode: standalone)').matches,g=0;if(sa&&innerHeight>innerWidth&&document.body){var p=document.createElement('div');p.style.cssText='position:fixed;top:0;bottom:0;width:1px;visibility:hidden;pointer-events:none';document.body.appendChild(p);var h=p.getBoundingClientRect().height;p.remove();g=Math.round(screen.height-h);if(g<0||g>90)g=0}R.style.setProperty('--vgap',g+'px');try{var D=document.getElementById('dgx');if(D){var q=document.createElement('div');q.style.cssText='position:fixed;top:0;bottom:0;width:1px;visibility:hidden;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)';document.body.appendChild(q);var cs0=getComputedStyle(q),cs={paddingTop:cs0.paddingTop,paddingBottom:cs0.paddingBottom},fh=q.getBoundingClientRect().height;q.remove();var sc=[].slice.call(document.scripts).map(function(x){return x.src}).filter(function(x){return /shim\.js/.test(x)})[0]||'';var vv=window.visualViewport;D.textContent='build '+((sc.split('v=')[1])||'-')+' · sa '+(sa?1:0)+' · scr '+screen.height+' · ih '+innerHeight+' · fix '+Math.round(fh)+' · vv '+(vv?Math.round(vv.height)+'/'+Math.round(vv.offsetTop):'-')+' · top '+cs.paddingTop+' · bot '+cs.paddingBottom+' · gap '+g+' · doc '+document.documentElement.clientHeight}}catch(e){}}window.QVG=vg;document.addEventListener('DOMContentLoaded',vg);addEventListener('load',vg);addEventListener('resize',function(){setTimeout(vg,150)});addEventListener('orientationchange',function(){setTimeout(vg,300)})})();</script>
+<script>(function(){var R=document.documentElement;function vg(){var sa=navigator.standalone||matchMedia('(display-mode: standalone)').matches,g=0;if(sa&&innerHeight>innerWidth&&document.body){var p=document.createElement('div');p.style.cssText='position:fixed;top:0;bottom:0;width:1px;visibility:hidden;pointer-events:none';document.body.appendChild(p);var h=p.getBoundingClientRect().height;p.remove();g=Math.round(screen.height-h);if(g<0||g>90)g=0}if(g!==vg.last){vg.last=g;R.style.setProperty('--vgap',g+'px');R.classList.toggle('igap',g>0)}try{var D=document.getElementById('dgx');if(D&&D.offsetParent){var q=document.createElement('div');q.style.cssText='position:fixed;top:0;bottom:0;width:1px;visibility:hidden;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)';document.body.appendChild(q);var cs0=getComputedStyle(q),cs={paddingTop:cs0.paddingTop,paddingBottom:cs0.paddingBottom},fh=q.getBoundingClientRect().height;q.remove();var sc=[].slice.call(document.scripts).map(function(x){return x.src}).filter(function(x){return /shim\.js/.test(x)})[0]||'';var vv=window.visualViewport;D.textContent='build '+((sc.split('v=')[1])||'-')+' · sa '+(sa?1:0)+' · scr '+screen.height+' · ih '+innerHeight+' · fix '+Math.round(fh)+' · vv '+(vv?Math.round(vv.height)+'/'+Math.round(vv.offsetTop):'-')+' · top '+cs.paddingTop+' · bot '+cs.paddingBottom+' · gap '+g+' · doc '+document.documentElement.clientHeight}}catch(e){}}window.QVG=vg;var ws=window.scrollTo.bind(window);window.scrollTo=function(x,y){if(R.classList.contains('igap')){var a=document.querySelector('.app');if(a){if(x&&typeof x==='object')a.scrollTo(x);else a.scrollTo(x||0,y||0);return}}return ws.apply(window,arguments)};document.addEventListener('DOMContentLoaded',vg);addEventListener('load',vg);addEventListener('resize',function(){setTimeout(vg,150)});addEventListener('orientationchange',function(){setTimeout(vg,300)});var rq=0;function tick(){if(rq)return;rq=requestAnimationFrame(function(){rq=0;vg()})}addEventListener('scroll',tick,{passive:true});addEventListener('touchend',function(){setTimeout(vg,60);setTimeout(vg,400)},{passive:true});if(window.visualViewport){visualViewport.addEventListener('resize',tick);visualViewport.addEventListener('scroll',tick)}})();</script>
 <script>try{var t=localStorage.getItem('qirsh-theme')||'light';document.documentElement.dataset.mode=(t==='dark'||(t==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches))?'dark':'light'}catch(e){}</script>
 <div id="splash" aria-hidden="true" data-notr><div class="spx">
 <svg class="spl" viewBox="0 0 256 256"><rect class="spc" x="8" y="8" width="240" height="240" rx="58"/>
