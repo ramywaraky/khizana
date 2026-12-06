@@ -4,7 +4,10 @@
   const CFG = window.QURUSH_FIREBASE;
   const ready = !!(CFG && CFG.apiKey && !/YOUR_/.test(CFG.apiKey) && window.firebase);
   const VER = (document.currentScript && (document.currentScript.src.split('v=')[1] || '')) || '';
+  const DBG = /[?&]debug\b/.test(location.search);
   function diag(msg) {
+    try { console.warn('khizana:', msg); } catch (e) {}
+    if (!DBG) return;
     let d = document.getElementById('qdiag');
     if (!d) { d = document.createElement('div'); d.id = 'qdiag'; d.style.cssText = 'position:fixed;left:8px;right:8px;bottom:8px;z-index:99;background:#300;color:#fff;font:12px/1.5 monospace;direction:ltr;padding:8px 10px;border-radius:10px;white-space:pre-wrap'; (document.body || document.documentElement).appendChild(d); }
     d.textContent = 'qurush ' + VER + ' — ' + msg;
@@ -34,14 +37,14 @@
   const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
   const gate = document.createElement('div'); gate.id = 'qgate'; gate.hidden = true;
   const G_ICON = '<svg width="20" height="20" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.6-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.5z"/></svg>';
-  function showGate(html) { gate.innerHTML = html; gate.hidden = false; if (!gate.isConnected) document.body.appendChild(gate); }
+  function showGate(html) { if (window.hideSplash) window.hideSplash(); gate.innerHTML = html; gate.hidden = false; if (!gate.isConnected) document.body.appendChild(gate); }
   function hideGate() { gate.hidden = true; }
   function loginScreen() {
     showGate(`<img src="qurush.png" alt=""><h1>خِزَانَة</h1><p>مصروف البيت في مكان واحد. ادخل بحساب Google علشان تبدأ.</p><button id="qIn">${G_ICON} الدخول بحساب Google</button>`);
     document.getElementById('qIn').onclick = async () => {
       const p = new firebase.auth.GoogleAuthProvider(); p.setCustomParameters({ prompt: 'select_account' });
       await persistP;
-      try { await auth.signInWithPopup(p); } catch (e) { if (/popup|cancel/i.test(e.code || '')) { try { await auth.signInWithRedirect(p); } catch (_) {} } }
+      try { await auth.signInWithPopup(p); } catch (e) { if (/popup|cancel/i.test(e.code || '')) { try { try { sessionStorage.setItem('khz-redir', '1'); } catch (_) {} await auth.signInWithRedirect(p); } catch (_) {} } }
     };
   }
   function blockedScreen(email) {
@@ -54,10 +57,20 @@
   let resolveSession; const session = new Promise(r => (resolveSession = r));
   let started = false, authFired = false, stage = 'auth init';
   setTimeout(() => { if (!started) diag(authFired ? 'stuck at: ' + stage : 'auth state never fired (' + (navigator.onLine ? 'online' : 'offline') + ')'); }, 9000);
+  // watchdog: if sign-in hangs (slow network / iOS), reload once, then offer a friendly retry
+  setTimeout(() => {
+    if (started || (authFired && !gate.hidden)) return;
+    let n = 0; try { n = +sessionStorage.getItem('khz-retry') || 0; sessionStorage.setItem('khz-retry', n + 1); } catch (e) {}
+    if (n < 1) { location.reload(); return; }
+    showGate(`<img src="qurush.png" alt=""><h1>خِزَانَة</h1><p>${navigator.onLine ? 'الاتصال بطيء شوية. جرّب تاني.' : 'مفيش إنترنت دلوقتي. اتأكد من الاتصال وجرّب تاني.'}</p><button id="qRe">جرّب تاني</button>`);
+    document.getElementById('qRe').onclick = () => location.reload();
+  }, 12000);
   window.addEventListener('error', e => { if (!started) diag('error: ' + e.message); });
   const persistP = auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(e => diag('persistence: ' + (e.code || e.message)));
   const MODE = (navigator.standalone || matchMedia('(display-mode: standalone)').matches) ? 'app' : 'browser';
-  auth.getRedirectResult().catch(e => { if (e && e.code) diag('redirect: ' + e.code); });
+  // only resolve a redirect sign-in when one was actually started (avoids a slow auth iframe on every launch)
+  let redir = false; try { redir = sessionStorage.getItem('khz-redir') === '1'; sessionStorage.removeItem('khz-redir'); } catch (e) {}
+  if (redir) auth.getRedirectResult().catch(e => { if (e && e.code) diag('redirect: ' + e.code); });
   auth.onAuthStateChanged(async (u) => {
     authFired = true;
     if (!u) {
@@ -88,7 +101,7 @@
       if (!md.exists) await m.set({ name: (u.displayName || '').split(' ')[0] || 'فرد', email });
       else if (!md.data().email) await m.set({ email }, { merge: true });
     } catch (e) {}
-    started = true; hideGate(); const dd = document.getElementById('qdiag'); if (dd) dd.remove(); resolveSession({ u, isOwner, email });
+    started = true; try { sessionStorage.removeItem('khz-retry'); } catch (e) {} hideGate(); const dd = document.getElementById('qdiag'); if (dd) dd.remove(); resolveSession({ u, isOwner, email });
   });
 
   /* ---------- user API ---------- */

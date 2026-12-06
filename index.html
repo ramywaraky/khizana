@@ -15,9 +15,9 @@
 <script src="vendor/firebase-app-compat.js"></script>
 <script src="vendor/firebase-auth-compat.js"></script>
 <script src="vendor/firebase-firestore-compat.js"></script>
-<script src="firebase-config.js?v=202612060339"></script>
-<script src="vendor/firebase-ai.js?v=202612060339"></script>
-<script src="shim.js?v=202612060339"></script>
+<script src="firebase-config.js?v=202612060402"></script>
+<script src="vendor/firebase-ai.js?v=202612060402"></script>
+<script src="shim.js?v=202612060402"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700&display=swap" rel="stylesheet">
 <style>
@@ -943,10 +943,52 @@ b,strong,.tx .t1,.sc,.opt b,.row,.nrow b,.bbtn,.seg button,.nav button.on,.chipm
 :root[data-sp="19"] #hHero .split .spl{font-size:12.5px}
 :root[data-sp="19"] #hHero .split .spc b{margin-inline-start:auto;font-size:15px}
 :root[data-sp="19"] #hHero .split .spc.h{padding-inline-end:14px!important;border-inline-end:1px solid rgba(255,255,255,.15)}
+
+/* fit: safe areas + compact rows */
+.app{padding-top:calc(14px + env(safe-area-inset-top,0px))!important}
+body::after{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30;pointer-events:none}
+.toast{top:calc(10px + env(safe-area-inset-top,0px))}
+.asbar{top:calc(6px + env(safe-area-inset-top,0px))}
+.sheet{max-height:calc(100% - env(safe-area-inset-top,0px) - 12px)}
+.tx .tc{min-width:0}
+.tx .t2{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tx .ctl{gap:4px;flex:none}
+.tx .ctl button,.tx .ctl .vbd:not(.t){width:32px;height:32px;border-radius:10px}
+.tx .ctl .vbd svg{width:15px;height:15px}
+.tx .ctl svg,.tx .ctl .mvb svg{width:15px;height:15px}
+#pvBtn,#pinBtn{display:none!important}
+#pfAv .sw{display:none!important}
 </style>
 <style id="thStyle"></style>
 </head>
 <body>
+<script>try{var t=localStorage.getItem('qirsh-theme')||'light';document.documentElement.dataset.mode=(t==='dark'||(t==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches))?'dark':'light'}catch(e){}</script>
+<div id="splash" aria-hidden="true" data-notr><div class="spx">
+<svg class="spl" viewBox="0 0 256 256"><rect class="spc" x="8" y="8" width="240" height="240" rx="58"/>
+<path class="sb" d="M76 93H182"/><path class="sv" d="M150 104L92 150L156 196"/><rect class="sd" x="122" y="30" width="32" height="32"/></svg>
+<b>خِزَانَة</b><small>KHIZANA</small></div></div>
+<style>
+#splash{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:var(--bg,#f6f4f1);transition:opacity .45s ease,visibility .45s}
+#splash.out{opacity:0;visibility:hidden}
+#splash .spx{display:flex;flex-direction:column;align-items:center;gap:2px}
+#splash svg{width:118px;height:118px;overflow:visible;animation:spPop .6s cubic-bezier(.2,1.5,.4,1) both}
+#splash .spc{fill:#fff;stroke:#f95c4b;stroke-width:10;filter:drop-shadow(0 10px 22px rgba(249,92,75,.25))}
+#splash .sb,#splash .sv{fill:none;stroke:#000;stroke-width:26;stroke-linecap:square;stroke-linejoin:miter}
+#splash .sb{stroke-dasharray:110;stroke-dashoffset:110;animation:spDraw .35s .4s ease-out forwards}
+#splash .sv{stroke-dasharray:160;stroke-dashoffset:160;animation:spDraw .45s .7s ease-out forwards}
+#splash .sd{fill:#f95c4b;transform-box:fill-box;transform-origin:center;opacity:0;animation:spDot .55s 1.1s cubic-bezier(.2,1.6,.4,1) forwards}
+#splash b{margin-top:16px;font-size:24px;font-weight:800;color:var(--ink,#111);opacity:0;animation:spUp .5s 1.15s forwards}
+#splash small{font-size:11px;letter-spacing:4px;color:var(--mut,#6f6a62);opacity:0;animation:spUp .5s 1.3s forwards}
+@keyframes spPop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+@keyframes spDraw{to{stroke-dashoffset:0}}
+@keyframes spDot{0%{opacity:0;transform:translateY(-40px) rotate(45deg) scale(.4)}100%{opacity:1;transform:rotate(45deg)}}
+@keyframes spUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#splash *{animation-duration:.01s!important;animation-delay:0s!important}}
+</style>
+<script>
+(function(){var t0=Date.now();window.hideSplash=function(){var s=document.getElementById('splash');if(!s||s.dataset.h)return;s.dataset.h=1;setTimeout(function(){s.classList.add('out');setTimeout(function(){s.remove()},500)},Math.max(0,1900-(Date.now()-t0)))};setTimeout(window.hideSplash,9000)})();
+</script>
+
 <div class="app" id="app">
 <div class="toast" id="toast"><span id="tMsg" style="flex:1"></span><button id="tUndo">تراجع</button></div>
 <div class="banner" id="banner"></div>
@@ -2346,14 +2388,14 @@ function openPf(){
   d.className='pfdim'+(k==='3'?' lt':'');d.hidden=k==='2';
 }
 function closePf(){$('pfk').hidden=true;const d=$('pfDim');if(d)d.hidden=true}
-for(const b of ['pfAv','pfIc','pfFab'])$(b).onclick=()=>$('pfk').hidden?openPf():closePf();
+for(const b of ['pfAv','pfIc','pfFab'])$(b).onclick=()=>{closeSheets();go('account')};
 $('pfk').addEventListener('click',e=>{if(e.target.closest('[data-mf],[data-go],[data-pfx]')){closePf();return}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closePf()});
 document.addEventListener('click',e=>{const t=e.target.closest('[data-as]');if(!t||e.target.closest('[data-mf]'))return;viewAs(t.dataset.as)});
 
 function showOut(){$('outScr').classList.remove('setp');$('inBtn').hidden=false;$('outH').textContent='خرجت من خزانة';$('outP').textContent='بياناتك محفوظة وآمنة، ومحدش يقدر يشوفها من الجهاز ده لحد ما تدخل تاني.';if($('pinX'))$('pinX').hidden=true;$('pinW').hidden=true;if(realMe&&me!==realMe)viewAs(realMe);closePf();closeSheets();const oid=ownIdOf();$('inBtn').innerHTML=avHtml(realMe||me,(realMe||me)===oid,'s')+'ادخل كـ '+esc(who(realMe||me));$('outScr').hidden=false}
 $('outBtn').onclick=()=>{if(!confirm('تسجيل الخروج من خزانة؟'))return;LS.set('qirsh-out','1');showOut();go('home');window.scrollTo(0,0)};
-$('inBtn').onclick=()=>{if(S.pinH){$('inBtn').hidden=true;pinOpen('in');return}LS.set('qirsh-out','');$('outScr').hidden=true;toast('أهلًا بيك تاني')};
+$('inBtn').onclick=()=>{if(false&&S.pinH){$('inBtn').hidden=true;pinOpen('in');return}LS.set('qirsh-out','');$('outScr').hidden=true;toast('أهلًا بيك تاني')};
 /* ---------- PIN ---------- */
 async function pinHash(p){const d=new TextEncoder().encode('qurush:'+(realMe||me)+':'+p);try{const h=await crypto.subtle.digest('SHA-256',d);return [...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join('')}catch(e){let x=0;for(const c of d)x=(x*31+c)>>>0;return 'f'+x}}
 let pinBuf='',pinMode='in',pinFirst='',pinFails=0;
@@ -2417,7 +2459,7 @@ function loadDemo(){
   cfg={budget:350,owner:'me',house:'بيتنا',cur:'OMR',startDay:1,catBudgets:{home:150,food:40,fun:25}};
   LS.set('qirsh-seen-w',String(Date.now()-864e5));LS.set('qirsh-seen-me',String(Date.parse(d(4))));
   $('banner').textContent='نموذج تجريبي ببيانات مثال: جرّب كل حاجة براحتك، ولا شيء يُحفظ.';
-  ready=true;render();
+  ready=true;render();window.hideSplash&&hideSplash();
 }
 
 /* ---------- init ---------- */
@@ -2433,13 +2475,13 @@ async function init(){
   $('micW').hidden=!DI;
   if(DI){DI.onFinal(({text})=>{const t=$('vText');t.value=t.value?t.value+text:text.trim();$('vLive').textContent=''});DI.onPartial(({text})=>{$('vLive').textContent=text});DI.onState(({state})=>{$('micBtn').classList.toggle('rec',state!=='idle');$('micLab').textContent=state==='listening'?'أستمع... اضغط للإيقاف':state==='idle'?'اضغط وقل مثلًا: «خضار ريالين ونص وبنزين ستة ريال»':'لحظة...'})}
   if(FORCE_DEMO){loadDemo();$('lMonth').value=curP();return}
-  const timer=setTimeout(()=>{if(!ready)$('banner').textContent='تعذّر الوصول للبيانات الآن، وستظهر تلقائيًا عند الاتصال.'},10000);
   try{db=await use('db');U=await use('user')}catch(e){db=null}
   if(U){try{me=realMe=await U.id();owner=(await U.isOwner())??false;const p=await U.me();myName=((p&&p.name)||'').split(' ')[0]}catch(e){me=null}}
-  if(!db||!me){clearTimeout(timer);loadDemo();$('lMonth').value=curP();return}
+  if(!db||!me){loadDemo();$('lMonth').value=curP();return}
   $('lMonth').value=curP();
-  const err=()=>{clearTimeout(timer);ready=true;$('banner').textContent='انقطع الاتصال بالبيانات، أعد فتح الصفحة.'};
-  const ok=s=>{if(!s.metadata.fromCache){clearTimeout(timer);ready=true;$('banner').textContent=''}};
+  const timer=setTimeout(()=>{if(!ready){window.hideSplash&&hideSplash();$('banner').textContent='تعذّر الوصول للبيانات الآن، وستظهر تلقائيًا عند الاتصال.'}},15000);
+  const err=()=>{clearTimeout(timer);window.hideSplash&&hideSplash();ready=true;$('banner').textContent='انقطع الاتصال بالبيانات، أعد فتح الصفحة.'};
+  const ok=s=>{clearTimeout(timer);ready=true;$('banner').textContent='';window.hideSplash&&hideSplash()};
   db.collection('tx').orderBy('date','desc').limit(1000).onSnapshot(s=>{shared=s.docs.map(d=>({...d.data(),id:d.id,vis:'shared'}));ok(s);needNames();render()},err);
   db.collection('data/users/'+me).onSnapshot(s=>{const P=[];let ns={};for(const d of s.docs){if(d.id==='settings')ns=JSON.parse(JSON.stringify(d.data()||{}));else P.push({...d.data(),id:d.id,vis:'private'})}if(realMe&&me!==realMe){myS=ns;myPriv=P;return}S=ns;priv=P;render()},err);
   let ownerSet=false;
