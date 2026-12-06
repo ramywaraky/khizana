@@ -15,9 +15,9 @@
 <script src="vendor/firebase-app-compat.js"></script>
 <script src="vendor/firebase-auth-compat.js"></script>
 <script src="vendor/firebase-firestore-compat.js"></script>
-<script src="firebase-config.js?v=202612060202"></script>
-<script src="vendor/firebase-ai.js?v=202612060202"></script>
-<script src="shim.js?v=202612060202"></script>
+<script src="firebase-config.js?v=202612060203"></script>
+<script src="vendor/firebase-ai.js?v=202612060203"></script>
+<script src="shim.js?v=202612060203"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700&display=swap" rel="stylesheet">
 <style>
@@ -225,7 +225,7 @@ textarea{min-height:110px;resize:vertical}
 .hm2{height:10px;border-radius:5px;background:rgba(255,255,255,.16);overflow:hidden}
 .hm2 i{display:block;height:100%;background:var(--mus);border-radius:5px}.hm2 i.over{background:#ff5d5d}
 .hm3{font-size:12px;opacity:.85;margin-top:8px}
-.member .nav{grid-template-columns:repeat(3,minmax(0,1fr))}
+.member .nav{grid-template-columns:repeat(4,minmax(0,1fr))}
 .ib.addb{background:var(--mus);color:var(--dk)}.ib.addb svg{stroke-width:2.4}
 .member #hHero .dots{display:none}
 [hidden]{display:none!important}
@@ -1018,7 +1018,7 @@ b,strong,.tx .t1,.sc,.opt b,.row,.nrow b,.bbtn,.seg button,.nav button.on,.chipm
 <div class="icbar" id="icBar" hidden><button data-icstep="-1" aria-label="السابق"><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button><span id="icBarL"></span><button data-icstep="1" aria-label="التالي"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><button id="icBarX" aria-label="إغلاق المعاينة"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <nav class="nav" id="nav">
   <button data-go="home" class="on"><svg class="i" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6h-6v6H4z"/></svg>الرئيسية</button>
-  <button data-go="reports" class="own"><svg class="i" viewBox="0 0 24 24"><path d="M6 20V11M12 20V5M18 20v-7"/></svg>التقارير</button>
+  <button data-go="reports"><svg class="i" viewBox="0 0 24 24"><path d="M6 20V11M12 20V5M18 20v-7"/></svg>التقارير</button>
   <button data-go="budget"><svg class="i" viewBox="0 0 24 24"><path d="M3 9l9-5 9 5M5 9v9M10 9v9M14 9v9M19 9v9M3 20h18"/></svg>الميزانية</button>
   <button data-go="settings"><svg class="i" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>الإعدادات</button>
 </nav>
@@ -1415,7 +1415,7 @@ function insights(){
   return I;
 }
 let rSec='all';
-const rTx=()=>{const V=visTx();return !ov()||rSec==='all'?V:V.filter(r=>r.vis===rSec||r.type==='inc')};
+const rTx=()=>{const V=visTx();if(!ov())return V.filter(r=>r.vis==='shared');return rSec==='all'?V:V.filter(r=>r.vis===rSec||r.type==='inc')};
 function renderReports(){
   for(const b of $('rSecT').children)b.classList.toggle('on',b.dataset.rsec===rSec);
   const V=rTx(),E=V.filter(r=>isExp(r)&&inP(r,selM)),t=sum(E),cp=curP(),cy=+cp.slice(0,4),sy=+selM.slice(0,4);
