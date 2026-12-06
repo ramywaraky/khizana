@@ -15,9 +15,9 @@
 <script src="vendor/firebase-app-compat.js"></script>
 <script src="vendor/firebase-auth-compat.js"></script>
 <script src="vendor/firebase-firestore-compat.js"></script>
-<script src="firebase-config.js?v=202612060128"></script>
-<script src="vendor/firebase-ai.js?v=202612060128"></script>
-<script src="shim.js?v=202612060128"></script>
+<script src="firebase-config.js?v=202612060153"></script>
+<script src="vendor/firebase-ai.js?v=202612060153"></script>
+<script src="shim.js?v=202612060153"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700&display=swap" rel="stylesheet">
 <style>
@@ -554,6 +554,14 @@ b,strong,.tx .t1,.sc,.opt b,.row,.nrow b,.bbtn,.seg button,.nav button.on,.chipm
 .pkeys button:active{background:rgba(255,255,255,.28)}
 .pinx{margin-top:18px;background:none!important;border:1.5px solid color-mix(in srgb,var(--on) 40%,transparent)!important;color:var(--on)!important;padding:10px 26px!important}
 .ctl .mvb{font-size:15px;line-height:1}
+.memo{display:none!important}.member .memo{display:grid!important}
+.vbd{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:none;align-self:center}
+.vbd svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.vbd.v1,.vbd.v2,.vbd.v5,.vbd.v6{background:var(--bg);color:var(--mut);border:1px solid var(--line)}
+.vbd.v1.p,.vbd.v2.p,.vbd.v5.p,.vbd.v6.p{color:var(--ink)}
+.vbd.v3.h{background:color-mix(in srgb,var(--mus) 16%,transparent);color:var(--mus)}.vbd.v3.p{background:var(--ink);color:var(--bg)}
+.vbd.t{width:auto;height:26px;padding:0 9px;border-radius:99px;font-size:11.5px;font-weight:700}
+.vbd.t.h{background:var(--tan);color:var(--ink)}.vbd.t.p{background:var(--ink);color:var(--bg)}
 .ctl .mvb.private{background:color-mix(in srgb,var(--ol) 12%,var(--tan))}
 .sbar{display:none}
 /* hero variants */
@@ -649,6 +657,19 @@ b,strong,.tx .t1,.sc,.opt b,.row,.nrow b,.bbtn,.seg button,.nav button.on,.chipm
 .gico{width:24px;height:24px;vertical-align:-4px;margin-inline-start:6px;fill:none;stroke:var(--mus);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .ctl .mvb svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .hub{background:var(--card);border-radius:26px;padding:14px}
+#sh-money .hubg{grid-template-columns:repeat(2,minmax(0,1fr))}#sh-money .hubg button{background:var(--bg);min-height:96px}
+:root[data-sc="A"] #scs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:2px 0 4px;margin-inline:-4px}
+:root[data-sc="A"] #scs::-webkit-scrollbar{display:none}
+:root[data-sc="A"] #scs .sc{flex:1 0 68px;background:none;min-height:0;padding:4px 0;gap:6px;font-size:12px;font-weight:500}
+:root[data-sc="A"] #scs .sc .em{width:54px;height:54px}
+:root[data-sc="B"] #scs{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+:root[data-sc="B"] .member #scs{grid-template-columns:repeat(3,minmax(0,1fr))}
+:root[data-sc="B"] #scs .sc{min-height:0;padding:10px 2px;border-radius:18px;gap:6px;font-size:11.5px}
+:root[data-sc="B"] #scs .sc .em{width:40px;height:40px}
+:root[data-sc="C"] #scs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+:root[data-sc="C"] #scs::-webkit-scrollbar{display:none}
+:root[data-sc="C"] #scs .sc{flex:none;flex-direction:row;min-height:0;padding:6px 14px 6px 6px;border-radius:99px;gap:8px;font-size:13px}
+:root[data-sc="C"] #scs .sc .em{width:32px;height:32px}
 .hub .sh{margin-bottom:10px}
 .hubg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .hubg button{border:0;background:var(--bg);border-radius:18px;padding:12px 8px;display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:start;font:inherit;color:var(--ink);min-height:92px}
@@ -706,18 +727,18 @@ b,strong,.tx .t1,.sc,.opt b,.row,.nrow b,.bbtn,.seg button,.nav button.on,.chipm
     <div class="hmem" id="hMem"></div>
     <div class="dots"><svg id="dotsH" aria-label="المصروف اليومي"></svg></div>
   </div>
-  <div class="sec hub own" id="hub"><div class="sh"><h3>💼 فلوسي</h3><span class="n" id="hubN"></span></div><div class="hubg" id="hubG"></div></div>
   <div class="tiles own" hidden style="display:none!important">
     <div class="tile"><span class="pill" id="t1p">الرصيد</span><span class="s" id="t1s">رصيدي الحالي</span><b id="t1v">0</b></div>
     <div class="tile m"><span class="pill">ميزانية البيت</span><span class="s" id="t2s">المتبقي</span><b id="t2v">0</b></div>
   </div>
   <div id="homeAlt"></div>
   <div class="sec" id="memSec" hidden><div class="sh"><h3>أفراد المنزل</h3><span class="n" id="memN"></span><button class="ib" data-go="members" aria-label="تعديل أفراد المنزل" style="width:42px;height:42px"><svg class="i" viewBox="0 0 24 24" style="width:19px"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button></div><div class="mem" id="memH"></div></div>
-  <div class="sec scs own">
-    <button class="sc" data-go="bank"><span class="em" data-n="envelope" data-e="💳">💳</span>رسائل البنك</button>
-    <button class="sc" data-go="outings"><span class="em" data-n="dallah" data-e="🍕">🍕</span>خروجاتي</button>
-    <button class="sc" data-go="accounts"><span class="em" data-n="ledger" data-e="💼">💼</span>حساباتي</button>
-    <button class="sc" data-go="prices"><span class="em" data-n="tags" data-e="🏷️">🏷️</span>الأسعار</button>
+  <div class="sec scs" id="scs">
+    <button class="sc" data-sheet="money"><span class="em" data-n="wallet" data-e="💼">💼</span>فلوسي</button>
+    <button class="sc" data-go="log"><span class="em" data-n="book" data-e="🧾">🧾</span>المصروفات</button>
+    <button class="sc" data-go="cal"><span class="em" data-n="cal" data-e="📅">📅</span>التقويم</button>
+    <button class="sc own" data-go="accounts"><span class="em" data-n="ledger" data-e="💼">💼</span>حساباتي</button>
+    <button class="sc own" data-go="prices"><span class="em" data-n="tags" data-e="🏷️">🏷️</span>الأسعار</button>
   </div>
   <div class="sec">
     <div class="flt own" id="hFlt"><span>عرض:</span><select id="hFilter"><option value="all">كل المصاريف</option><option value="shared" class="own">المشتركة</option><option value="private" class="own">الخاصة بي</option><option value="mine">ما سجّلته أنا</option><option value="others">ما سجّله الآخرون</option><option value="inc" class="own">الدخل</option></select><button class="ib" id="hFbtn" aria-label="تصفية" style="width:42px;height:42px"><svg class="i" viewBox="0 0 24 24" style="width:19px"><path d="M4 5h16l-6 8v6l-4-2v-4z"/></svg></button></div>
@@ -1028,6 +1049,11 @@ b,strong,.tx .t1,.sc,.opt b,.row,.nrow b,.bbtn,.seg button,.nav button.on,.chipm
   <div class="list" id="cartList"></div>
   <div class="two" id="cartAct" style="margin-top:12px"><button class="bbtn m" id="cartExp" style="margin:0">سجّل المشترى كمصروف</button><button class="bbtn o" id="cartClr" style="margin:0">امسح المشترى</button></div>
 </div>
+<div class="sheet" id="sh-money">
+  <div class="hdl"></div>
+  <div class="tt"><h2 style="flex:1">💼 فلوسي</h2><span class="n" id="hubN" style="font-size:13px;color:var(--mut)"></span><button class="ib" data-close aria-label="إغلاق"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="hubg" id="hubG"></div>
+</div>
 <div class="sheet" id="sh-nt">
   <div class="hdl"></div>
   <div class="tt"><h2 style="flex:1">🔔 الإشعارات</h2><button class="ib" data-close aria-label="إغلاق"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
@@ -1223,11 +1249,21 @@ function render(){
   $('greet2').textContent='أهلًا '+(nm&&nm!=='أنا'?nm+' ':'')+'في '+(cfg.house||'قروش');
   renderHome();renderReports();renderBudget();renderSettings();renderSubs();paintStatic();renderCart();renderProf();
 }
+const VIS_I={
+ h1:'<path d="M4 11l8-7 8 7v9h-5v-6h-6v6H4z"/>',p1:'<rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+ p2:'<circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.6 7-5.6s6.2 2 7 5.6"/>',
+ p3:'<path d="M3 3l18 18M10.6 6.2A9.8 9.8 0 0 1 12 6c5 0 8.5 4.5 9.5 6-.5.8-1.6 2.2-3.1 3.5M6.6 7.7C4.6 9 3.2 10.9 2.5 12c1 1.5 4.5 6 9.5 6 1.6 0 3-.4 4.3-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>',
+ h4:'<circle cx="8" cy="9" r="2.8"/><circle cx="16.5" cy="9.5" r="2.3"/><path d="M3 19c.6-3 2.6-4.8 5-4.8s4.4 1.8 5 4.8M14 14.6c2.6-.4 5 1.2 5.6 4.4"/>'};
+const VIV=()=>'2';
+function visB(r){const v=VIV(),pv=r.vis==='private',t=pv?'خاص بي':'مصروف البيت';
+  if(v==='4')return `<span class="vbd t ${pv?'p':'h'}">${pv?'خاص':'البيت'}</span>`;
+  const ic=pv?(v==='2'||v==='5'?VIS_I.p2:v==='6'?VIS_I.p3:VIS_I.p1):(v==='5'?VIS_I.h4:VIS_I.h1);
+  return `<span class="vbd v${v} ${pv?'p':'h'}" title="${t}" aria-label="${t}"><svg viewBox="0 0 24 24">${ic}</svg></span>`}
 function txRow(r,actions){
   const c=cat(r.type==='sav'?'sav':r.cat),inc=r.type==='inc',sav=r.type==='sav',can=actions&&(ov()||r.by===me);
   const ac=accts().find(a=>a.id===r.acct);
   const tag=r.src==='sms'?'بنك':r.src==='receipt'?'إيصال':r.src==='voice'?'صوت':r.src==='notes'?'نوت':'';
-  return `<div class="tx"><span class="em">${ico(c.e)}</span><span class="tc"><span class="t1">${esc(r.note||c.n)}${r.vis==='private'?LOCK:''}${tag?'<span class="tag">'+tag+'</span>':''}</span><span class="t2">${esc(c.n)} · ${esc(r.date.slice(8,10)+'/'+r.date.slice(5,7))} · ${esc(who(r.by))}${ac?' · '+esc(ac.name):''}</span></span><span class="a ${inc?'in':''}">${inc?'+':sav?(r.amt<0?'+':'→'):'−'}${fmt(Math.abs(r.amt))}</span>${can?`<span class="ctl">${ov()&&isExp(r)?`<button class="mvb ${r.vis}" data-mv="${esc(r.id)}" aria-label="${r.vis==='private'?'انقله لمصروف البيت':'انقله لخاص بي'}" title="${r.vis==='private'?'انقله لمصروف البيت':'انقله لخاص بي'}"><svg viewBox="0 0 24 24"><path d="M7 7h12l-3.5-3.5M17 17H5l3.5 3.5"/></svg></button>`:''}${sav?'':`<button data-ed="${esc(r.id)}" aria-label="تعديل">${ED}</button>`}<button data-del="${esc(r.id)}" aria-label="حذف">${TR}</button></span>`:''}</div>`;
+  return `<div class="tx"><span class="em">${ico(c.e)}</span><span class="tc"><span class="t1">${esc(r.note||c.n)}${r.vis==='private'&&!(ov()&&isExp(r)&&can)?LOCK:''}${tag?'<span class="tag">'+tag+'</span>':''}</span><span class="t2">${esc(c.n)} · ${esc(r.date.slice(8,10)+'/'+r.date.slice(5,7))} · ${esc(who(r.by))}${ac?' · '+esc(ac.name):''}</span></span><span class="a ${inc?'in':''}">${inc?'+':sav?(r.amt<0?'+':'→'):'−'}${fmt(Math.abs(r.amt))}</span>${can?`<span class="ctl">${ov()&&isExp(r)?visB(r):''}${sav?'':`<button data-ed="${esc(r.id)}" aria-label="تعديل">${ED}</button>`}<button data-del="${esc(r.id)}" aria-label="حذف">${TR}</button></span>`:''}</div>`;
 }
 function alerts(){
   const A=[],m=curP(),hl=houseLeft(m),t=today();
@@ -1258,7 +1294,7 @@ const dim=ym=>new Date(+ym.slice(0,4),+ym.slice(5,7),0).getDate();
 const mDiff=(a,b)=>(+b.slice(0,4)-+a.slice(0,4))*12+(+b.slice(5,7)-+a.slice(5,7));
 function calItems(ym){
   const I=[],cm=today().slice(0,7),D=dim(ym);
-  for(const o of (ov()?S.obl||[]:[])){
+  for(const o of S.obl||[]){
     const k=mDiff(cm,ym);if(k<0&&o.paid!==ym)continue;
     if(o.left!=null){const idx=o.paid===cm?k-1:k;if(k>=0&&!(o.paid===ym)&&idx>=o.left)continue;if(o.left<=0&&o.paid!==ym)continue}
     I.push({d:Math.min(o.day||1,D),n:o.name,a:o.amt,k:o.kind,e:KE[o.kind]||'scroll',paid:o.paid===ym,inc:o.kind==='lent',id:o.id,t:KN[o.kind]});
@@ -1283,7 +1319,7 @@ function renderCal(){
 }
 function upcoming(n){const t=new Date(),out=[];for(let i=0;i<=n;i++){const d=new Date(t.getFullYear(),t.getMonth(),t.getDate()+i),ym=dstr(d).slice(0,7);for(const x of calItems(ym))if(x.d===d.getDate()&&!x.paid)out.push({...x,in:i})}return out}
 function renderHub(){
-  if(!ov())return;const OB=S.obl||[],act=o=>o.left==null||o.left>0,cm=curP();
+  const OB=S.obl||[],act=o=>o.left==null||o.left>0,cm=curP();
   const owe=OB.filter(o=>o.kind==='debt'&&act(o)),lent=OB.filter(o=>o.kind==='lent'&&act(o)),inst=OB.filter(o=>o.kind==='inst'&&act(o)),jm=OB.filter(o=>o.kind==='jamia'&&act(o));
   const rem=L=>L.reduce((s,o)=>s+(o.left!=null?o.amt*o.left:o.amt),0);
   const fT=funds().reduce((s,f)=>s+fundSaved(f),0),inc=sum(priv.filter(r=>r.type==='inc'&&inP(r,selM)));
@@ -1295,6 +1331,7 @@ function renderHub(){
    ['funds','','vault','الادخار',fT?fmtS(fT)+' '+SYM():'ابدأ صندوق'],
    ['income','','coins','الدخل',inc?fmtS(inc)+' الشهر ده':'سجّل دخلك'],
    ['cal','','cal','التقويم',nx?(nx.in===0?'النهارده: ':nx.in===1?'بكرة: ':'بعد '+nx.in+' يوم: ')+nx.n:'مفيش مواعيد قريبة']];
+  T.pop();if(!ov())T.pop();
   $('hubG').innerHTML=T.map(([g,k,e,n,s])=>`<button data-go="${g}"${k?` data-obk="${k}"`:''}><span class="em">${ico(e)}</span><b>${n}</b><small>${esc(s)}</small></button>`).join('');
   const due=upcoming(3).filter(x=>!x.inc).length;$('hubN').textContent=due?due+' مواعيد خلال 3 أيام':'';
 }
@@ -1712,6 +1749,7 @@ document.addEventListener('click',e=>{
   if(d.calm){calM=addM(calM,+d.calm);calD='';renderCal()}
   if(d.cald){calD=calD===d.cald?'':d.cald;renderCal()}
   if(b.id==='bellBtn')openSheet('nt');
+  if(d.go&&b.closest('.sheet'))closeSheets();
   if(d.go){go(d.go);if(d.search)setTimeout(()=>$('lSearch').focus(),50)}
   if(b.hasAttribute('data-back'))go(stack.pop()||'home',true);
   if(b.hasAttribute('data-close'))closeSheets();
@@ -1765,6 +1803,7 @@ const THS=[
  ['6','ليلي فاخر','زمردي وشامبين',{bg:'#141614',card:'#1e211e',tan:'#2a2e29',ol:'#1f6f54',old:'#165540',mus:'#e8d3a3',ink:'#f1ede4',mut:'#a3a69c',line:'#30352f',back:'#0d0f0d',acc:'#7fd3a8',on:'#f1ede4',dk:'#0d0f0d'},1]];
 const QP=new URLSearchParams(location.search);
 const thS=()=>QP.get('th')||'8';
+const SCV=()=>'0';document.documentElement.dataset.sc='B';
 const DKS={
  '1':{bg:'#1c1b19',card:'#272523',tan:'#312e2b',ol:'#3a3632',old:'#2e2b28',mus:'#f95c4b',ink:'#f6f4f1',mut:'#b0a99f',line:'#3a3733',back:'#111110',acc:'#ff7b6c',on:'#f6f4f1',dk:'#111110'},
  '2':{bg:'#2b2926',card:'#36332f',tan:'#403c38',ol:'#4c4742',old:'#3f3b37',mus:'#f95c4b',ink:'#f6f4f1',mut:'#c2bbb1',line:'#4a4540',back:'#1f1d1b',acc:'#ff8577',on:'#f6f4f1',dk:'#1f1d1b'},
