@@ -711,7 +711,7 @@ b,strong,.tx .t1,.sc,.opt b,.row,.nrow b,.bbtn,.seg button,.nav button.on,.chipm
     <div class="sp"><h1 id="greet">أهلًا</h1><p id="greet2">في قروش</p></div>
     <button class="ib" id="pfIc" aria-label="أفراد المنزل" style="position:relative" hidden><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="16.5" cy="9" r="2.6"/><path d="M15.5 14.2c2.6-.3 4.6 1.3 5 4.3"/></svg><span class="bdg" id="pfN"></span></button>
     <button class="ib" id="bellBtn" aria-label="الإشعارات" style="position:relative"><svg class="i" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg><span class="bdg" id="bellN" hidden></span></button>
-    <button class="ib addb" id="addBtn" aria-label="تسجيل جديد"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+    <button class="ib addb" id="cartBtn" aria-label="قائمة المشتريات" style="position:relative"><svg class="i" viewBox="0 0 24 24"><path d="M4 10h16l-1.6 9.2a1 1 0 0 1-1 .8H6.6a1 1 0 0 1-1-.8z"/><path d="M8 10l3-6M16 10l-3-6"/></svg><span class="bdg" id="cartN" hidden style="background:var(--dk);color:var(--bg)"></span></button>
     <button class="ib" data-go="log" data-search="1" aria-label="بحث"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
   </div>
   <div class="asbar" id="asBar" hidden></div>
@@ -1038,7 +1038,6 @@ b,strong,.tx .t1,.sc,.opt b,.row,.nrow b,.bbtn,.seg button,.nav button.on,.chipm
     <button class="opt own" data-sheet="sms"><span class="oi"><svg class="i" viewBox="0 0 24 24"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h4"/></svg></span><span><b>رسالة بنك</b><span class="ai">AI</span><span class="d">الصقها وقروش يفهمها</span></span><svg class="i ch" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
   </div>
   <button class="bbtn m" data-sheet="man"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>مصروف جديد</button>
-  <button class="bbtn" id="cartOpt" style="position:relative;margin-top:8px"><svg class="i" viewBox="0 0 24 24"><path d="M4 10h16l-1.6 9.2a1 1 0 0 1-1 .8H6.6a1 1 0 0 1-1-.8z"/><path d="M8 10l3-6M16 10l-3-6"/></svg>قائمة المشتريات<span class="bdg" id="cartN" hidden style="position:static;margin-inline-start:6px"></span></button>
 </div>
 <div class="sheet" id="sh-cart">
   <div class="hdl"></div>
@@ -1703,7 +1702,7 @@ function renderCart(){
   const w=$('cartList').querySelector('.cpe');if(w){cpeCalc(w)}
   if(typeof renderPrices==='function')renderPrices();
 }
-$('cartOpt').onclick=()=>{openSheet('cart');renderCart()};
+$('cartBtn').onclick=()=>{openSheet('cart');renderCart()};
 $('cartStSel').onchange=()=>{cStore=$('cartStSel').value;renderCart();const o=$('cartSt').querySelector('.on');if(o)o.scrollIntoView({block:'nearest',inline:'center'});$('cartIn').focus()};
 $('cartForm').onsubmit=e=>{e.preventDefault();cartAdd($('cartIn').value);$('cartIn').value='';$('cartIn').focus()};
 $('sh-cart').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
@@ -1740,7 +1739,7 @@ function go(s,back){
 let keepForm=false;
 function openSheet(n){closeSheets();if(n==='man'&&!editing&&!keepForm)resetForm();keepForm=false;$('sh-'+n).classList.add('on');$('ov').classList.add('on')}
 function closeSheets(){for(const s of document.querySelectorAll('.sheet'))s.classList.remove('on');$('ov').classList.remove('on');if(DI&&DI.active())DI.stop().catch(()=>{})}
-$('addBtn').onclick=()=>{editing=null;openSheet('pick')};
+
 $('ov').onclick=closeSheets;
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheets()});
 document.addEventListener('click',e=>{
